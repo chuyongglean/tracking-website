@@ -133,7 +133,7 @@
                 <div class="relative">
                     <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary-100 rounded-full opacity-70"></div>
                     <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary-50 rounded-full opacity-70"></div>
-                    <img src="temp/custom/images/tracking.jpg" alt="Package Tracking" class="relative z-10 rounded-xl shadow-lg max-w-full lg:max-w-lg xl:max-w-xl">
+                    <img src="{{ asset('temp/custom/images/tracking.jpg') }}" alt="Package Tracking" class="relative z-10 rounded-xl shadow-lg max-w-full lg:max-w-lg xl:max-w-xl">
                 </div>
             </div>
         </div>
@@ -289,18 +289,20 @@
                     Our customer service team is available to assist you with any questions or concerns about your shipment.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="contact" class="inline-flex items-center px-6 py-3 border border-transparent rounded-lg text-base font-medium bg-white text-primary-700 hover:bg-gray-100 transition-colors">
+                    <a href="{{ url('/contact') }}" class="inline-flex items-center px-6 py-3 border border-transparent rounded-lg text-base font-medium bg-white text-primary-700 hover:bg-gray-100 transition-colors">
                         <i class="fas fa-envelope mr-2"></i>
                         Contact Support
                     </a>
-                    <a href="tel:+123456789" class="inline-flex items-center px-6 py-3 border border-white rounded-lg text-base font-medium text-white hover:bg-primary-700 transition-colors">
-                        <i class="fas fa-phone-alt mr-2"></i>
-                        Call Us
-                    </a>
+                    @if ($settings->whatsapp)
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings->whatsapp) }}" class="inline-flex items-center px-6 py-3 border border-white rounded-lg text-base font-medium text-white hover:bg-primary-700 transition-colors">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            Call Us
+                        </a>
+                    @endif
                 </div>
             </div>
             <div class="hidden lg:block">
-                <img src="temp/custom/images/customer-service.svg" alt="Customer Support" class="max-w-sm mx-auto">
+                <img src="{{ asset('temp/custom/images/tracking.jpg') }}" alt="Customer Support" class="max-w-sm mx-auto rounded-lg shadow-lg">
             </div>
         </div>
     </div>

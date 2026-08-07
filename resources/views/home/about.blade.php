@@ -8,7 +8,7 @@
 
 <!-- Hero Section -->
 <section class="relative h-96 flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('temp/custom/images/about-page-bg.jpg');"></div>
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about-page-bg.jpg') }}');"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-primary-900/80 to-primary-700/60"></div>
     
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
@@ -51,11 +51,11 @@
                 </div>
                 
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="contact" class="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors font-medium inline-flex items-center justify-center">
+                    <a href="{{ url('/contact') }}" class="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors font-medium inline-flex items-center justify-center">
                         Get In Touch
                         <i class="fas fa-arrow-right ml-2"></i>
                     </a>
-                    <a href="services" class="border border-primary-600 text-primary-600 px-6 py-3 rounded-lg hover:bg-primary-50 transition-colors font-medium inline-flex items-center justify-center">
+                    <a href="{{ url('/services') }}" class="border border-primary-600 text-primary-600 px-6 py-3 rounded-lg hover:bg-primary-50 transition-colors font-medium inline-flex items-center justify-center">
                         Our Services
                     </a>
                 </div>
@@ -65,13 +65,13 @@
             <div class="relative" x-data="{ currentImage: 0, images: 3 }" x-init="setInterval(() => { currentImage = (currentImage + 1) % images }, 4000)">
                 <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
                     <div x-show="currentImage === 0" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="temp/custom/images/slider/company-slide-1.jpg" alt="Company Image 1" class="w-full h-full object-cover">
+                        <img src="{{ asset('temp/custom/images/slider/company-slide-1.jpg') }}" alt="Company Image 1" class="w-full h-full object-cover">
                     </div>
                     <div x-show="currentImage === 1" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="temp/custom/images/slider/company-slide-2.jpg" alt="Company Image 2" class="w-full h-full object-cover">
+                        <img src="{{ asset('temp/custom/images/slider/company-slide-2.jpg') }}" alt="Company Image 2" class="w-full h-full object-cover">
                     </div>
                     <div x-show="currentImage === 2" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="temp/custom/images/slider/company-slide-3.jpg" alt="Company Image 3" class="w-full h-full object-cover">
+                        <img src="{{ asset('temp/custom/images/slider/company-slide-3.jpg') }}" alt="Company Image 3" class="w-full h-full object-cover">
                     </div>
                 </div>
                 
@@ -99,7 +99,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Mission -->
             <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/about_our_mission.jpg');"></div>
+                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_our_mission.jpg') }}');"></div>
                 <div class="p-8">
                     <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center mb-4">
                         <i class="fas fa-bullseye text-white text-xl"></i>
@@ -113,7 +113,7 @@
             
             <!-- Vision -->
             <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/about_our_vision.jpg');"></div>
+                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_our_vision.jpg') }}');"></div>
                 <div class="p-8">
                     <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center mb-4">
                         <i class="fas fa-eye text-white text-xl"></i>
@@ -127,7 +127,7 @@
             
             <!-- Values -->
             <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/about_core_values.jpg');"></div>
+                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_core_values.jpg') }}');"></div>
                 <div class="p-8">
                     <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center mb-4">
                         <i class="fas fa-heart text-white text-xl"></i>
@@ -388,19 +388,19 @@
         
         <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60 hover:opacity-100 transition-opacity duration-300">
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-01.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-01.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-02.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-02.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-03.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-03.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-04.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-04.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-05.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-05.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
         </div>
     </div>
@@ -417,10 +417,10 @@
                 Join thousands of satisfied customers who trust us with their logistics needs. Get started with {{$settings->site_name}} today.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="contact" class="bg-white text-primary-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
+                <a href="{{ url('/contact') }}" class="bg-white text-primary-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
                     Get Free Quote
                 </a>
-                <a href="services" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300 font-semibold text-lg">
+                <a href="{{ url('/services') }}" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300 font-semibold text-lg">
                     Our Services
                 </a>
             </div>

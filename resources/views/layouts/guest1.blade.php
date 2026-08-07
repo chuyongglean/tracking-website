@@ -5,10 +5,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta content="" name="author">
-    <meta property="og:image" content="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('default-logo.png')) }}">
+    <meta property="og:image" content="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('temp/custom/images/favicon.png')) }}">
     
     <!-- Favicon -->
-    <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('default-favicon.png')) }}" sizes="any">
+    <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png')) }}" sizes="any">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>

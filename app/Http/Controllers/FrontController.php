@@ -11,11 +11,13 @@ class FrontController extends Controller
 
     public function getContent($ref_key, $prop){
         $content = Content::where('ref_key', $ref_key)->first();
-        return $content->$prop;
+        // Content blocks are created by the admin frontend editor; a page must
+        // still render before that has happened.
+        return $content->$prop ?? '';
     }
 
     public function getImage($ref_key, $prop){
         $images = Images::where('ref_key', $ref_key)->first();
-        return $images->$prop;
+        return $images->$prop ?? '';
     }
 }

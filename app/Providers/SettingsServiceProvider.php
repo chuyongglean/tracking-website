@@ -48,8 +48,10 @@ class SettingsServiceProvider extends ServiceProvider
                 $assetUrl = null;
             }
 
-            // Set configuration values at run time
-            config([
+            // Set configuration values at run time. Anything the admin has not
+            // filled in yet is dropped below so the config/env default stands —
+            // a blank settings row must not null out mail.default, app.name, etc.
+            $overrides = [
                 'captcha.secret' => $settings->capt_secret,
                 'captcha.sitekey' => $settings->capt_sitekey,
                 'services.google.client_id' =>  $settings->google_id,
@@ -75,7 +77,11 @@ class SettingsServiceProvider extends ServiceProvider
                 'flutterwave.secretKey' => $settings2?->flw_secret_key,
                 'flutterwave.secretHash' => $settings2?->flw_secret_hash,
                 'services.telegram-bot-api.token' =>  $settings2?->telegram_bot_api,
-            ]);
+            ];
+
+            config(array_filter($overrides, function ($value) {
+                return $value !== null && $value !== '';
+            }));
         } catch (\Throwable $e) {
             // Database not ready yet (install/migration); skip runtime config overrides.
         }

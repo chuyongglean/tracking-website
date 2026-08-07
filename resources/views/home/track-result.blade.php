@@ -563,7 +563,7 @@
             const mapElement = document.getElementById("shipment_map");
             if (!mapElement || mapElement.dataset.initialized === "1") return;
             if (mapElement.offsetWidth === 0 || mapElement.offsetHeight === 0) {
-                // Container still hidden — try again shortly
+                // Container still hidden  try again shortly
                 setTimeout(initShipmentMap, 200);
                 return;
             }
@@ -637,7 +637,7 @@
                     if (distanceEl) distanceEl.textContent = "Route plotted";
                 } else {
                     map.setView(points[0], 8);
-                    if (distanceEl) distanceEl.textContent = "Partial route — some addresses not located";
+                    if (distanceEl) distanceEl.textContent = "Partial route  some addresses not located";
                 }
             });
 

@@ -209,6 +209,12 @@
                 <div class="invoice-info-item">
                     <h3>Sender Information</h3>
                     <p><strong>Name:</strong> {{ $shipment->sname }}</p>
+                    @if ($shipment->sphone)
+                        <p><strong>Phone:</strong> {{ $shipment->sphone }}</p>
+                    @endif
+                    @if ($shipment->semail)
+                        <p><strong>Email:</strong> {{ $shipment->semail }}</p>
+                    @endif
                     <p><strong>Address:</strong> {{ $shipment->saddress }}</p>
                     <p><strong>Origin:</strong> {{ $shipment->take_off_point }}</p>
                 </div>

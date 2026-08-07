@@ -37,7 +37,7 @@
                 <div class="pt-6 pb-4 border-b border-gray-200">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center">
-                            <img src="{{ ($settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('default-logo.png'))}}" class="h-14 object-contain" alt="Company Logo">
+                            <img src="{{ ($settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo.svg'))}}" class="h-14 object-contain" alt="Company Logo">
                             <div class="ml-4 hidden sm:block">
                                 <h1 class="text-xl font-bold text-gray-800">{{$settings->site_name}}</h1>
                                 <p class="text-sm text-gray-500">Global Logistics Solutions</p>

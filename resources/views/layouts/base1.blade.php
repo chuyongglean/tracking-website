@@ -10,7 +10,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     {{-- <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> --}}
     <meta name="viewport" content="width=1200">
-    <link rel="shortcut icon" href="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('default-favicon.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('temp/custom/images/favicon.png') }}" type="image/x-icon">
     <!-- Title -->
     <title>{{$settings->site_name}} Company and Cargo Services</title>
 	<meta name="description" content="{{$settings->site_name}} Company service all over the world">
@@ -44,7 +44,7 @@
                     <div class="col-12 d-flex justify-content-start ">
                         <!-- Logo Area -->
                         <div class="logo ">
-                            <a href="/"><img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('default-logo.png') }}" style="height:50px;" alt=""></a>
+                            <a href="/"><img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo.svg') }}" style="height:50px;" alt=""></a>
                         </div>
                       
                         <!-- Top Contact Info -->

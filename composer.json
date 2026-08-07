@@ -51,7 +51,10 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "laravel/fortify",
+                "laravel/jetstream"
+            ]
         }
     },
     "autoload": {

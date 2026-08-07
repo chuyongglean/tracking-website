@@ -1,5 +1,5 @@
 <?php
-if (Auth('admin')->User()->dashboard_style == 'light') {
+if (Auth('admin')->User()->dashboard_style != 'dark') {
     $text = 'dark';
 } else {
     $text = 'light';
@@ -131,9 +131,13 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                                         <tr>
                                                             <th scope="row">Tracking Number</th>
                                                             <td>
-                                                                <a href="{{ route('admin.shipments.view', $deposit->user) }}" class="text-primary">
-                                                                    {{ $deposit->trackingnumber }}
-                                                                </a>
+                                                                @if ($deposit->shipment_id)
+                                                                    <a href="{{ route('admin.shipments.view', $deposit->shipment_id) }}" class="text-primary">
+                                                                        {{ $deposit->trackingnumber }}
+                                                                    </a>
+                                                                @else
+                                                                    {{ $deposit->trackingnumber ?? '—' }}
+                                                                @endif
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -151,7 +155,7 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                     </div>
                                 </div>
 
-                                @if($deposit->payment_details)
+                                @if(!empty($deposit->payment_details))
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="mb-4">
@@ -200,5 +204,4 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
         </div> <!-- page-content -->
     </div> <!-- main-content -->
     
-    @include('admin.footer')
 @endsection

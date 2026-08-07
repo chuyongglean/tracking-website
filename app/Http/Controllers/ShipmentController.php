@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Settings;
 use App\Models\Tp_Transaction;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -48,6 +49,8 @@ class ShipmentController extends Controller
         // Note: We're using the User model as it appears to store shipment data
         $shipment = new User();
         $shipment->sname = $request->sname;
+        $shipment->sphone = $request->sphone;
+        $shipment->semail = $request->semail;
         $shipment->saddress = $request->saddress;
         $shipment->take_off_point = $request->take_off_point;
          $shipment->location = $request->take_off_point;
@@ -97,6 +100,33 @@ class ShipmentController extends Controller
         // Redirect with success message and shipment details
         return redirect()->route('admin.shipments.view', $shipment->id)
             ->with('success', 'Shipment created successfully. Tracking Number: ' . $trackingNumber);
+    }
+
+    /**
+     * Send a shipment notification without letting a mail failure break the
+     * request. The shipment is already saved at this point, so a bad SMTP
+     * setting must not surface as a 500 that reads like the save failed.
+     *
+     * @param  User    $shipment
+     * @param  string  $emailContent
+     * @param  string  $subject
+     * @return void
+     */
+    private function deliverNotification($shipment, $emailContent, $subject)
+    {
+        if (empty($shipment->email)) {
+            return;
+        }
+
+        try {
+            Mail::to($shipment->email)->send(new NewNotification(
+                $emailContent,
+                $subject,
+                $shipment->name
+            ));
+        } catch (\Throwable $e) {
+            Log::error('Shipment notification failed for ' . $shipment->trackingnumber . ': ' . $e->getMessage());
+        }
     }
 
     /**
@@ -173,11 +203,7 @@ class ShipmentController extends Controller
         $subject = "Package Received - Tracking #" . $shipment->trackingnumber;
 
         // Send email to receiver
-        Mail::to($shipment->email)->send(new NewNotification(
-            $emailContent,
-            $subject,
-            $shipment->name
-        ));
+        $this->deliverNotification($shipment, $emailContent, $subject);
     }
 
     /**
@@ -345,11 +371,7 @@ class ShipmentController extends Controller
         ";
 
         // Send email to receiver
-        Mail::to($shipment->email)->send(new NewNotification(
-            $emailContent,
-            $subject,
-            $shipment->name
-        ));
+        $this->deliverNotification($shipment, $emailContent, $subject);
     }
 
     /**
@@ -419,11 +441,7 @@ class ShipmentController extends Controller
         ";
 
         // Send email to receiver
-        Mail::to($shipment->email)->send(new NewNotification(
-            $emailContent,
-            $subject,
-            $shipment->name
-        ));
+        $this->deliverNotification($shipment, $emailContent, $subject);
     }
 
     /**
@@ -445,6 +463,8 @@ class ShipmentController extends Controller
                 Rule::unique('users', 'trackingnumber')->ignore($request->id)
             ],
             'sname' => 'required|string|max:255',                     // Sender Name
+            'sphone' => 'required|string|max:20',                     // Sender Phone
+            'semail' => 'nullable|email|max:255',                     // Sender Email
             'saddress' => 'required|string|max:255',                  // Sender Address
             'take_off_point' => 'required|string|max:255',            // Origin Office
             'name' => 'required|string|max:255',                      // Receiver Name
@@ -491,6 +511,8 @@ class ShipmentController extends Controller
         // Update shipment data
         $shipment->trackingnumber = $request->trackingnumber; // Update tracking number
         $shipment->sname = $request->sname;
+        $shipment->sphone = $request->sphone;
+        $shipment->semail = $request->semail;
         $shipment->saddress = $request->saddress;
         $shipment->take_off_point = $request->take_off_point;
         $shipment->name = $request->name;
@@ -692,15 +714,25 @@ class ShipmentController extends Controller
         $dateTo = $request->input('date_to');
 
         // Get deposits from the database
+        // Match on tracking number, not user id: clearance fees are paid
+        // without an account (see viewDeposit).
         $query = DB::table('deposits')
-                ->leftJoin('users', 'deposits.user', '=', 'users.id')
-                ->select('deposits.*', 'users.name', 'users.email', 'users.trackingnumber');
+                ->leftJoin('users', 'deposits.track_id', '=', 'users.trackingnumber')
+                ->select(
+                    'deposits.*',
+                    'users.id as shipment_id',
+                    DB::raw('COALESCE(users.name, deposits.guest_name, deposits.uname) as name'),
+                    DB::raw('COALESCE(users.email, deposits.guest_email) as email'),
+                    DB::raw('COALESCE(users.trackingnumber, deposits.track_id) as trackingnumber')
+                );
 
         // Apply filters if provided
         if ($search) {
             $query->where(function($q) use ($search) {
-                $q->where('users.trackingnumber', 'like', "%{$search}%")
+                $q->where('deposits.track_id', 'like', "%{$search}%")
                   ->orWhere('users.name', 'like', "%{$search}%")
+                  ->orWhere('deposits.guest_name', 'like', "%{$search}%")
+                  ->orWhere('deposits.guest_email', 'like', "%{$search}%")
                   ->orWhere('users.email', 'like', "%{$search}%")
                   ->orWhere('deposits.payment_mode', 'like', "%{$search}%");
             });
@@ -788,10 +820,19 @@ class ShipmentController extends Controller
     public function viewDeposit($id)
     {
         try {
-            // Get deposit details
+            // Clearance fees are paid without an account, so the payer is not a
+            // `users` row: match the shipment on the tracking number instead and
+            // fall back to the guest details captured with the payment.
             $deposit = DB::table('deposits')
-                ->join('users', 'deposits.user', '=', 'users.id')
-                ->select('deposits.*', 'users.name', 'users.email', 'users.trackingnumber')
+                ->leftJoin('users', 'deposits.track_id', '=', 'users.trackingnumber')
+                ->select(
+                    'deposits.*',
+                    'deposits.txn_id as transaction_id',
+                    'users.id as shipment_id',
+                    DB::raw('COALESCE(users.name, deposits.guest_name, deposits.uname) as name'),
+                    DB::raw('COALESCE(users.email, deposits.guest_email) as email'),
+                    DB::raw('COALESCE(users.trackingnumber, deposits.track_id) as trackingnumber')
+                )
                 ->where('deposits.id', $id)
                 ->first();
 
@@ -887,10 +928,16 @@ class ShipmentController extends Controller
     public function exportDeposits($format)
     {
         try {
-            // Get all deposits
+            // Match on tracking number, not user id: clearance fees are paid
+            // without an account (see viewDeposit).
             $deposits = DB::table('deposits')
-                ->join('users', 'deposits.user', '=', 'users.id')
-                ->select('deposits.*', 'users.name', 'users.email', 'users.trackingnumber')
+                ->leftJoin('users', 'deposits.track_id', '=', 'users.trackingnumber')
+                ->select(
+                    'deposits.*',
+                    DB::raw('COALESCE(users.name, deposits.guest_name, deposits.uname) as name'),
+                    DB::raw('COALESCE(users.email, deposits.guest_email) as email'),
+                    DB::raw('COALESCE(users.trackingnumber, deposits.track_id) as trackingnumber')
+                )
                 ->orderBy('deposits.created_at', 'desc')
                 ->get();
 
@@ -912,11 +959,13 @@ class ShipmentController extends Controller
             // Export based on format
             if ($format == 'csv') {
                 // CSV export logic
-                return response()->streamDownload(function() use ($exportData) {
+                $headers = ['ID', 'Tracking Number', 'User', 'Email', 'Amount', 'Payment Method', 'Status', 'Date'];
+
+                return response()->streamDownload(function() use ($exportData, $headers) {
                     $handle = fopen('php://output', 'w');
 
-                    // Add headers
-                    fputcsv($handle, array_keys($exportData[0]));
+                    // Add headers (fixed, so an empty export is still a valid file)
+                    fputcsv($handle, $headers);
 
                     // Add data rows
                     foreach ($exportData as $row) {

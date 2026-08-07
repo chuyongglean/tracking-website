@@ -1,5 +1,5 @@
 @php
-if (Auth('admin')->User()->dashboard_style == 'light') {
+if (Auth('admin')->User()->dashboard_style != 'dark') {
     $text = 'dark';
     $bg = 'light';
 } else {
@@ -47,8 +47,13 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                     </div>
 
                                     <div class="form-group col-md-6">
+                                        <h6 class="text-{{ $text }}">Sender Phone <span class="text-danger">*</span></h6>
+                                        <input type="text" class="form-control bg-{{ $bg }} text-{{ $text }}" id="sphone" name="sphone" value="{{ old('sphone') }}" required>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
                                         <h6 class="text-{{ $text }}">Sender Email</h6>
-                                        <input type="email" class="form-control bg-{{ $bg }} text-{{ $text }}" id="sender_email" name="sender_email" value="{{ old('sender_email') }}">
+                                        <input type="email" class="form-control bg-{{ $bg }} text-{{ $text }}" id="semail" name="semail" value="{{ old('semail') }}">
                                         <small class="text-muted">Optional: For sending shipment notifications to sender</small>
                                     </div>
 

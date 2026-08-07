@@ -1,7 +1,6 @@
 @extends('layouts.base')
 @section('title', 'Terms and Privacy And Policy')
 
-@endsection
 @inject('content', 'App\Http\Controllers\FrontController')
 @section('content')
 

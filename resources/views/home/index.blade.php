@@ -4,122 +4,160 @@
 
 @inject('content', 'App\Http\Controllers\FrontController')
 
+{{-- The hero renders the nav inside its own rounded container. --}}
+@section('own_header', 'hero')
+
 @section('content')
 
 <!-- Hero Section -->
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden" x-data="{ currentSlide: 0, slides: 4 }" x-init="setInterval(() => { currentSlide = (currentSlide + 1) % slides }, 5000)">
-    <!-- Background Video/Images -->
+<div class="p-2">
+<section class="relative min-h-[78vh] flex flex-col overflow-hidden rounded-[15px] bg-primary-900"
+         x-data="{ currentSlide: 0, slides: 4 }"
+         x-init="setInterval(() => { currentSlide = (currentSlide + 1) % slides }, 6000)">
+
+    <!-- Full bleed rotating backdrop -->
     <div class="absolute inset-0 z-0">
-        <!-- Video Background for first slide -->
         <div x-show="currentSlide === 0" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-            <video autoplay muted loop class="w-full h-full object-cover">
-                <source src="temp/custom/images/slider/airplane_takeoff.mp4" type="video/mp4">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="{{ asset('temp/custom/images/slider/airplane_takeoff.mp4') }}" type="video/mp4">
             </video>
         </div>
-        
-        <!-- Image backgrounds for other slides -->
-        <div x-show="currentSlide === 1" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('temp/custom/images/slider/trucks.jpg');"></div>
-        
-        <div x-show="currentSlide === 2" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('temp/custom/images/slider/home-main.jpg');"></div>
-        
-        <div x-show="currentSlide === 3" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('temp/custom/images/slider/slide3.jpg');"></div>
-        
-        <!-- Dark overlay -->
-        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div x-show="currentSlide === 1" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/slider/trucks.jpg') }}');"></div>
+        <div x-show="currentSlide === 2" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/slider/home-main.jpg') }}');"></div>
+        <div x-show="currentSlide === 3" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/slider/slide3.jpg') }}');"></div>
+
+        <!-- Legibility wash, weighted to the bottom left where the copy sits -->
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/40 to-primary-900/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-900/70 via-transparent to-transparent"></div>
     </div>
 
-    <!-- Hero Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-        <div class="animate-fade-in">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                <span x-show="currentSlide === 0" x-cloak x-transition:enter="transition-all duration-1000 delay-300" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0">
-                    Leading Global<br><span class="text-primary-400">Logistics Service</span>
-                </span>
-                <span x-show="currentSlide === 1" x-cloak x-transition:enter="transition-all duration-1000 delay-300" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0">
-                    Fastest & Reliable<br><span class="text-primary-400">Courier Service</span>
-                </span>
-                <span x-show="currentSlide === 2" x-cloak x-transition:enter="transition-all duration-1000 delay-300" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0">
-                    Professional<br><span class="text-primary-400">Freight Solutions</span>
-                </span>
-                <span x-show="currentSlide === 3" x-cloak x-transition:enter="transition-all duration-1000 delay-300" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0">
-                    Industry Standard<br><span class="text-primary-400">Warehousing</span>
-                </span>
-            </h1>
-            
-            <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto leading-relaxed">
-                <span x-show="currentSlide === 0" x-cloak>We offer a full range of global freight services with unmatched reliability and speed.</span>
-                <span x-show="currentSlide === 1" x-cloak>We offer a full range of global, ocean-freight services including FCL, LCL and consolidation.</span>
-                <span x-show="currentSlide === 2" x-cloak>Professional shipping solutions tailored to meet your business needs worldwide.</span>
-                <span x-show="currentSlide === 3" x-cloak>Comprehensive and scalable warehousing solutions for modern businesses.</span>
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="about" class="bg-primary-600 text-white px-8 py-4 rounded-lg hover:bg-primary-700 transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-                    Learn More
-                </a>
-                <a href="contact" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-gray-900 transition-all duration-300 font-semibold text-lg">
-                    Contact Us <i class="fas fa-arrow-right ml-2"></i>
-                </a>
+    @include('includes.nav', ['overlay' => true])
+
+    <!-- Hero body, anchored to the bottom like the reference -->
+    <div class="relative z-10 flex-1 flex items-end">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-20 pt-16">
+            <div class="grid lg:grid-cols-12 gap-10 items-end">
+
+                <div class="lg:col-span-7 text-white">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.05] tracking-tight mb-8">
+                        Ready to see where<br>
+                        your cargo is <span class="text-accent-400">right now?</span>
+                    </h1>
+
+                    <!-- Primary action -->
+                    <form method="POST" action="{{ route('trackingresult') }}" class="max-w-xl">
+                        @csrf
+                        @if (Session::has('error'))
+                            <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-red-500/90 px-4 py-1.5 text-sm font-medium text-white">
+                                <i class="fas fa-exclamation-circle"></i> That tracking number was not found
+                            </p>
+                        @endif
+
+                        <div class="flex flex-col sm:flex-row items-stretch gap-2 rounded-2xl sm:rounded-full bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/25 p-2">
+                            <div class="relative flex-1">
+                                <i class="fas fa-box absolute left-5 top-1/2 -translate-y-1/2 text-white/50 text-sm"></i>
+                                <input type="text"
+                                       name="trackingnumber"
+                                       placeholder="Enter your tracking number"
+                                       aria-label="Tracking number"
+                                       class="w-full bg-transparent pl-12 pr-4 py-3 text-base text-white placeholder-white/60 border-0 focus:ring-0 focus:outline-none"
+                                       required>
+                            </div>
+                            <button type="submit"
+                                    class="group inline-flex items-center justify-center gap-3 rounded-xl sm:rounded-full bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition whitespace-nowrap">
+                                Track it
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
+                                    <i class="fas fa-arrow-right text-xs"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-white/70">
+                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> No account needed</span>
+                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> Live map and timeline</span>
+                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> Email updates at every step</span>
+                    </div>
+                </div>
+
+                <!-- Floating card, mirrors the reference bottom right panel -->
+                {{-- Desktop only: on small screens the tracking form is the hero
+                     content, so this card is hidden rather than stacked below it. --}}
+                <div class="hidden lg:block lg:col-span-5 lg:justify-self-end w-full max-w-md">
+                    {{-- Frosted glass: a light translucent fill over a strong backdrop
+                         blur, with a bright top edge so it catches light like glass. --}}
+                    <a href="{{ url('/services') }}"
+                       class="group block rounded-3xl bg-white/10 backdrop-blur-xl ring-1 ring-inset ring-white/25 shadow-2xl p-6 transition duration-300 hover:bg-white/15 hover:ring-white/40">
+                        <div class="flex items-center gap-6">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-4xl font-bold text-white leading-none drop-shadow-sm">
+                                    <span x-text="String(currentSlide + 1).padStart(2, '0')"></span><span class="text-xl font-medium text-white/60">/04</span>
+                                </p>
+
+                                <p class="mt-4 text-2xl font-semibold text-white leading-snug">See how we move it</p>
+
+                                <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-400">
+                                    Our services
+                                    <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
+                                </span>
+                            </div>
+
+                            <span class="relative shrink-0 h-32 w-36 rounded-2xl overflow-hidden ring-1 ring-white/25">
+                                <span class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                      style="background-image: url('{{ asset('temp/custom/images/slider/trucks.jpg') }}');"></span>
+                                <span class="absolute inset-0 bg-primary-900/25"></span>
+                                <span class="absolute inset-0 flex items-center justify-center">
+                                    <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 backdrop-blur text-primary-900 shadow-lg transition group-hover:scale-110 group-hover:bg-white">
+                                        <i class="fas fa-play text-sm ml-0.5"></i>
+                                    </span>
+                                </span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Slide Indicators -->
-    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-        <template x-for="i in slides" :key="i">
-            <button @click="currentSlide = i - 1" :class="currentSlide === (i - 1) ? 'bg-primary-500' : 'bg-white bg-opacity-50'" class="w-3 h-3 rounded-full transition-all duration-300"></button>
-        </template>
-    </div>
-
-    <!-- Scroll Down Indicator -->
-    <div class="absolute bottom-8 left-8 text-white animate-bounce">
-        <div class="flex flex-col items-center">
-            <span class="text-sm mb-2">Scroll Down</span>
-            <i class="fas fa-chevron-down"></i>
         </div>
     </div>
 </section>
+</div>
 
-<!-- Track & Trace Section -->
-<section class="relative -mt-16 z-20">
+<!-- Stats -->
+<section class="py-20 lg:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
-            @if (Session::has('error'))
-            <div class="mb-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-lg">
-                <div class="flex">
-                    <div class="flex-shrink-0">
-                        <i class="fas fa-exclamation-triangle text-red-400"></i>
+
+        <div class="text-center">
+            <span class="inline-block rounded-full bg-accent-400 px-4 py-1.5 text-sm font-bold text-primary-900">Stats</span>
+
+            <h2 class="mt-6 mx-auto max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-tight text-gray-900">
+                Tailored solutions for your<br class="hidden sm:block">
+                business requirements
+            </h2>
+        </div>
+
+        <div class="relative mt-16 lg:mt-20">
+            {{-- Rail across the four columns, drawn between the outer icon centres --}}
+            <div class="hidden md:block absolute top-0 left-[12.5%] right-[12.5%] border-t border-gray-200"></div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-14">
+                @foreach ([
+                    ['icon' => 'fa-truck-fast',   'value' => '32k',  'label' => 'Deliveries'],
+                    ['icon' => 'fa-star',         'value' => '2.8k', 'label' => 'Reviews'],
+                    ['icon' => 'fa-face-smile',   'value' => '1245', 'label' => 'Happy clients'],
+                    ['icon' => 'fa-globe',        'value' => '120',  'label' => 'Countries served'],
+                ] as $stat)
+                    <div class="relative flex flex-col items-center text-center">
+                        {{-- Drop line from the rail to the badge --}}
+                        <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
+
+                        <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-400 text-primary-900 shadow-sm">
+                            <i class="fas {{ $stat['icon'] }} text-2xl"></i>
+                        </div>
+
+                        <p class="mt-6 text-4xl lg:text-5xl font-semibold tracking-tight text-gray-900">{{ $stat['value'] }}</p>
+                        <p class="mt-2 text-gray-500">{{ $stat['label'] }}</p>
                     </div>
-                    <div class="ml-3">
-                        <p class="text-sm text-red-700">
-                            <strong>Error!</strong> You have entered an incorrect tracking number.
-                        </p>
-                    </div>
-                </div>
+                @endforeach
             </div>
-            @endif
-            
-            <div class="text-center mb-8">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Track & Trace Your Shipment</h2>
-                <p class="text-gray-600 text-lg">Enter your tracking number to get real-time updates on your package</p>
-            </div>
-            
-            <form method="POST" action="{{ route('trackingresult') }}" class="max-w-2xl mx-auto">
-                @csrf
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <div class="flex-1">
-                        <input type="text" 
-                               name="trackingnumber" 
-                               placeholder="Enter your tracking number..." 
-                               class="w-full px-6 py-4 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all" 
-                               required>
-                    </div>
-                    <button type="submit" 
-                            class="bg-primary-600 text-white px-8 py-4 rounded-lg hover:bg-primary-700 transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl whitespace-nowrap">
-                        <i class="fas fa-search mr-2"></i>Track Shipment
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 </section>
@@ -137,7 +175,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Air Freight -->
             <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/services/service1.jpg');">
+                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service1.jpg') }}');">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
                     <div class="absolute top-4 left-4">
                         <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
@@ -148,9 +186,9 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold text-gray-900 mb-3">Air Freight</h3>
                     <p class="text-gray-600 mb-4">
-                        {{$settings->site_name}}, as an IATA-endorsed air forwarder, offers professional and reliable global air-freight solutions.
+                        {{$settings->site_name}}, as an IATA-endorsed air forwarder, offers professional and reliable global air freight
                     </p>
-                    <a href="services" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
+                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
                     </a>
                 </div>
@@ -158,7 +196,7 @@
 
             <!-- Sea/Ocean Freight -->
             <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/services/service2.jpg');">
+                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service2.jpg') }}');">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
                     <div class="absolute top-4 left-4">
                         <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
@@ -169,9 +207,9 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold text-gray-900 mb-3">Sea/Ocean Freight</h3>
                     <p class="text-gray-600 mb-4">
-                        International ocean freight shipping import and export services. FCL, LCL shipments, port to port or door to door.
+                        International ocean freight import and export, FCL and LCL, port to port or door to door
                     </p>
-                    <a href="services" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
+                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
                     </a>
                 </div>
@@ -179,7 +217,7 @@
 
             <!-- Road Transportation -->
             <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/services/service3.jpg');">
+                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service3.jpg') }}');">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
                     <div class="absolute top-4 left-4">
                         <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
@@ -190,30 +228,9 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold text-gray-900 mb-3">Road Transportation</h3>
                     <p class="text-gray-600 mb-4">
-                        Highly experienced and dependable, {{$settings->site_name}} is a trusted partner in domestic road transportation.
+                        Highly experienced and dependable, {{$settings->site_name}} is a trusted partner in domestic road transportation
                     </p>
-                    <a href="services" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Diplomatic Services -->
-            <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/services/service4.jpg');">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute top-4 left-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-shield-alt text-white text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Diplomatic Bag & Secure Logistics</h3>
-                    <p class="text-gray-600 mb-4">
-                        Global secure mail and equipment delivery service with complete confidence and security.
-                    </p>
-                    <a href="diplomatic" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
+                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
                     </a>
                 </div>
@@ -221,7 +238,7 @@
 
             <!-- Warehousing -->
             <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/services/service5.jpg');">
+                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service5.jpg') }}');">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
                     <div class="absolute top-4 left-4">
                         <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
@@ -232,9 +249,9 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold text-gray-900 mb-3">Warehousing</h3>
                     <p class="text-gray-600 mb-4">
-                        Shared and dedicated warehousing solutions supported by state-of-the-art technology and warehouse services.
+                        Shared and dedicated warehousing backed by modern technology and handling
                     </p>
-                    <a href="services" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
+                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
                     </a>
                 </div>
@@ -242,7 +259,7 @@
 
             <!-- Packaging & Storage -->
             <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('temp/custom/images/services/service6.jpg');">
+                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service6.jpg') }}');">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
                     <div class="absolute top-4 left-4">
                         <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
@@ -253,9 +270,9 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold text-gray-900 mb-3">Packaging & Storage</h3>
                     <p class="text-gray-600 mb-4">
-                        Professional packaging and storage solutions for raw materials, electronics, and finished goods with cargo insurance.
+                        Packaging and storage for raw materials, electronics and finished goods, with cargo insurance
                     </p>
-                    <a href="services" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
+                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
                         Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
                     </a>
                 </div>
@@ -282,7 +299,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">Track & Trace</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    Fast and reliable way to check the real-time status of your shipment with our advanced tracking system.
+                    Check the real time status of your shipment in seconds
                 </p>
             </div>
 
@@ -293,7 +310,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">Secure Warehousing</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    We leverage a network of operational warehousing facilities with state-of-the-art security systems.
+                    A network of operational warehouses with modern security systems
                 </p>
             </div>
 
@@ -304,7 +321,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">Express Delivery</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    We service your shipments via a diverse operating infrastructure for fastest delivery times.
+                    A diverse operating infrastructure built for the fastest delivery times
                 </p>
             </div>
 
@@ -315,7 +332,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">Domestic Services</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    Next business day delivery for time-sensitive parcels with comprehensive domestic coverage.
+                    Next business day delivery for time sensitive parcels, nationwide
                 </p>
             </div>
 
@@ -326,7 +343,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">Global Coverage</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    US, Europe & Worldwide coverage by sea & air. We offer a broad range of international freight services.
+                    US, Europe and worldwide coverage by sea and air
                 </p>
             </div>
 
@@ -337,7 +354,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">24/7 Support</h3>
                 <p class="text-gray-600 leading-relaxed">
-                    Get excellent 24/7 online support and expert advice from our dedicated customer service team.
+                    Round the clock online support and expert advice from our team
                 </p>
             </div>
         </div>
@@ -557,7 +574,7 @@
                     </div>
                     <div>
                         <div class="font-semibold text-gray-900">Monique Pete</div>
-                        <div class="text-sm text-gray-500">Logistics Manager, Martrax Inc.</div>
+                        <div class="text-sm text-gray-500">Logistics Manager, Harper Goods LLC, New York</div>
                     </div>
                 </div>
             </div>
@@ -582,7 +599,7 @@
                     </div>
                     <div>
                         <div class="font-semibold text-gray-900">Steve Anderson</div>
-                        <div class="text-sm text-gray-500">President/Owner, Duplication Factory</div>
+                        <div class="text-sm text-gray-500">Operations Director, Northgate Supply Co, Boston</div>
                     </div>
                 </div>
             </div>
@@ -607,7 +624,7 @@
                     </div>
                     <div>
                         <div class="font-semibold text-gray-900">Cathy Beckman</div>
-                        <div class="text-sm text-gray-500">Logistics Team, Oxea Chemicals</div>
+                        <div class="text-sm text-gray-500">Supply Chain Lead, Bishopsgate Trading, London</div>
                     </div>
                 </div>
             </div>
@@ -625,19 +642,19 @@
         
         <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60 hover:opacity-100 transition-opacity duration-300">
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-01.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-01.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-02.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-02.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-03.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-03.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-04.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-04.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
             <div class="flex justify-center">
-                <img src="temp/custom/images/content/partner-05.png" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                <img src="{{ asset('temp/custom/images/content/partner-05.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
             </div>
         </div>
     </div>
@@ -651,13 +668,13 @@
                 Ready to Ship with Confidence?
             </h2>
             <p class="text-xl text-primary-100 mb-8 leading-relaxed">
-                Get started with our professional logistics services today. Contact us for a free quote and experience the difference.
+                Tell us what you are shipping and we will send you a quote
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="contact" class="bg-white text-primary-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
+                <a href="{{ url('/contact') }}" class="bg-white text-primary-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
                     Get Free Quote
                 </a>
-                <a href="order" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300 font-semibold text-lg">
+                <a href="{{ url('/order') }}" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300 font-semibold text-lg">
                     Track Shipment
                 </a>
             </div>

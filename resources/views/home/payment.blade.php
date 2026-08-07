@@ -302,25 +302,53 @@
                                     Account Details
                                 </h3>
                                 
-                                <div class="relative">
-                                    <div class="flex">
-                                        <input type="text"
-                                               value="{{ $payment_mode->wallet_address }}"
-                                               class="flex-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-l-lg px-4 py-3 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                                               readonly>
-                                        <button type="button"
-                                                @click="copyToClipboard('{{ $payment_mode->wallet_address }}')"
-                                                class="px-4 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 border border-blue-600 dark:border-blue-700 rounded-r-lg text-white transition-all duration-200 flex items-center gap-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                            </svg>
-                                            <span x-text="copied ? 'Copied!' : 'Copy'" class="text-sm font-medium"></span>
-                                        </button>
+                                @php
+                                    // Bank transfers show account details; wallet-based methods show an address to copy.
+                                    $bankRows = array_filter([
+                                        'Bank' => $payment_mode->bankname,
+                                        'Account name' => $payment_mode->account_name,
+                                        'Account number' => $payment_mode->account_number,
+                                        'SWIFT / BIC' => $payment_mode->swift_code,
+                                    ]);
+                                @endphp
+
+                                @if ($bankRows)
+                                    <div class="rounded-lg border border-gray-300 dark:border-gray-700 divide-y divide-gray-200 dark:divide-gray-700 overflow-hidden">
+                                        @foreach ($bankRows as $label => $value)
+                                            <div class="flex items-center justify-between gap-4 px-4 py-3 bg-white dark:bg-gray-800">
+                                                <span class="text-sm text-gray-500 dark:text-gray-400">{{ $label }}</span>
+                                                <span class="text-sm font-medium text-gray-900 dark:text-white text-right break-all">{{ $value }}</span>
+                                            </div>
+                                        @endforeach
                                     </div>
                                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
                                         Please send exact amount: {{ $settings->currency }}{{ number_format($amount, 2) }}
                                     </p>
-                                </div>
+                                @elseif ($payment_mode->wallet_address)
+                                    <div class="relative">
+                                        <div class="flex">
+                                            <input type="text"
+                                                   value="{{ $payment_mode->wallet_address }}"
+                                                   class="flex-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-l-lg px-4 py-3 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                   readonly>
+                                            <button type="button"
+                                                    @click="copyToClipboard('{{ $payment_mode->wallet_address }}')"
+                                                    class="px-4 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 border border-blue-600 dark:border-blue-700 rounded-r-lg text-white transition-all duration-200 flex items-center gap-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                                </svg>
+                                                <span x-text="copied ? 'Copied!' : 'Copy'" class="text-sm font-medium"></span>
+                                            </button>
+                                        </div>
+                                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                            Please send exact amount: {{ $settings->currency }}{{ number_format($amount, 2) }}
+                                        </p>
+                                    </div>
+                                @else
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                                        Payment details for this method have not been configured yet. Please contact support.
+                                    </p>
+                                @endif
                             </div>
 
                             <!-- File Upload Section -->
@@ -409,7 +437,8 @@
 
                 <!-- Right Column: QR Code and Shipping Information -->
                 <div class="lg:col-span-1 space-y-6">
-                    <!-- QR Code Section -->
+                    <!-- QR Code Section: only meaningful for wallet-based methods -->
+                    @if ($payment_mode->wallet_address)
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
                         <div class="bg-blue-600 px-6 py-4">
                             <h3 class="text-lg font-semibold text-white flex items-center gap-2">
@@ -438,6 +467,7 @@
                             </p>
                         </div>
                     </div>
+                    @endif
 
                     <!-- Shipment Information -->
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">

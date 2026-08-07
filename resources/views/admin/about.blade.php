@@ -4,314 +4,395 @@
     @include('admin.sidebar')
     <div class="main-panel">
         <div class="content">
-            <div class="page-inner">
-                <div class="mt-2 mb-4">
-                    <h3 class="fw-bold mb-3">About Roddy Technologies</h3>
-                    <p class="text-muted">Professional PHP Script Development & Support Services</p>
-                </div>
+            <div class="page-inner rt-page">
 
                 <x-danger-alert />
                 <x-success-alert />
 
-                <!-- Hero Section -->
-                <div class="row mb-4">
-                    <div class="col-12">
-                        <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                            <div class="card-body text-center text-white py-5">
-                                <div class="mb-4">
-                                    <i class="fas fa-code fa-4x mb-3 opacity-75"></i>
-                                </div>
-                                <h1 class="display-4 fw-bold mb-3">Roddy Technologies</h1>
-                                <p class="lead mb-4">Expert Laravel PHP Script Development & Professional Support Services</p>
-                                <div class="row justify-content-center">
-                                    <div class="col-md-8">
-                                        <p class="mb-4">We specialize in creating custom Laravel PHP applications, providing professional installation services, and delivering ongoing support for businesses worldwide.</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-center gap-3 flex-wrap">
-                                    <a href="https://discord.gg/wQbNxCRuBR" target="_blank" class="btn btn-light btn-lg px-4">
-                                        <i class="fab fa-discord me-2"></i>Get Support
-                                    </a>
-                                    <a href="https://roddytechgroup.com/" target="_blank" class="btn btn-outline-light btn-lg px-4">
-                                        <i class="fas fa-globe me-2"></i>Visit Website
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Hero -->
+                <section class="rt-hero">
+                    <p class="rt-eyebrow">Roddy Technologies</p>
+                    <h1 class="rt-hero-title">Scripts built properly.<br>Supported for life.</h1>
+                    <p class="rt-hero-sub">
+                        Custom Laravel development, professional installation and ongoing support
+                        for businesses worldwide
+                    </p>
+
+                    <div class="rt-actions">
+                        <a href="https://discord.gg/nppG3GAt9v" target="_blank" rel="noopener" class="rt-btn rt-btn-light">
+                            <i class="fab fa-discord"></i> Get support
+                        </a>
+                        <a href="https://roddytechnologies.com" target="_blank" rel="noopener" class="rt-btn rt-btn-ghost">
+                            Visit website <i class="fas fa-arrow-right rt-btn-arrow"></i>
+                        </a>
                     </div>
-                </div>
+                </section>
 
-                <!-- Services Grid -->
-                <div class="row g-4">
-                    <!-- Custom Development -->
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card h-100 shadow-sm border-0 hover-shadow-lg transition-all">
-                            <div class="card-body text-center p-4">
-                                <div class="mb-3">
-                                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 rounded-circle" style="width: 80px; height: 80px;">
-                                        <i class="fas fa-code text-primary fa-2x"></i>
-                                    </div>
-                                </div>
-                                <h5 class="card-title fw-bold text-dark">Custom Development</h5>
-                                <p class="card-text text-muted small">Laravel PHP Script Development tailored to your business needs</p>
-                                <div class="mt-auto">
-                                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">Custom Solutions</span>
-                                </div>
-                            </div>
-                        </div>
+                <!-- What we do -->
+                <section class="rt-section">
+                    <h2 class="rt-h2">What we do</h2>
+
+                    <div class="rt-grid rt-grid-4">
+                        @foreach ([
+                            ['icon' => 'fa-code',        'title' => 'Custom development', 'body' => 'Laravel applications built around how your business actually works'],
+                            ['icon' => 'fa-server',      'title' => 'Installation',       'body' => 'Setup, database, SSL and server configuration handled end to end'],
+                            ['icon' => 'fa-life-ring',   'title' => 'Lifetime support',   'body' => 'Fixes, security patches and updates for as long as you run it'],
+                            ['icon' => 'fa-wand-magic-sparkles', 'title' => 'Customization', 'body' => 'Branding, UI and interface work that makes the product yours'],
+                        ] as $card)
+                            <article class="rt-card">
+                                <span class="rt-icon"><i class="fas {{ $card['icon'] }}"></i></span>
+                                <h3 class="rt-card-title">{{ $card['title'] }}</h3>
+                                <p class="rt-card-body">{{ $card['body'] }}</p>
+                            </article>
+                        @endforeach
                     </div>
+                </section>
 
-                    <!-- Installation Service -->
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card h-100 shadow-sm border-0 hover-shadow-lg transition-all">
-                            <div class="card-body text-center p-4">
-                                <div class="mb-3">
-                                    <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle" style="width: 80px; height: 80px;">
-                                        <i class="fas fa-cogs text-success fa-2x"></i>
-                                    </div>
-                                </div>
-                                <h5 class="card-title fw-bold text-dark">Installation & Setup</h5>
-                                <p class="card-text text-muted small">Professional script installation and server configuration</p>
-                                <div class="mt-auto">
-                                    <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">Quick Setup</span>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Detail -->
+                <section class="rt-section">
+                    <div class="rt-grid rt-grid-2">
+                        <article class="rt-panel">
+                            <h3 class="rt-panel-title">Custom Laravel development</h3>
+                            <p class="rt-panel-body">
+                                Need a feature that does not exist yet, or a script built from scratch?
+                                We modify existing systems and build new ones
+                            </p>
+                            <ul class="rt-list">
+                                <li>Courier and shipment tracking software</li>
+                                <li>Online banking systems</li>
+                                <li>Investment and trading platforms</li>
+                                <li>Custom feature integration</li>
+                            </ul>
+                        </article>
+
+                        <article class="rt-panel">
+                            <h3 class="rt-panel-title">Installation and setup</h3>
+                            <p class="rt-panel-body">
+                                Not comfortable with servers? We handle the whole install so you can
+                                start using the product the same day
+                            </p>
+                            <ul class="rt-list">
+                                <li>Quick and secure setup</li>
+                                <li>Database configuration</li>
+                                <li>SSL certificate setup</li>
+                                <li>Bug fixes and optimisation</li>
+                            </ul>
+                        </article>
+
+                        <article class="rt-panel">
+                            <h3 class="rt-panel-title">Lifetime support and updates</h3>
+                            <p class="rt-panel-body">
+                                Every script stays secure, fast and compatible with current versions
+                                of PHP and Laravel
+                            </p>
+                            <ul class="rt-list">
+                                <li>Technical support for minor issues</li>
+                                <li>Bug fixes and performance work</li>
+                                <li>Security and feature updates</li>
+                                <li>Expert guidance and consultation</li>
+                            </ul>
+                        </article>
+
+                        <article class="rt-panel">
+                            <h3 class="rt-panel-title">Branding and design</h3>
+                            <p class="rt-panel-body">
+                                Interface and identity work so the product looks like it belongs
+                                to your company, not a template
+                            </p>
+                            <ul class="rt-list">
+                                <li>Custom logo and branding</li>
+                                <li>UI and UX enhancements</li>
+                                <li>Mobile and SEO optimisation</li>
+                                <li>Modern responsive design</li>
+                            </ul>
+                        </article>
                     </div>
+                </section>
 
-                    <!-- Support & Updates -->
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card h-100 shadow-sm border-0 hover-shadow-lg transition-all">
-                            <div class="card-body text-center p-4">
-                                <div class="mb-3">
-                                    <div class="d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 rounded-circle" style="width: 80px; height: 80px;">
-                                        <i class="fas fa-life-ring text-warning fa-2x"></i>
-                                    </div>
-                                </div>
-                                <h5 class="card-title fw-bold text-dark">Lifetime Support</h5>
-                                <p class="card-text text-muted small">Ongoing support, updates, and security enhancements</p>
-                                <div class="mt-auto">
-                                    <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2">24/7 Support</span>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Contact -->
+                <section class="rt-contact">
+                    <h2 class="rt-contact-title">Ready to get started?</h2>
+                    <p class="rt-contact-sub">Reach us on any of these for a quote or a consultation</p>
+
+                    <div class="rt-grid rt-grid-3">
+                        <a href="https://discord.gg/nppG3GAt9v" target="_blank" rel="noopener" class="rt-tile">
+                            <span class="rt-tile-icon"><i class="fab fa-discord"></i></span>
+                            <span class="rt-tile-label">Discord</span>
+                            <span class="rt-tile-value">Join the server</span>
+                        </a>
+
+                        <a href="https://roddytechnologies.com" target="_blank" rel="noopener" class="rt-tile">
+                            <span class="rt-tile-icon"><i class="fas fa-globe"></i></span>
+                            <span class="rt-tile-label">Website</span>
+                            <span class="rt-tile-value">roddytechnologies.com</span>
+                        </a>
+
+                        <a href="tel:+19402386229" class="rt-tile">
+                            <span class="rt-tile-icon"><i class="fas fa-phone"></i></span>
+                            <span class="rt-tile-label">Phone</span>
+                            <span class="rt-tile-value">+1 940 238 6229</span>
+                        </a>
                     </div>
-
-                    <!-- Customization -->
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card h-100 shadow-sm border-0 hover-shadow-lg transition-all">
-                            <div class="card-body text-center p-4">
-                                <div class="mb-3">
-                                    <div class="d-inline-flex align-items-center justify-content-center bg-info bg-opacity-10 rounded-circle" style="width: 80px; height: 80px;">
-                                        <i class="fas fa-palette text-info fa-2x"></i>
-                                    </div>
-                                </div>
-                                <h5 class="card-title fw-bold text-dark">Website Customization</h5>
-                                <p class="card-text text-muted small">Custom branding and UI/UX design enhancements</p>
-                                <div class="mt-auto">
-                                    <span class="badge bg-info bg-opacity-10 text-info px-3 py-2">Custom Design</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Detailed Services -->
-                <div class="row mt-5">
-                    <!-- Custom Laravel Development -->
-                    <div class="col-lg-6 mb-4">
-                        <div class="card border-0 shadow-sm h-100">
-                            <div class="card-header bg-primary text-white border-0">
-                                <h5 class="mb-0 fw-bold">
-                                    <i class="fas fa-laptop-code me-2"></i>Custom Laravel PHP Script Development
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <p class="text-muted mb-3">Need a unique feature or a custom-built Laravel PHP script? Our expert developers can modify existing scripts or create brand-new solutions to fit your business needs.</p>
-
-                                <div class="row mb-3">
-                                    <div class="col-12">
-                                        <h6 class="fw-bold text-dark">Specializations:</h6>
-                                        <ul class="list-unstyled">
-                                            <li class="mb-2"><i class="fas fa-bitcoin text-warning me-2"></i>Bitcoin Investment Platforms</li>
-                                            <li class="mb-2"><i class="fas fa-university text-primary me-2"></i>Online Banking Systems</li>
-                                            <li class="mb-2"><i class="fas fa-exchange-alt text-success me-2"></i>Crypto Exchange Platforms</li>
-                                            <li class="mb-2"><i class="fas fa-shipping-fast text-info me-2"></i>Courier Tracking Software</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex flex-wrap gap-2 mb-3">
-                                    <span class="badge bg-success">✅ Custom Feature Integration</span>
-                                    <span class="badge bg-success">✅ Fully Responsive & Secure</span>
-                                    <span class="badge bg-success">✅ Fast Turnaround</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Installation Service -->
-                    <div class="col-lg-6 mb-4">
-                        <div class="card border-0 shadow-sm h-100">
-                            <div class="card-header bg-success text-white border-0">
-                                <h5 class="mb-0 fw-bold">
-                                    <i class="fas fa-server me-2 text-white"></i>Script Installation & Setup Service
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <p class="text-muted mb-3">Not familiar with server setups or script installations? Let our team handle everything! We offer professional script installation services.</p>
-
-                                <div class="mb-3">
-                                    <h6 class="fw-bold text-dark">What's Included:</h6>
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <ul class="list-unstyled">
-                                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Quick & Secure Setup</li>
-                                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Database Configuration</li>
-                                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bug Fixes & Optimization</li>
-                                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>SSL Certificate Setup</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="alert alert-info border-0 mb-0">
-                                    <i class="fas fa-info-circle me-2 text white"></i>
-                                    <strong>Hassle-Free:</strong> Start using your script without any technical headaches!
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Lifetime Support -->
-                    <div class="col-lg-6 mb-4">
-                        <div class="card border-0 shadow-sm h-100">
-                            <div class="card-header bg-warning text-dark border-0">
-                                <h5 class="mb-0 fw-bold">
-                                    <i class="fas fa-shield-alt me-2 text-white"></i>Lifetime Support & Updates
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <p class="text-muted mb-3">We provide lifetime support and periodic updates for our PHP scripts, ensuring they stay secure, fast, and compatible with the latest technologies.</p>
-
-                                <div class="mb-3">
-                                    <h6 class="fw-bold text-dark">Support Includes:</h6>
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <ul class="list-unstyled">
-                                                <li class="mb-2"><i class="fas fa-tools text-primary me-2"></i>Technical Support for Minor Issues</li>
-                                                <li class="mb-2"><i class="fas fa-bug text-danger me-2"></i>Bug Fixes & Performance Enhancements</li>
-                                                <li class="mb-2"><i class="fas fa-shield-alt text-success me-2"></i>Security & Feature Updates</li>
-                                                <li class="mb-2"><i class="fas fa-comments text-info me-2"></i>Expert Guidance & Consultation</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="text-center">
-                                    <span class="badge bg-warning bg-opacity-10 text-warning px-4 py-2 fs-6">Always Up-to-Date & Secure</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Website Customization -->
-                    <div class="col-lg-6 mb-4">
-                        <div class="card border-0 shadow-sm h-100">
-                            <div class="card-header bg-info text-white border-0">
-                                <h5 class="mb-0 fw-bold">
-                                    <i class="fas fa-paint-brush me-2"></i>Website Customization & Branding
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <p class="text-muted mb-3">Want to give your website a professional and unique look? We offer custom branding and UI/UX enhancements to match your business identity.</p>
-
-                                <div class="mb-3">
-                                    <h6 class="fw-bold text-dark">Design Services:</h6>
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <ul class="list-unstyled">
-                                                <li class="mb-2"><i class="fas fa-palette text-primary me-2"></i>Custom Logo & Branding</li>
-                                                <li class="mb-2"><i class="fas fa-mobile-alt text-success me-2"></i>UI/UX Enhancements</li>
-                                                <li class="mb-2"><i class="fas fa-search text-warning me-2"></i>Mobile & SEO Optimization</li>
-                                                <li class="mb-2"><i class="fas fa-eye text-info me-2"></i>Modern Responsive Design</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="alert alert-success border-0 mb-0">
-                                    <i class="fas fa-target me-2"></i>
-                                    <strong>Goal:</strong> Create a website that truly represents your brand!
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Section -->
-                <div class="row mt-5">
-                    <div class="col-12">
-                        <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
-                            <div class="card-body text-center text-white py-5">
-                                <h3 class="fw-bold mb-4">Ready to Get Started?</h3>
-                                <p class="lead mb-4">Contact us today for a personalized quote and consultation</p>
-
-                                <div class="row justify-content-center">
-                                    <div class="col-md-8">
-                                        <div class="row g-3">
-                                            <div class="col-md-4">
-                                                <div class="p-3 bg-white rounded">
-                                                    <i class="fab fa-discord fa-2x mb-2 text-dark"></i>
-                                                    <h6 class="fw-bold text-dark">Discord Support</h6>
-                                                    <a href="https://discord.gg/wQbNxCRuBR" target="_blank" class="btn btn-primary btn-sm">Join Server</a>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <div class="p-3 bg-white rounded">
-                                                    <i class="fas fa-globe fa-2x mb-2 text-dark"></i>
-                                                    <h6 class="fw-bold text-dark">Visit Website</h6>
-                                                    <a href="https://roddytechgroup.com/" target="_blank" class="btn btn-primary btn-sm">roddytechgroup.com</a>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <div class="p-3 bg-white rounded">
-                                                    <i class="fas fa-phone fa-2x mb-2 text-dark"></i>
-                                                    <h6 class="fw-bold text-dark">Phone Support</h6>
-                                                    <a href="tel:+237676700173" class="btn btn-primary btn-sm">+237676700173</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
     </div>
 
     <style>
-        .hover-shadow-lg:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+        /* Scoped to this page with the .rt- prefix so it cannot affect the
+           rest of the admin theme. */
+        .rt-page {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            color: #1d1d1f;
         }
 
-        .transition-all {
-            transition: all 0.3s ease-in-out;
+        .rt-page .rt-section { margin: 88px 0; }
+
+        /* Hero ---------------------------------------------------------- */
+        .rt-page .rt-hero {
+            background: linear-gradient(160deg, #0b3aa8 0%, #1d4ed8 45%, #2563eb 100%);
+            border-radius: 28px;
+            padding: 96px 32px 104px;
+            text-align: center;
+            color: #fff;
         }
 
-        .card-header {
-            border-bottom: none !important;
+        .rt-page .rt-eyebrow {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            color: rgba(255, 255, 255, .72);
+            margin: 0 0 14px;
         }
 
-        .badge {
-            font-size: 0.75rem;
+        .rt-page .rt-hero-title {
+            font-size: clamp(34px, 5vw, 62px);
+            font-weight: 700;
+            letter-spacing: -.025em;
+            line-height: 1.06;
+            margin: 0 0 22px;
+            color: #fff;
         }
 
-        .alert {
-            border-radius: 0.5rem;
+        .rt-page .rt-hero-sub {
+            font-size: clamp(17px, 1.6vw, 21px);
+            line-height: 1.5;
+            color: rgba(255, 255, 255, .8);
+            max-width: 620px;
+            margin: 0 auto 36px;
+        }
+
+        .rt-page .rt-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .rt-page .rt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border-radius: 980px;
+            padding: 13px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform .25s ease, background-color .25s ease, opacity .25s ease;
+        }
+
+        .rt-page .rt-btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+        .rt-page .rt-btn-light { background: #fff; color: #0b3aa8; }
+        .rt-page .rt-btn-light:hover { background: #f2f4ff; color: #0b3aa8; }
+
+        .rt-page .rt-btn-ghost {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .55);
+        }
+        .rt-page .rt-btn-ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+        .rt-page .rt-btn-arrow { font-size: 12px; }
+
+        /* Headings ------------------------------------------------------ */
+        .rt-page .rt-h2 {
+            font-size: clamp(26px, 3vw, 40px);
+            font-weight: 700;
+            letter-spacing: -.02em;
+            text-align: center;
+            margin: 0 0 44px;
+            color: #1d1d1f;
+        }
+
+        /* Grids --------------------------------------------------------- */
+        .rt-page .rt-grid { display: grid; gap: 20px; }
+        .rt-page .rt-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .rt-page .rt-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .rt-page .rt-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        @media (max-width: 1100px) {
+            .rt-page .rt-grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 760px) {
+            .rt-page .rt-grid-4,
+            .rt-page .rt-grid-3,
+            .rt-page .rt-grid-2 { grid-template-columns: 1fr; }
+            .rt-page .rt-hero { padding: 64px 22px 72px; border-radius: 22px; }
+            .rt-page .rt-section { margin: 60px 0; }
+        }
+
+        /* Cards --------------------------------------------------------- */
+        .rt-page .rt-card {
+            background: #f5f5f7;
+            border-radius: 20px;
+            padding: 32px 26px;
+            text-align: center;
+        }
+
+        .rt-page .rt-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #fff;
+            color: #1d4ed8;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .rt-page .rt-card-title {
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            margin: 0 0 8px;
+            color: #1d1d1f;
+        }
+
+        .rt-page .rt-card-body {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #6e6e73;
+            margin: 0;
+        }
+
+        /* Panels -------------------------------------------------------- */
+        .rt-page .rt-panel {
+            background: #fff;
+            border: 1px solid #e8e8ed;
+            border-radius: 20px;
+            padding: 34px 32px;
+        }
+
+        .rt-page .rt-panel-title {
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: -.015em;
+            margin: 0 0 12px;
+            color: #1d1d1f;
+        }
+
+        .rt-page .rt-panel-body {
+            font-size: 16px;
+            line-height: 1.55;
+            color: #6e6e73;
+            margin: 0 0 22px;
+        }
+
+        .rt-page .rt-list { list-style: none; padding: 0; margin: 0; }
+
+        .rt-page .rt-list li {
+            position: relative;
+            padding: 11px 0 11px 26px;
+            font-size: 15px;
+            color: #1d1d1f;
+            border-top: 1px solid #f0f0f2;
+        }
+
+        .rt-page .rt-list li:first-child { border-top: 0; }
+
+        .rt-page .rt-list li::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            margin-top: -3px;
+            border-radius: 50%;
+            background: #1d4ed8;
+        }
+
+        /* Contact ------------------------------------------------------- */
+        .rt-page .rt-contact {
+            background: #f5f5f7;
+            border-radius: 28px;
+            padding: 76px 32px 84px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .rt-page .rt-contact-title {
+            font-size: clamp(26px, 3vw, 40px);
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin: 0 0 10px;
+            color: #1d1d1f;
+        }
+
+        .rt-page .rt-contact-sub {
+            font-size: 17px;
+            color: #6e6e73;
+            margin: 0 auto 42px;
+            max-width: 520px;
+        }
+
+        .rt-page .rt-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-decoration: none;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .rt-page .rt-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+            text-decoration: none;
+        }
+
+        .rt-page .rt-tile-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #eef2ff;
+            color: #1d4ed8;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .rt-page .rt-tile-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .03em;
+            text-transform: uppercase;
+            color: #6e6e73;
+        }
+
+        .rt-page .rt-tile-value {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1d4ed8;
         }
     </style>
 @endsection

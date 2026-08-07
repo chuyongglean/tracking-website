@@ -64,7 +64,12 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-900 mb-2">Call Us</h3>
                 <p class="text-gray-600 mb-4">Our support team is available 24/7</p>
-                <p class="text-lg font-medium text-primary-600">TOLL FREE</p>
+                @if ($settings->whatsapp)
+                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings->whatsapp) }}"
+                       class="text-lg font-medium text-primary-600 hover:underline">{{ $settings->whatsapp }}</a>
+                @else
+                    <p class="text-lg font-medium text-primary-600">TOLL FREE</p>
+                @endif
             </div>
             
             <!-- Email Card -->
@@ -346,7 +351,7 @@
                 Experience premium shipping and logistics services with our global network.
             </p>
             <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-                <a href="track-order" class="bg-white text-primary-700 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                <a href="{{ url('/order') }}" class="bg-white text-primary-700 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
                     <i class="fas fa-search mr-2"></i>
                     Track Shipment
                 </a>

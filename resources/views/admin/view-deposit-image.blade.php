@@ -1,5 +1,5 @@
 <?php
-if (Auth('admin')->User()->dashboard_style == 'light') {
+if (Auth('admin')->User()->dashboard_style != 'dark') {
     $text = 'dark';
 } else {
     $text = 'light';
@@ -90,5 +90,4 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
         </div> <!-- page-content -->
     </div> <!-- main-content -->
     
-    @include('admin.footer')
 @endsection

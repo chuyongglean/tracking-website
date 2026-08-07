@@ -1,5 +1,5 @@
 <?php
-if (Auth('admin')->User()->dashboard_style == 'light') {
+if (Auth('admin')->User()->dashboard_style != 'dark') {
     $text = 'dark';
 } else {
     $text = 'light';
@@ -88,6 +88,14 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                                     <tr>
                                                         <th width="30%">Name:</th>
                                                         <td>{{ $shipment->sname }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Phone:</th>
+                                                        <td>{{ $shipment->sphone ?: '—' }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Email:</th>
+                                                        <td>{{ $shipment->semail ?: '—' }}</td>
                                                     </tr>
                                                     <tr>
                                                         <th>Address:</th>

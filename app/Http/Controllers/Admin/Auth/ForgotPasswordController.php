@@ -2,17 +2,31 @@
 
 namespace App\Http\Controllers\Admin\Auth;
 
-use App\Actions\Fortify\PasswordValidationRules;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Mail\NewNotification;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rules\Password;
 
 class ForgotPasswordController extends Controller
 {
-    use PasswordValidationRules;
+    /**
+     * Validation rules for a new admin password.
+     *
+     * @return array
+     */
+    protected function passwordRules()
+    {
+        return [
+            'required',
+            'string',
+            'confirmed',
+            Password::min(6)->mixedCase()->numbers()->symbols()->uncompromised(),
+        ];
+    }
+
     public function forgotPassword()
     {
         return view('auth.admin-forgot-password', []);

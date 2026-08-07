@@ -9,7 +9,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $settings->site_name }} | {{ $title }}</title>
-    <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('default-favicon.png')) }}" type="image/png" />
+    <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png')) }}" type="image/png" />
     @stack('style')
     @section('styles')
         <script src="unpkg.com/metaapi.cloud-sdk/index.js"></script>

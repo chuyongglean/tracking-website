@@ -93,7 +93,7 @@
         }
     </script>
     <!-- Favicon -->
-    <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('default-favicon.png')) }}" sizes="any">
+    <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png')) }}" sizes="any">
 
     <!-- Demo script -->
     <script>

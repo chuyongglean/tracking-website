@@ -1,5 +1,5 @@
 <?php
-if (Auth('admin')->User()->dashboard_style == 'light') {
+if (Auth('admin')->User()->dashboard_style != 'dark') {
     $text = 'dark';
 } else {
     $text = 'light';
@@ -88,6 +88,14 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                                     <div class="form-group">
                                                         <label for="sname">Sender Name <span class="text-danger">*</span></label>
                                                         <input type="text" class="form-control" id="sname" name="sname" value="{{ old('sname', $shipment->sname) }}" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="sphone">Sender Phone <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="sphone" name="sphone" value="{{ old('sphone', $shipment->sphone) }}" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="semail">Sender Email</label>
+                                                        <input type="email" class="form-control" id="semail" name="semail" value="{{ old('semail', $shipment->semail) }}">
                                                     </div>
                                                     <div class="form-group">
                                                         <label for="saddress">Sender Address <span class="text-danger">*</span></label>

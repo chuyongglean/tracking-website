@@ -1,5 +1,5 @@
 <?php
-if (Auth('admin')->User()->dashboard_style == 'light') {
+if (Auth('admin')->User()->dashboard_style != 'dark') {
     $text = 'dark';
     $bg = 'light';
 } else {
@@ -42,9 +42,6 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                         </di>
                         <div class="card p-md-5 p-2 shadow-lg ">
                             <ul class="nav nav-pills">
-                                {{-- <li class="nav-item">
-                                    <a href="#module" class="nav-link " data-toggle="tab">Module</a>
-                                </li> --}}
                                 <li class="nav-item">
                                     <a href="#info" class="nav-link  active" data-toggle="tab">Website Information</a>
                                 </li>
@@ -59,9 +56,6 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                 </li> --}}
                             </ul>
                             <div class="tab-content">
-                                <div class="tab-pane fade  " id="module">
-                                    <livewire:admin.software-module />
-                                </div>
                                 <div class="tab-pane fade show active" id="info">
                                     @include('admin.Settings.AppSettings.webinfo')
                                 </div>

@@ -12,3 +12,13 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# Credentials handover, never commit
+HANDOVER.md
+
+# Never publish real credentials or build noise
+.env
+.env.broken
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/error_log

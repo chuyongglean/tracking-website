@@ -7,10 +7,30 @@ use Illuminate\Http\Request;
 use App\Models\Settings;
 use App\Models\SettingsCont;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class AppSettingsController extends Controller
 {
+    /**
+     * Drop any key that is not a real column on the table.
+     *
+     * Several settings columns (merchant_key, welcome_message, website_theme
+     * and others) only exist on installs that ran update/setup_local.sql, and
+     * are not created by any migration. Writing them blind makes the whole
+     * update fail with "Unknown column", taking the settings page down on a
+     * fresh install.
+     */
+    private function onlyRealColumns(string $table, array $data): array
+    {
+        $columns = Schema::getColumnListing($table);
+
+        return array_filter(
+            $data,
+            fn ($key) => in_array($key, $columns, true),
+            ARRAY_FILTER_USE_KEY
+        );
+    }
 
     // Return view
     public function appsettingshow()
@@ -105,7 +125,7 @@ class AppSettingsController extends Controller
         }
 
         Settings::where('id', '1')
-            ->update([
+            ->update($this->onlyRealColumns('settings', [
                 'newupdate' => $request['update'],
                 'site_name' => $request['site_name'],
                 'description' => $request['description'],
@@ -116,7 +136,7 @@ class AppSettingsController extends Controller
                 'logo' => $path,
                 'merchant_key' => $request->merchant_key,
                 'favicon' => $pathfav,
-                'tawk_to' => strip_tags($request['tawk_to']),
+                'tawk_to' => strip_tags((string) $request['tawk_to']),
                 'site_address' => $request['site_address'],
                 'welcome_message' => $request->welcome_message,
                 'whatsapp' => $request->whatsapp,
@@ -125,11 +145,14 @@ class AppSettingsController extends Controller
                 'year' => $request->year,
                 'locations' => $request->locations,
                 'usertheme' => $request->usertheme,
-            ]);
+            ]));
 
-        $moreset = SettingsCont::find(1);
-        $moreset->purchase_code = $request->purchase_code;
-        $moreset->save();
+        // purchase_code is another setup_local.sql only column, so it is written
+        // only where it actually exists.
+        if (Schema::hasColumn('settings_conts', 'purchase_code') && $moreset = SettingsCont::find(1)) {
+            $moreset->purchase_code = $request->purchase_code;
+            $moreset->save();
+        }
 
         return redirect()->back()->with('success', 'Settings Saved successfully. For more scripts like vist our website at https://roddytechgroup.com');
     }
@@ -145,7 +168,7 @@ class AppSettingsController extends Controller
             $return_capital = false;
         }
 
-        Settings::where('id', 1)->update([
+        Settings::where('id', 1)->update($this->onlyRealColumns('settings', [
             'contact_email' => $request['contact_email'],
             'currency' => $request['currency'],
             's_currency' => $request['s_currency'],
@@ -163,15 +186,15 @@ class AppSettingsController extends Controller
             'enable_annoc' => $request['annouc'],
             'redirect_url' => $request->redirect_url,
             'should_cancel_plan' => $request->should_cancel_plan,
-        ]);
+        ]));
         return redirect()->back()->with('success', 'Settings Saved successfully. For more scripts vist our website https://roddytechgroup.com/');
     }
 
     // Update email preference
     public function updateemail(Request $request)
     {
-        Settings::where('id', ' 1')
-            ->update([
+        Settings::where('id', '1')
+            ->update($this->onlyRealColumns('settings', [
                 'mail_server' => $request['server'],
                 'emailfrom' => $request['emailfrom'],
                 'emailfromname' => $request['emailfromname'],
@@ -185,7 +208,7 @@ class AppSettingsController extends Controller
                 'google_redirect' => $request['google_redirect'],
                 'capt_secret' => $request['capt_secret'],
                 'capt_sitekey' => $request['capt_sitekey'],
-            ]);
+            ]));
             return redirect()->back()->with('success', 'Settings Saved successfully. For more scripts vist our website  https://roddytechgroup.com/');
         //return redirect()->back()->with('message', 'Action Sucessful');
     }

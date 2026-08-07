@@ -18,8 +18,9 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Alpine.js -->
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Alpine.js (pinned, loaded once). The collapse plugin must come first. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.12.0/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.12.0/dist/cdn.min.js"></script>
 
     <!-- Heroicons -->
     <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
@@ -27,7 +28,7 @@
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link href="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('default-favicon.png') }}" rel="shortcut icon">
+    <link href="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('temp/custom/images/favicon.png') }}" rel="shortcut icon">
     <title>Welcome to {{$settings->site_name}} - Premium Global Shipping Solutions</title>
 
     <script>
@@ -38,17 +39,32 @@
                         'inter': ['Inter', 'sans-serif'],
                     },
                     colors: {
+                        // Brand blue for structure, navigation and trust
                         primary: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            200: '#a7f3d0',
-                            300: '#6ee7b7',
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#172554',
+                        },
+                        // Brand yellow for calls to action and highlights
+                        // Always pair with dark blue text, never white
+                        accent: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
                         },
                         secondary: {
                             50: '#f8fafc',
@@ -120,6 +136,12 @@
         * {
             transition: all 0.3s ease;
         }
+
+        /* Language switcher: round the toggle button only. */
+        .gt_float_switcher .gt-selected {
+            border-radius: 9999px !important;
+        }
+
     </style>
 </head>
 
@@ -130,7 +152,7 @@
             <!-- Simplified Animated Logo Container -->
             <div class="w-24 h-24 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <!-- Company Initial or Small Logo -->
-                <img src="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('default-favicon.png') }}" alt="Logo" class="w-12 h-12 object-contain animate-bounce">
+                <img src="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('temp/custom/images/favicon.png') }}" alt="Logo" class="w-12 h-12 object-contain animate-bounce">
             </div>
 
             <!-- Simple Loading Spinner (more compatible across devices) -->
@@ -142,274 +164,11 @@
         </div>
     </div>
 
-    <!-- iOS-Compatible Header -->
-    <header class="relative bg-white shadow-lg z-50" style="will-change: transform;">
-        <!-- Top Bar -->
-        <div class="bg-primary-700 text-white py-2">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between text-sm">
-                    <div class="flex items-center space-x-6">
-                        <div class="flex items-center space-x-2">
-                            <i class="fas fa-clock text-primary-200"></i>
-                            <span>Open 24/7 for Global Logistics</span>
-                        </div>
-                        <div class="hidden md:flex items-center space-x-2">
-                            <i class="fas fa-phone text-primary-200"></i>
-                            <span>TOLL FREE Support</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center space-x-4">
-                        <div class="flex items-center space-x-2">
-                            <i class="fas fa-envelope text-primary-200"></i>
-                            <a href="mailto:{{$settings->contact_email}}" class="hover:text-primary-200 transition-colors">
-                                {{$settings->contact_email}}
-                            </a>
-                        </div>
-                        <!-- Google Translate with iOS fix -->
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Main Navigation -->
-        <nav class="bg-white border-b border-gray-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-20">
-                    <!-- Logo -->
-                    <div class="flex-shrink-0 flex items-center">
-                        <a href="/" class="flex items-center">
-                            <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('default-logo.png') }}"
-                                 alt="{{$settings->site_name}}"
-                                 class="h-12 w-auto">
-                        </a>
-                    </div>
-
-                    <!-- Desktop Navigation -->
-                    <div class="hidden lg:flex items-center space-x-8">
-                        <a href="/" class="text-gray-900 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors border-b-2 border-transparent hover:border-primary-600">
-                            Home
-                        </a>
-                        <a href="about" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors border-b-2 border-transparent hover:border-primary-600">
-                            About
-                        </a>
-                        <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-                            <button class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors border-b-2 border-transparent hover:border-primary-600 flex items-center">
-                                Services
-                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
-                            </button>
-                            <div x-show="open"
-                                 x-cloak
-                                 x-transition:enter="transition ease-out duration-200"
-                                 x-transition:enter-start="opacity-0 translate-y-1"
-                                 x-transition:enter-end="opacity-100 translate-y-0"
-                                 x-transition:leave="transition ease-in duration-150"
-                                 x-transition:leave-start="opacity-100 translate-y-0"
-                                 x-transition:leave-end="opacity-0 translate-y-1"
-                                 class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 py-2">
-                                <a href="services" class="block px-4 py-3 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                    <i class="fas fa-ship mr-3 text-primary-600"></i>Sea/Ocean Freight
-                                </a>
-                                <a href="services" class="block px-4 py-3 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                    <i class="fas fa-truck mr-3 text-primary-600"></i>Road Transportation
-                                </a>
-                                <a href="services" class="block px-4 py-3 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                    <i class="fas fa-plane mr-3 text-primary-600"></i>Air Freight
-                                </a>
-                                <a href="services" class="block px-4 py-3 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                    <i class="fas fa-warehouse mr-3 text-primary-600"></i>Warehousing
-                                </a>
-                                <a href="services" class="block px-4 py-3 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                    <i class="fas fa-box mr-3 text-primary-600"></i>Packaging & Storage
-                                </a>
-                                <a href="diplomatic" class="block px-4 py-3 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                    <i class="fas fa-shield-alt mr-3 text-primary-600"></i>Diplomatic Services
-                                </a>
-                            </div>
-                        </div>
-                        <a href="order" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors border-b-2 border-transparent hover:border-primary-600">
-                            Track Shipment
-                        </a>
-                        <a href="contact" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors border-b-2 border-transparent hover:border-primary-600">
-                            Contact
-                        </a>
-                    </div>
-
-                    <!-- Search & CTA -->
-                    <div class="hidden lg:flex items-center space-x-4">
-                        <!-- Quick Track Search -->
-                        <div class="relative" x-data="{ open: false }">
-                            <button @click="open = !open"
-                                    class="p-2 text-gray-500 hover:text-primary-600 transition-colors">
-                                <i class="fas fa-search text-lg"></i>
-                            </button>
-                            <!-- Dropdown for tracking -->
-                            <div x-show="open"
-                                 x-cloak
-                                 style="display: none; position: absolute; right: 0; top: 100%; z-index: 9999; margin-top: 0.5rem;"
-                                 class="w-80 bg-white rounded-lg shadow-2xl border border-gray-200 p-4">
-                                <form method="POST" action="{{ route('trackingresult') }}" class="space-y-3">
-                                    @csrf
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700 mb-2">Track Your Shipment</label>
-                                        <input type="text"
-                                               name="trackingnumber"
-                                               placeholder="Enter tracking number..."
-                                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                                               required>
-                                    </div>
-                                    <button type="submit"
-                                            class="w-full bg-primary-600 text-white py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors font-medium">
-                                        <i class="fas fa-search mr-2"></i>Track Now
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-
-                        <!-- Get Quote Button -->
-                        <a href="contact"
-                           class="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors font-medium">
-                            Get Quote
-                        </a>
-                    </div>
-
-                    <!-- iOS-Compatible Mobile Menu Button -->
-                    <div class="lg:hidden flex items-center space-x-2">
-                        <button type="button"
-                                @click="searchOpen = !searchOpen"
-                                class="p-3 text-gray-500 hover:text-primary-600 transition-colors">
-                            <i class="fas fa-search text-lg"></i>
-                        </button>
-                        <button type="button"
-                                @click="mobileMenuOpen = !mobileMenuOpen"
-                                class="p-3 text-gray-500 hover:text-primary-600 transition-colors"
-                                aria-label="Toggle menu">
-                            <i class="fas fa-bars text-xl" x-show="!mobileMenuOpen" x-cloak></i>
-                            <i class="fas fa-times text-xl" x-show="mobileMenuOpen" x-cloak></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile Search -->
-            <div x-show="searchOpen"
-                 x-cloak
-                 x-transition:enter="transition ease-out duration-200"
-                 x-transition:enter-start="opacity-0 -translate-y-1"
-                 x-transition:enter-end="opacity-100 translate-y-0"
-                 x-transition:leave="transition ease-in duration-150"
-                 x-transition:leave-start="opacity-100 translate-y-0"
-                 x-transition:leave-end="opacity-0 -translate-y-1"
-                 class="lg:hidden border-t border-gray-200 bg-gray-50 px-4 py-4">
-                <form method="POST" action="{{ route('trackingresult') }}" class="space-y-3">
-                    @csrf
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Track Your Shipment</label>
-                        <input type="text"
-                               name="trackingnumber"
-                               placeholder="Enter tracking number..."
-                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                               required>
-                    </div>
-                    <button type="submit"
-                            class="w-full bg-primary-600 text-white py-3 px-4 rounded-lg hover:bg-primary-700 transition-colors font-medium">
-                        <i class="fas fa-search mr-2"></i>Track Now
-                    </button>
-                </form>
-            </div>
-
-            <!-- iOS-Compatible Mobile Navigation Menu -->
-            <div x-show="mobileMenuOpen"
-                 x-cloak
-                 x-transition:enter="transition ease-out duration-200"
-                 x-transition:enter-start="opacity-0 translate-y-0"
-                 x-transition:enter-end="opacity-100 translate-y-0"
-                 x-transition:leave="transition ease-in duration-150"
-                 x-transition:leave-start="opacity-100 translate-y-0"
-                 x-transition:leave-end="opacity-0 translate-y-0"
-                 class="lg:hidden border-t border-gray-200 bg-white"
-                 style="transform: translateZ(0); -webkit-overflow-scrolling: touch;">
-                <div class="px-4 py-6 space-y-2">
-                    <a href="/" class="block px-3 py-2 text-gray-900 font-medium hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                        Home
-                    </a>
-                    <a href="about" class="block px-3 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                        About
-                    </a>
-                    <div x-data="{ servicesOpen: false }">
-                        <button @click="servicesOpen = !servicesOpen"
-                                class="w-full flex items-center justify-between px-3 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                            Services
-                            <i class="fas fa-chevron-down text-xs transition-transform"
-                               :class="servicesOpen ? 'rotate-180' : ''"></i>
-                        </button>
-                        <div x-show="servicesOpen"
-                             x-cloak
-                             x-transition:enter="transition ease-out duration-200"
-                             x-transition:enter-start="opacity-0 -translate-y-1"
-                             x-transition:enter-end="opacity-100 translate-y-0"
-                             x-transition:leave="transition ease-in duration-150"
-                             x-transition:leave-start="opacity-100 translate-y-0"
-                             x-transition:leave-end="opacity-0 -translate-y-1"
-                             class="pl-6 mt-2 space-y-2">
-                            <a href="services" class="block px-3 py-2 text-gray-600 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                                <i class="fas fa-ship mr-2 text-primary-600"></i>Sea/Ocean Freight
-                            </a>
-                            <a href="services" class="block px-3 py-2 text-gray-600 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                                <i class="fas fa-truck mr-2 text-primary-600"></i>Road Transportation
-                            </a>
-                            <a href="services" class="block px-3 py-2 text-gray-600 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                                <i class="fas fa-plane mr-2 text-primary-600"></i>Air Freight
-                            </a>
-                            <a href="services" class="block px-3 py-2 text-gray-600 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                                <i class="fas fa-warehouse mr-2 text-primary-600"></i>Warehousing
-                            </a>
-                            <a href="services" class="block px-3 py-2 text-gray-600 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                                <i class="fas fa-box mr-2 text-primary-600"></i>Packaging & Storage
-                            </a>
-                            <a href="diplomatic" class="block px-3 py-2 text-gray-600 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                                <i class="fas fa-shield-alt mr-2 text-primary-600"></i>Diplomatic Services
-                            </a>
-                        </div>
-                    </div>
-                    <a href="order" class="block px-3 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                        Track Shipment
-                    </a>
-                    <a href="contact" class="block px-3 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors">
-                        Contact
-                    </a>
-                    <div class="pt-4 border-t border-gray-200">
-                        <a href="contact"
-                           class="block w-full text-center bg-primary-600 text-white py-3 px-4 rounded-lg hover:bg-primary-700 transition-colors font-medium">
-                            Get Quote
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Error Message Banner -->
-        @if (Session::has('error'))
-        <div class="bg-red-50 border-l-4 border-red-400 p-4">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex">
-                    <div class="flex-shrink-0">
-                        <i class="fas fa-exclamation-triangle text-red-400"></i>
-                    </div>
-                    <div class="ml-3">
-                        <p class="text-sm text-red-700">
-                            <strong>Error!</strong> You have entered an incorrect tracking number.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @endif
-
-
-
-    </header>
-
+    {{-- The home hero renders the nav inside itself; other pages get it here. --}}
+    @hasSection('own_header')
+    @else
+    @include('includes.nav')
+    @endif
 
 
         @yield('content')
@@ -422,14 +181,17 @@
                     <!-- Company Info -->
                     <div class="lg:col-span-2">
                         <div class="mb-6">
-                            <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('default-logo.png') }}"
+                            {{-- The light wordmark is already built for a dark
+                                 background. An uploaded logo is usually drawn for
+                                 white, so that one still gets inverted. --}}
+                            <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo-light.svg') }}"
                                  alt="{{$settings->site_name}}"
-                                 class="h-12 w-auto mb-4 filter brightness-0 invert">
+                                 class="h-14 w-auto mb-4 {{ $settings->logo ? 'filter brightness-0 invert' : '' }}">
                         </div>
                         <h3 class="text-xl font-semibold mb-4 text-white">{{$settings->site_name}}</h3>
                         <p class="text-gray-300 mb-6 leading-relaxed">
-                            Providing Smart Logistics Solutions Across The World. We deliver excellence in shipping,
-                            courier services, and package tracking with our global network of trusted partners.
+                            Smart logistics across the world, backed by a global network of trusted partners
+                            and live tracking on every shipment
                         </p>
                         <div class="flex space-x-4">
                             <a href="#" class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center hover:bg-primary-700 transition-colors">
@@ -452,39 +214,33 @@
                         <h4 class="text-lg font-semibold mb-6 text-white">Quick Links</h4>
                         <ul class="space-y-3">
                             <li>
-                                <a href="/" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
+                                <a href="{{ url('/') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
                                     <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
                                     Home
                                 </a>
                             </li>
                             <li>
-                                <a href="about" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
+                                <a href="{{ url('/about') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
                                     <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
                                     About Us
                                 </a>
                             </li>
                             <li>
-                                <a href="services" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
+                                <a href="{{ url('/services') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
                                     <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
                                     Our Services
                                 </a>
                             </li>
                             <li>
-                                <a href="order" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
+                                <a href="{{ url('/order') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
                                     <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
                                     Track Shipment
                                 </a>
                             </li>
                             <li>
-                                <a href="contact" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
+                                <a href="{{ url('/contact') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
                                     <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
                                     Contact Us
-                                </a>
-                            </li>
-                            <li>
-                                <a href="diplomatic" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
-                                    <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
-                                    Diplomatic Services
                                 </a>
                             </li>
                         </ul>
@@ -511,7 +267,12 @@
                                 </div>
                                 <div>
                                     <p class="text-gray-400 text-sm">Call Us</p>
-                                    <p class="text-white">TOLL FREE Support</p>
+                                    @if ($settings->whatsapp)
+                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings->whatsapp) }}"
+                                           class="text-white hover:text-primary-400 transition-colors">{{ $settings->whatsapp }}</a>
+                                    @else
+                                        <p class="text-white">TOLL FREE Support</p>
+                                    @endif
                                 </div>
                             </div>
                             <div class="flex items-start space-x-3">
@@ -550,7 +311,7 @@
                     <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
                         <div class="text-center md:text-left">
                             <p class="text-gray-400 text-sm">
-                                Copyright &copy; <span id="currentYear"></span> {{$settings->site_name}}. All rights reserved.
+                                Copyright &copy; <span id="currentYear"></span> {{$settings->site_name}} | All rights reserved
                             </p>
                         </div>
                         <div class="flex items-center space-x-6 text-sm">
@@ -567,7 +328,6 @@
 
 
     <!-- Core Scripts -->
-    <script src="{{asset('dash/js/jquery-3.6.0.min.js')}}"></script>
     <!-- Alpine.js with iOS compatibility fixes -->
     <script>
         // Fix for iOS Safari issues with Alpine.js
@@ -578,7 +338,6 @@
             document.body.style.display = '';
         });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.12.0/dist/cdn.min.js" defer></script>
     <script>
         // Enhanced preloader functionality for iOS compatibility
         document.addEventListener('DOMContentLoaded', function() {
@@ -629,6 +388,9 @@
 
     <!-- Custom Scripts -->
     @yield('scripts')
+
+    {{-- Live chat and messaging widgets. Kept inside <body>: this include used
+         to sit after </html>, which is invalid markup. --}}
+    @include('layouts.livechat')
 </body>
 </html>
-@include('layouts.livechat')

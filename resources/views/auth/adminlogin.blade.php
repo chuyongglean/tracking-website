@@ -74,7 +74,7 @@
             <!-- Card Header with Logo -->
             <div class="p-6 sm:p-8 bg-gradient-to-r from-primary-500 to-primary-600 text-center">
                 <a href="/" class="inline-block mb-4">
-                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('default-logo.png')) }}" alt="Logo" class="h-16 mx-auto">
+                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('temp/custom/images/logo.svg')) }}" alt="Logo" class="h-16 mx-auto">
                 </a>
                 <h1 class="text-2xl font-bold text-white mb-1">Admin Dashboard</h1>
                 <p class="text-primary-100">Access your administrative controls</p>

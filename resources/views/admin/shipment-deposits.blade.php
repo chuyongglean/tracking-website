@@ -16,6 +16,7 @@
                             <table id="ShipTable" class="table table-hover">
                                 <thead>
                                     <tr>
+                                        <th>Tracking number</th>
                                         <th>Client name</th>
                                         <th>Client email</th>
                                         <th>Amount</th>
@@ -29,19 +30,16 @@
                                     @foreach ($deposits as $deposit)
                                         <tr>
                                             <td>
-                                                @if($deposit->user > 0)
-                                                    {{ $deposit->name ?? 'N/A' }}
+                                                @if ($deposit->shipment_id)
+                                                    <a href="{{ route('admin.shipments.view', $deposit->shipment_id) }}">
+                                                        {{ $deposit->trackingnumber }}
+                                                    </a>
                                                 @else
-                                                    {{ $deposit->guest_name ?? 'Guest User' }}
+                                                    {{ $deposit->trackingnumber ?? 'N/A' }}
                                                 @endif
                                             </td>
-                                            <td>
-                                                @if($deposit->user > 0)
-                                                    {{ $deposit->email ?? 'N/A' }}
-                                                @else
-                                                    {{ $deposit->guest_email ?? 'N/A' }}
-                                                @endif
-                                            </td>
+                                            <td>{{ $deposit->name ?? 'Guest User' }}</td>
+                                            <td>{{ $deposit->email ?? 'N/A' }}</td>
                                             <td>{{ $settings->currency ?? '$' }}{{ number_format($deposit->amount) }}</td>
                                             <td>{{ $deposit->payment_mode }}</td>
                                             <td>

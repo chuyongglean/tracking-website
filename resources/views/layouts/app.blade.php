@@ -9,7 +9,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $settings->site_name }} | {{ $title }}</title>
-    <link rel="icon" href="{{ $settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('default-favicon.png') }}" type="image/png" />
+    <link rel="icon" href="{{ $settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png') }}" type="image/png" />
 
     @section('styles')
         <script src="unpkg.com/metaapi.cloud-sdk/index.js"></script>
@@ -21,7 +21,10 @@
         <link rel="stylesheet" href="{{ asset('dash/css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="{{ asset('dash/css/fonts.min.css') }}">
         @php
-            $theme = $settings->website_theme == 'blue.css' ? 'atlantis.min.css' : $settings->website_theme;
+            // website_theme is only present on installs that ran update/setup_local.sql.
+            // Without a fallback the href renders as "dash/css/" and the admin loads unstyled.
+            $theme = $settings->website_theme ?: 'blue.css';
+            $theme = $theme === 'blue.css' ? 'atlantis.min.css' : $theme;
         @endphp
         <link rel="stylesheet" href="{{ asset('dash/css/' . $theme) }}">
         <link rel="stylesheet" href="{{ asset('dash/css/customs.css') }}">

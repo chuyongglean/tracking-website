@@ -2,38 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Fortify\TwoFactorAuthenticatable;
-use Laravel\Jetstream\HasProfilePhoto;
-use App\Models\Settings;
-use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable implements MustVerifyEmail
+/**
+ * A row in `users` is a shipment record, identified by its `trackingnumber`.
+ * The table keeps the Authenticatable base so the framework's default `web`
+ * guard stays resolvable, but the site has no customer accounts: shipments
+ * are looked up by tracking number only.
+ */
+class User extends Authenticatable
 {
-    use HasApiTokens;
     use HasFactory;
-    use HasProfilePhoto;
     use Notifiable;
-    use TwoFactorAuthenticatable;
-
-    /**
-     * Send the email verification notification.
-     *
-     * @return void
-     */
-
-    public function sendEmailVerificationNotification()
-    {
-        $settings = Settings::where('id', 1)->first();
-
-        if ($settings->enable_verification == 'true') {
-            $this->notify(new VerifyEmail);
-        }
-    }
 
     /**
      * The attributes that are mass assignable.
@@ -41,7 +23,11 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array
      */
     protected $fillable = [
-        'name', 'l_name', 'email', 'phone', 'country', 'password', 'ref_by', 'status', 'taxtype ','taxamount ','username', 'email_verified_at',
+        'name', 'email', 'phone', 'address', 'country', 'status',
+        'trackingnumber', 'sname', 'semail', 'sphone', 'scountry', 'saddress',
+        'take_off_point', 'final_destination', 'freight_type', 'shipment_type',
+        'description', 'date_shipped', 'expected_delivery', 'location', 'weight',
+        'qty', 'cost', 'clearance_cost', 'photo', 'cstatus',
     ];
 
     /**
@@ -52,8 +38,6 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $hidden = [
         'password',
         'remember_token',
-        'two_factor_recovery_codes',
-        'two_factor_secret',
     ];
 
     /**
@@ -66,38 +50,27 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     /**
-     * The accessors to append to the model's array form.
-     *
-     * @var array
+     * Clearance-fee payments raised against this shipment.
      */
-    protected $appends = [
-        'profile_photo_url',
-    ];
-
-
     public function dp()
     {
         return $this->hasMany(Deposit::class, 'user');
     }
 
-    public function wd()
+    /**
+     * Tracking timeline entries for this shipment.
+     */
+    public function tracks()
     {
-        return $this->hasMany(Withdrawal::class, 'user');
+        return $this->hasMany(Tp_Transaction::class, 'user');
     }
 
-    public function tuser()
+    /**
+     * Limit a query to shipment records (rows that carry a tracking number).
+     */
+    public function scopeShipments($query)
     {
-        return $this->belongsTo(Admin::class, 'assign_to');
-    }
-
-    public function dplan()
-    {
-        return $this->belongsTo(Plans::class, 'plan');
-    }
-
-    public function plans()
-    {
-        return $this->hasMany(User_plans::class, 'user', 'id');
+        return $query->whereNotNull('trackingnumber');
     }
 
     public static function search($search): \Illuminate\Database\Eloquent\Builder
@@ -105,7 +78,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return empty($search) ? static::query()
             : static::query()->where('id', 'like', '%' . $search . '%')
             ->orWhere('name', 'like', '%' . $search . '%')
-            ->orWhere('username', 'like', '%' . $search . '%')
+            ->orWhere('trackingnumber', 'like', '%' . $search . '%')
             ->orWhere('email', 'like', '%' . $search . '%');
     }
 }

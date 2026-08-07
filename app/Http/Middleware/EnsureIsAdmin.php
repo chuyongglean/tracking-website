@@ -3,11 +3,9 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use App\Models\Admin;
-use App\Models\Settings;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use App\meta;
+use Illuminate\Support\Facades\Auth;
+
 class EnsureIsAdmin
 {
     /**
@@ -19,20 +17,10 @@ class EnsureIsAdmin
      */
     public function handle(Request $request, Closure $next)
     {
-        $api = new meta();
-        
-        if (Auth::guard('admin')->check()) {
-            
-            $res = $api->verify_license();
-            if($res != true){
-              die("
-              <h3>Sorry for interrupting! Please check back later.</h3>
-              ");
-            }
-
-        return $next($request);
-        } else {
+        if (! Auth::guard('admin')->check()) {
             return redirect()->route('validate_admin');
         }
+
+        return $next($request);
     }
 }

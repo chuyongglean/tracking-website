@@ -5,10 +5,7 @@ namespace App\Http\Controllers\Admin\Settings;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Settings;
-use App\Models\SettingsCont;
 use App\Models\Wdmethod;
-use App\Models\Paystack;
-use App\Models\Cp_transaction;
 use Illuminate\Support\Facades\Storage;
 
 class PaymentController extends Controller
@@ -21,8 +18,6 @@ class PaymentController extends Controller
         return view('admin.Settings.PaymentSettings.show', [
             'title' => 'Payment settings',
             'methods' => $paymethod,
-            'cpd' => Cp_transaction::where('id', '=', '1')->first(),
-            'paystack' => Paystack::where('id', '=', '1')->first(),
             'settings' => Settings::where('id', '=', '1')->first(),
         ]);
     }
@@ -139,80 +134,5 @@ class PaymentController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Payment Method Updated. vist our website at https://roddytechgroup.com/');
-    }
-
-    public function paypreference(Request $request)
-    {
-
-        Settings::where('id', 1)
-            ->update([
-                'withdrawal_option' => $request['withdrawal_option'],
-                'deposit_option' => $request['deposit_option'],
-                'auto_merchant_option' => $request->merchat,
-                'deduction_option' => $request->deduction_option,
-                'credit_card_provider' => $request->credit_card_provider,
-            ]);
-
-        SettingsCont::where('id', 1)->update([
-            'minamt' => $request->minamt,
-        ]);
-
-        return response()->json(['status' => 200, 'success' => 'Payment Option Saved successfully']);
-    }
-
-    //save CoinPayments credentials to DB
-    public function updatecpd(Request $request)
-    {
-        Cp_transaction::where('id', '1')
-            ->update([
-                'cp_p_key' => $request['cp_p_key'],
-                'cp_pv_key' => $request['cp_pv_key'],
-                'cp_m_id' => $request['cp_m_id'],
-                'cp_ipn_secret' => $request['cp_ipn_secret'],
-                'cp_debug_email' => $request['cp_debug_email'],
-            ]);
-        return response()->json(['status' => 200, 'success' => 'Coinpayment Settings Saved successfully']);
-    }
-
-    //save paystack credentials to DB
-    public function updategateway(Request $request)
-    {
-
-        Settings::where('id', '1')
-            ->update([
-                's_s_k' => $request['s_s_k'],
-                's_p_k' => $request['s_p_k'],
-                'pp_ci' => $request['pp_ci'],
-                'pp_cs' => $request['pp_cs'],
-            ]);
-
-        Paystack::where('id', '1')
-            ->update([
-                'paystack_public_key' => $request['paystack_public_key'],
-                'paystack_secret_key' => $request['paystack_secret_key'],
-                'paystack_url' => $request['paystack_url'],
-                'paystack_email' => $request['paystack_email'],
-            ]);
-
-        $settingChanges = SettingsCont::find(1);
-        $settingChanges->flw_public_key = $request->flw_public_key;
-        $settingChanges->flw_secret_key = $request->flw_secret_key;
-        $settingChanges->flw_secret_hash = $request->flw_secret_hash;
-        $settingChanges->bnc_api_key = $request->bnc_api_key;
-        $settingChanges->bnc_secret_key = $request->bnc_secret_key;
-        $settingChanges->save();
-
-        return response()->json(['status' => 200, 'success' => ' Gateway Settings updated successfully']);
-    }
-
-    public function updateTransfer(Request $request)
-    {
-
-        SettingsCont::where('id', 1)->update([
-            'use_transfer' => $request->usertransfer,
-            'min_transfer' => $request->min_transfer,
-            'transfer_charges' => $request->charges,
-        ]);
-        return response()->json(['status' => 200, 'success' => 'Settings updated successfully']);
     }
 }

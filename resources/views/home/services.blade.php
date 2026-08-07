@@ -69,7 +69,7 @@
             <!-- Air Freight -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl group" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
                 <div class="relative h-60 overflow-hidden">
-                    <img src="temp/custom/images/services/service1.jpg" alt="Air Freight" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="{{ asset('temp/custom/images/services/service1.jpg') }}" alt="Air Freight" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-primary-900/70 to-transparent"></div>
                     <div class="absolute inset-0 flex items-end p-6">
                         <h3 class="text-xl text-white font-bold">Air Freight</h3>
@@ -96,7 +96,7 @@
             <!-- Sea/Ocean Freight -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl group" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
                 <div class="relative h-60 overflow-hidden">
-                    <img src="temp/custom/images/services/service2.jpg" alt="Sea/Ocean Freight" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="{{ asset('temp/custom/images/services/service2.jpg') }}" alt="Sea/Ocean Freight" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-primary-900/70 to-transparent"></div>
                     <div class="absolute inset-0 flex items-end p-6">
                         <h3 class="text-xl text-white font-bold">Sea/Ocean Freight</h3>
@@ -123,7 +123,7 @@
             <!-- Road Transportation -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl group" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
                 <div class="relative h-60 overflow-hidden">
-                    <img src="temp/custom/images/services/service3.jpg" alt="Road Transportation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="{{ asset('temp/custom/images/services/service3.jpg') }}" alt="Road Transportation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-primary-900/70 to-transparent"></div>
                     <div class="absolute inset-0 flex items-end p-6">
                         <h3 class="text-xl text-white font-bold">Road Transportation</h3>
@@ -147,37 +147,10 @@
                 </div>
             </div>
 
-            <!-- Diplomatic Services -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl group" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
-                <div class="relative h-60 overflow-hidden">
-                    <img src="temp/custom/images/services/service4.jpg" alt="Diplomatic Services" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-primary-900/70 to-transparent"></div>
-                    <div class="absolute inset-0 flex items-end p-6">
-                        <h3 class="text-xl text-white font-bold">Diplomatic Bag and Secure Logistics</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <p class="text-gray-600 mb-4">
-                        Our service is global, send and receive mail and equipment around the world securely with complete confidence.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">High Security</span>
-                        <span class="px-3 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">Confidential</span>
-                        <span class="px-3 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">Diplomatic Channels</span>
-                    </div>
-                    <a href="diplomatic" class="inline-flex items-center text-primary-600 font-medium hover:text-primary-800 transition-colors">
-                        Learn more
-                        <svg class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
             <!-- Warehousing -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl group" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
                 <div class="relative h-60 overflow-hidden">
-                    <img src="temp/custom/images/services/service5.jpg" alt="Warehousing" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="{{ asset('temp/custom/images/services/service5.jpg') }}" alt="Warehousing" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-primary-900/70 to-transparent"></div>
                     <div class="absolute inset-0 flex items-end p-6">
                         <h3 class="text-xl text-white font-bold">Warehousing</h3>
@@ -204,7 +177,7 @@
             <!-- Packaging & Storage -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl group" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
                 <div class="relative h-60 overflow-hidden">
-                    <img src="temp/custom/images/services/service6.jpg" alt="Packaging & Storage" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="{{ asset('temp/custom/images/services/service6.jpg') }}" alt="Packaging & Storage" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-primary-900/70 to-transparent"></div>
                     <div class="absolute inset-0 flex items-end p-6">
                         <h3 class="text-xl text-white font-bold">Packaging & Storage</h3>
@@ -237,7 +210,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-4">
                 <div class="rounded-xl overflow-hidden shadow-lg">
-                    <img src="temp/custom/images/services/service-right-1.jpg" alt="Global Network Services" class="w-full h-auto">
+                    <img src="{{ asset('temp/custom/images/services/service-right-1.jpg') }}" alt="Global Network Services" class="w-full h-auto">
                 </div>
             </div>
             <div class="lg:col-span-8">
@@ -368,7 +341,7 @@
             <p class="text-xl text-primary-100 max-w-2xl mx-auto mb-10">
                 Experience premium shipping and logistics services with our dedicated team of professionals.
             </p>
-            <a href="contact" class="inline-block bg-white text-primary-700 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors">
+            <a href="{{ url('/contact') }}" class="inline-block bg-white text-primary-700 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors">
                 Contact Us Now
             </a>
         </div>
