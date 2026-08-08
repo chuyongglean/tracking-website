@@ -13,15 +13,25 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 Write-Host "Exporting clean tree from git HEAD..."
-$tar = Join-Path $dist 'export.tar'
-git -C $repo archive --format=tar -o $tar HEAD
-tar -xf $tar -C $stage
-Remove-Item $tar
+$export = Join-Path $dist 'export.zip'
+git -C $repo archive --format=zip -o $export HEAD
+if ($LASTEXITCODE -ne 0) { throw "git archive failed" }
+Expand-Archive -Path $export -DestinationPath $stage
+Remove-Item $export
+
+# Laravel needs the storage/bootstrap skeleton to boot; git doesn't track the
+# empty dirs, so recreate them in the export (they ship in the zip too).
+foreach ($d in @('storage\framework\cache\data', 'storage\framework\sessions',
+                 'storage\framework\views', 'storage\logs',
+                 'storage\app\public', 'bootstrap\cache')) {
+    New-Item -ItemType Directory -Force (Join-Path $stage $d) | Out-Null
+}
 
 Write-Host "Installing production dependencies..."
 Push-Location $stage
 try {
     composer install --no-dev --optimize-autoloader --no-interaction --quiet
+    if ($LASTEXITCODE -ne 0) { throw "composer install failed" }
 } finally {
     Pop-Location
 }
