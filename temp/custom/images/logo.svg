@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="Pacific Starship Logistics">
-  <title>Pacific Starship Logistics</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="Expert Shipment Logistics">
+  <title>Expert Shipment Logistics</title>
 
-  <!-- Wordmark for light backgrounds. "Starship" uses the deeper teal so it still
-       reads against white; the bright cyan is reserved for dark surfaces. -->
+  <!-- Wordmark for light backgrounds. "Shipment" uses the deeper amber so it
+       still reads against white; the bright gold is reserved for dark surfaces. -->
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
         font-size="32" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#1d4ed8">Pacific</tspan><tspan fill="#0e7490">Starship</tspan>
+    <tspan fill="#065f46">Expert</tspan><tspan fill="#b45309">Shipment</tspan>
   </text>
 
   <text x="150" y="76" text-anchor="middle"

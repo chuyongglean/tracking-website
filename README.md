@@ -1,12 +1,14 @@
-# Pacific Starship Logistics
+# Expert Shipment Logistics
 
-Laravel-based shipment tracking site branded for **Pacific Starship** (client
-deployment on Spaceship hosting). Visitors track shipments by tracking number;
+Laravel-based shipment tracking site branded for **Expert Shipment Logistics**
+(client deployment on Spaceship hosting, domain
+`expertshipmentslogistics.com`). Visitors track shipments by tracking number;
 admins manage shipments, statuses and site content from the admin panel.
 
 ## Stack
 
-- PHP 8.1+ (built against 8.3), Laravel 8, Livewire, MySQL 5.7+
+- PHP 8.1+ (dependencies pinned to a PHP 8.2 platform for shared hosting),
+  Laravel 8, Livewire, MySQL 5.7+
 - Front-end assets are pre-built and committed (no npm build required to deploy)
 
 ## Local development
@@ -29,7 +31,7 @@ Admin panel: `/adminlogin/roddylogin`
 Site name, title and contact details live in the `settings` DB row (editable in
 Admin > Settings). Logos and favicons live in `temp/custom/images/`
 (`logo.svg`, `logo-light.svg`, `favicon.png`). Production branding values:
-[update/pacificstarship_branding.sql](update/pacificstarship_branding.sql).
+[update/expertshipments_branding.sql](update/expertshipments_branding.sql).
 
 ## Deployment
 

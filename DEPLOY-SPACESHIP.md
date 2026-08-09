@@ -1,4 +1,4 @@
-# Deploying Pacific Starship to Spaceship hosting
+# Deploying Expert Shipment Logistics to Spaceship hosting
 
 Guide for deploying this site to a Spaceship (spaceship.com) shared hosting
 plan. Spaceship's web hosting uses a cPanel-style panel with File Manager,
@@ -8,7 +8,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
 - The client's domain connected to the hosting plan (DNS pointed at Spaceship).
 - PHP **8.1 or higher** selected for the domain (PHP Selector / MultiPHP).
-- The deploy package `pacificstarship-deploy.zip` (built from this branch with
+- The deploy package `expertshipments-deploy.zip` (built from this branch with
   `vendor/` included — see "Building the package" below), or this repo cloned
   via Terminal + `composer install --no-dev`.
 
@@ -16,7 +16,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
 1. In the hosting panel, open **File Manager** and go to the domain's document
    root (usually `public_html/`).
-2. Upload `pacificstarship-deploy.zip` and **Extract** it there.
+2. Upload `expertshipments-deploy.zip` and **Extract** it there.
 3. Delete the zip after extraction.
 
 > The app serves from the project root via `index.php` / `.htaccess` (no
@@ -34,8 +34,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 1. In File Manager, copy `.env.spaceship` to `.env`.
 2. Fill in every `CHANGE-ME`:
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.
-   - `APP_URL` — the client's real domain (also replace the placeholder
-     `pacificstarship.com` in the `MAIL_FROM_ADDRESS`).
+   - `APP_URL` — already set to `https://expertshipmentslogistics.com`.
    - SMTP settings for outgoing mail (Spaceship email or the client's provider).
 3. Generate the app key. In **Terminal** (or cPanel's "Terminal"):
    ```bash
@@ -58,12 +57,12 @@ Then import, via **phpMyAdmin** (select the database > Import) or Terminal:
 
 1. `update/setup_local.sql` — adds v5 columns and the required singleton rows
    (`settings`, `settings_conts`, `terms_privacies`).
-2. `update/pacificstarship_branding.sql` — sets the Pacific Starship site
+2. `update/expertshipments_branding.sql` — sets the Expert Shipment Logistics site
    name, title and contact details (**edit the domain in the file first**).
 
 ```bash
 mysql -u DB_USER -p DB_NAME < update/setup_local.sql
-mysql -u DB_USER -p DB_NAME < update/pacificstarship_branding.sql
+mysql -u DB_USER -p DB_NAME < update/expertshipments_branding.sql
 ```
 
 ## 5. Create the admin account
@@ -87,7 +86,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 
 - Ensure `storage/` and `bootstrap/cache/` are writable (755/775).
 - Enable **AutoSSL / Let's Encrypt** for the domain in the panel.
-- Visit the site: home page shows the Pacific Starship branding.
+- Visit the site: home page shows the Expert Shipment Logistics branding.
 - Log in to the admin panel, then in **Settings**:
   - upload the logo/favicon if the client wants panel-managed images,
   - fill in Email Settings (SMTP) and test a notification,
@@ -98,7 +97,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 ## Building the package (done on the dev machine)
 
 ```powershell
-git checkout pacificstarship
+git checkout expertshipmentslogistics
 composer install --no-dev --optimize-autoloader   # in a clean export, not your dev copy
 # zip everything except: .git, node_modules, tests, .env*, dist
 ```
