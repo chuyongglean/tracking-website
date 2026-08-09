@@ -103,8 +103,9 @@
             src="https://cdn.datatables.net/v/bs4/dt-1.10.21/af-2.3.5/b-1.6.3/b-flash-1.6.3/b-html5-1.6.3/b-print-1.6.3/r-2.2.5/datatables.min.js">
         </script>
 
+        {{-- atlantis.js is the unminified copy of atlantis.min.js; loading both
+             double-binds the sidebar togglers so every click instantly reverts. --}}
         <script src="{{ asset('dash/js/atlantis.min.js') }}"></script>
-        <script src="{{ asset('dash/js/atlantis.js') }}"></script>
         <script src="{{ asset('js/datatable-init.js') }}"></script>
 
         <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
