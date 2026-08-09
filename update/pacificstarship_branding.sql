@@ -10,7 +10,7 @@ UPDATE settings SET
   site_name     = 'Pacific Starship',
   site_title    = 'Pacific Starship Logistics - Global Shipping & Tracking',
   description   = 'Pacific Starship - global logistics, freight and shipment tracking.',
-  contact_email = 'support@pacificstarship.com',
+  contact_email = 'hello@pacificstarship.com',
   site_address  = 'https://pacificstarship.com',
   install_type  = 'Domain'
 WHERE id = 1;
