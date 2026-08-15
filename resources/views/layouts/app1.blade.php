@@ -12,7 +12,8 @@
     <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png')) }}" type="image/png" />
     @stack('style')
     @section('styles')
-        <script src="unpkg.com/metaapi.cloud-sdk/index.js"></script>
+        {{-- Removed: metaapi.cloud-sdk — see layouts/app.blade.php. Protocol-less
+             URL that 404'd against this host on every admin page load. --}}
         <!-- Fonts and icons -->
         <script src="{{ asset('dash/js/plugin/webfont/webfont.min.js') }}"></script>
         <!-- Sweet Alert -->
@@ -25,6 +26,12 @@
             // Without a fallback the href renders as "dash/css/" and the admin loads unstyled.
             $theme = $settings->website_theme ?: 'blue.css';
             $theme = $theme === 'blue.css' ? 'atlantis.min.css' : $theme;
+            // See layouts/app.blade.php: website_theme also names files in
+            // themes/purposeTheme/assets/css/, and a value that exists only there
+            // 404s here and leaves the panel unstyled.
+            if (!is_file(base_path('dash/css/' . $theme))) {
+                $theme = 'atlantis.min.css';
+            }
         @endphp
         <link rel="stylesheet" href="{{ asset('dash/css/' . $theme) }}">
         <link rel="stylesheet" href="{{ asset('dash/css/customs.css') }}">

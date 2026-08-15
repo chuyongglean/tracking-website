@@ -16,7 +16,16 @@
         <!-- Page CSS -->
         <link rel="stylesheet" href="{{ asset('themes/purposeTheme/assets/libs/fullcalendar/dist/fullcalendar.min.css') }}">
         <!-- Purpose CSS -->
-        <link rel="stylesheet" href="{{ asset('themes/purposeTheme/assets/css/' . $settings->website_theme) }}"
+        @php
+            // Mirror of the guard in layouts/app.blade.php, for the other
+            // direction: website_theme may name an admin-only skin that exists in
+            // dash/css/ but not here, which would load this page unstyled.
+            $frontTheme = $settings->website_theme ?: 'blue.css';
+            if (!is_file(base_path('themes/purposeTheme/assets/css/' . $frontTheme))) {
+                $frontTheme = 'blue.css';
+            }
+        @endphp
+        <link rel="stylesheet" href="{{ asset('themes/purposeTheme/assets/css/' . $frontTheme) }}"
             id="stylesheet">
         <link rel="stylesheet" href="{{ asset('themes/purposeTheme/assets/css/style.css') }}">
         <link rel="stylesheet" href="{{ asset('themes/purposeTheme/assets/libs/animate.css/animate.min.css') }}">

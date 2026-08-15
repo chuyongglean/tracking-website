@@ -12,7 +12,10 @@
     <link rel="icon" href="{{ $settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png') }}" type="image/png" />
 
     @section('styles')
-        <script src="unpkg.com/metaapi.cloud-sdk/index.js"></script>
+        {{-- Removed: <script src="unpkg.com/metaapi.cloud-sdk/index.js"> — a
+             MetaTrader forex SDK left over from the original script, with no
+             protocol, so it resolved against this host and 404'd on every admin
+             page load. Nothing here uses it. --}}
         <!-- Fonts and icons -->
         <script src="{{ asset('dash/js/plugin/webfont/webfont.min.js') }}"></script>
         <!-- Sweet Alert -->
@@ -25,6 +28,15 @@
             // Without a fallback the href renders as "dash/css/" and the admin loads unstyled.
             $theme = $settings->website_theme ?: 'blue.css';
             $theme = $theme === 'blue.css' ? 'atlantis.min.css' : $theme;
+            // website_theme names a file in TWO different directories: the admin
+            // skins here in dash/css/, and the front-end ones in
+            // themes/purposeTheme/assets/css/. A value that exists only in the
+            // latter used to 404 here and leave the whole panel unstyled, so fall
+            // back to the stock skin instead. base_path, not public_path: this app
+            // serves from the project root and public/ holds only the storage link.
+            if (!is_file(base_path('dash/css/' . $theme))) {
+                $theme = 'atlantis.min.css';
+            }
         @endphp
         <link rel="stylesheet" href="{{ asset('dash/css/' . $theme) }}">
         <link rel="stylesheet" href="{{ asset('dash/css/customs.css') }}">
