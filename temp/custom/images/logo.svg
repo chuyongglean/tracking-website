@@ -1,15 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="Expert Shipment Logistics">
-  <title>Expert Shipment Logistics</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="RealTime Logistics Moves">
+  <title>RealTime Logistics Moves</title>
 
-  <!-- Wordmark for light backgrounds. "Shipment" uses the deeper amber so it
-       still reads against white; the bright gold is reserved for dark surfaces. -->
+  <!-- Wordmark for light backgrounds. "Time" uses the deeper emerald so it still
+       reads against white; the bright mint is reserved for dark surfaces. -->
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="32" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#065f46">Expert</tspan><tspan fill="#b45309">Shipment</tspan>
+        font-size="46" font-weight="800" font-style="italic" letter-spacing="-1">
+    <tspan fill="#1e3a8a">Real</tspan><tspan fill="#059669">Time</tspan>
   </text>
 
+  <!-- The descriptor carries the rest of the name, so the lockup reads
+       "RealTime Logistics Moves" top to bottom. Tracked tighter than the
+       one-word siblings because this line is 15 characters, not 9. -->
   <text x="150" y="76" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="15" font-weight="700" letter-spacing="7.5" fill="#64748b">LOGISTICS</text>
+        font-size="13" font-weight="700" letter-spacing="5.5" fill="#64748b">LOGISTICS MOVES</text>
 </svg>

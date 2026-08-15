@@ -1,8 +1,8 @@
-# Expert Shipment Logistics
+# RealTime Logistics Moves
 
-Laravel-based shipment tracking site branded for **Expert Shipment Logistics**
+Laravel-based shipment tracking site branded for **RealTime Logistics Moves**
 (client deployment on Spaceship hosting, domain
-`expertshipmentslogistics.com`). Visitors track shipments by tracking number;
+`realtimelogisticsmoves.com`). Visitors track shipments by tracking number;
 admins manage shipments, statuses and site content from the admin panel.
 
 ## Stack
@@ -31,7 +31,10 @@ Admin panel: `/adminlogin/roddylogin`
 Site name, title and contact details live in the `settings` DB row (editable in
 Admin > Settings). Logos and favicons live in `temp/custom/images/`
 (`logo.svg`, `logo-light.svg`, `favicon.png`). Production branding values:
-[update/expertshipments_branding.sql](update/expertshipments_branding.sql).
+[update/realtimelogisticsmoves_branding.sql](update/realtimelogisticsmoves_branding.sql).
+
+The favicons and `logo.png` are rasterised from the two SVGs — regenerate them
+with `pwsh tools/build_brand_images.ps1` after editing either wordmark.
 
 ## Deployment
 
