@@ -143,25 +143,64 @@
             border-radius: 9999px !important;
         }
 
+        /* Preloader: three rolling dots. Plain CSS rather than a Tailwind
+           keyframe so it paints before the CDN script has parsed its config. */
+        .rtlm-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .rtlm-dots span {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background-color: #f97316;
+            /* The universal `* { transition: all .3s }` above would otherwise
+               fight the keyframe on transform/opacity. */
+            transition: none;
+            animation: rtlm-dot-roll 1.4s ease-in-out infinite;
+        }
+
+        .rtlm-dots span:nth-child(2) {
+            animation-delay: 0.16s;
+        }
+
+        .rtlm-dots span:nth-child(3) {
+            animation-delay: 0.32s;
+        }
+
+        @keyframes rtlm-dot-roll {
+            0%, 80%, 100% {
+                transform: translateY(0) scale(0.75);
+                opacity: 0.4;
+            }
+
+            40% {
+                transform: translateY(-12px) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .rtlm-dots span {
+                animation: none;
+                opacity: 0.75;
+                transform: none;
+            }
+        }
+
     </style>
 </head>
 
 <body class="font-inter bg-gray-50" x-data="{ mobileMenuOpen: false, searchOpen: false }" x-cloak>
     <!-- iOS-Compatible Preloader -->
     <div id="preloader" class="fixed inset-0 bg-white z-[9999] flex items-center justify-center" style="-webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);">
-        <div class="text-center">
-            <!-- Simplified Animated Logo Container -->
-            <div class="w-24 h-24 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <!-- Company Initial or Small Logo -->
-                <img src="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('temp/custom/images/favicon.png') }}" alt="Logo" class="w-12 h-12 object-contain animate-bounce">
-            </div>
-
-            <!-- Simple Loading Spinner (more compatible across devices) -->
-            <div class="mt-4 flex items-center justify-center space-x-2">
-                <div class="w-3 h-3 bg-primary-600 rounded-full animate-bounce" style="animation-delay: 0s;"></div>
-                <div class="w-3 h-3 bg-primary-600 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
-                <div class="w-3 h-3 bg-primary-600 rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
-            </div>
+        {{-- Three rolling dots, no logo. The favicon was being blown up into a
+             96px circle when it is only authored for 16-64px, so it rendered soft. --}}
+        <div class="rtlm-dots" role="status" aria-label="Loading">
+            <span></span><span></span><span></span>
         </div>
     </div>
 
