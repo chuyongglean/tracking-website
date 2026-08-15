@@ -18,7 +18,11 @@ Route::prefix('adminlogin')->group(function () {
         Route::post('login', 'adminlogin')->name('adminlogin');
         Route::post('logout', 'adminlogout')->name('adminlogout');
         Route::get('dashboard', 'validate_admin')->name('validate_admin');
-        Route::get('validate_admin', 'showLoginForm')->middleware('adminguest');
+        // NB: there used to be a second, unnamed GET 'validate_admin' here that
+        // served the login form directly. Nothing referenced it -- the
+        // EnsureIsAdmin middleware's route('validate_admin') resolves to the
+        // named 'dashboard' route above -- and it gave the admin login form a
+        // predictable second URL, defeating the point of a non-obvious path.
     });
 });
 

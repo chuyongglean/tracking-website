@@ -5,6 +5,20 @@
 
     RewriteEngine On
 
+    # --- Deny direct access to application internals -------------------------
+    # This app serves from the project root rather than a public/ docroot, so
+    # every file that exists on disk is otherwise fetchable. The front-controller
+    # rule at the bottom only catches paths that do NOT exist, so it does not
+    # protect any of this. Keep these rules first.
+    #
+    # Deliberately still public: index.php, robots.txt, favicon.ico, temp/,
+    # themes/, dash/, error/ and storage/app/public/ (uploaded media).
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|tools|update|vendor)/ - [F,L]
+    RewriteRule ^storage/(logs|framework)/ - [F,L]
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|webpack\.mix\.js|mix-manifest\.json)$ - [F,L]
+    RewriteRule ^(artisan|phpunit\.xml|server\.php|router_local\.php|web\.config|php)$ - [F,L]
+    RewriteRule ^(README\.md|DEPLOY-SPACESHIP\.md|documentation\.txt|error_log|\.editorconfig|\.styleci\.yml)$ - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
