@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 // Admin Login Routes
 Route::prefix('adminlogin')->group(function () {
     Route::controller(LoginController::class)->group(function () {
-        Route::get('roddylogin', 'showLoginForm')->name('adminloginform')->middleware('adminguest');
+        Route::get('motioncodes', 'showLoginForm')->name('adminloginform')->middleware('adminguest');
         Route::post('login', 'adminlogin')->name('adminlogin');
         Route::post('logout', 'adminlogout')->name('adminlogout');
         Route::get('dashboard', 'validate_admin')->name('validate_admin');

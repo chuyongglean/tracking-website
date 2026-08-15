@@ -24,7 +24,7 @@ php create_local_accounts.php # local admin + user accounts
 php artisan serve
 ```
 
-Admin panel: `/adminlogin/roddylogin`
+Admin panel: `/adminlogin/motioncodes`
 
 ## Branding
 

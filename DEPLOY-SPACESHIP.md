@@ -75,7 +75,7 @@ php create_local_accounts.php
 rm create_local_accounts.php   # remove it from the server afterwards
 ```
 
-Admin panel URL: `https://<domain>/adminlogin/roddylogin`
+Admin panel URL: `https://<domain>/adminlogin/motioncodes`
 
 ## 6. Finish and verify
 
