@@ -1,4 +1,4 @@
-# Deploying RealTime Logistics Moves to Spaceship hosting
+# Deploying Freeway Shipments to Spaceship hosting
 
 Guide for deploying this site to a Spaceship (spaceship.com) shared hosting
 plan. Spaceship's web hosting uses a cPanel-style panel with File Manager,
@@ -8,16 +8,24 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
 - The client's domain connected to the hosting plan (DNS pointed at Spaceship).
 - PHP **8.1 or higher** selected for the domain (PHP Selector / MultiPHP).
-- The deploy package `realtimelogisticsmoves-deploy.zip` (built from this branch with
+- The deploy package `freewayshipments-deploy.zip` (built from this branch with
   `vendor/` included — see "Building the package" below), or this repo cloned
   via Terminal + `composer install --no-dev`.
 
 ## 1. Upload the files
 
 1. In the hosting panel, open **File Manager** and go to the domain's document
-   root (usually `public_html/`).
-2. Upload `realtimelogisticsmoves-deploy.zip` and **Extract** it there.
-3. Delete the zip after extraction.
+   root. **Do not assume `public_html/`.** On the previous deploy of this repo
+   the primary `public_html/` was empty and the live docroot was `~/<domain>/`.
+   Confirm before uploading — drop a file and fetch it:
+
+   ```bash
+   echo hi > ~/<domain>/__probe.txt
+   curl -s https://<domain>/__probe.txt      # should print "hi"
+   ```
+
+2. Upload `freewayshipments-deploy.zip` and **Extract** it there.
+3. Delete the zip and the probe file after extraction.
 
 > The app serves from the project root via `index.php` / `.htaccess` (no
 > separate `public/` docroot step is needed for this script).
@@ -34,7 +42,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 1. In File Manager, copy `.env.spaceship` to `.env`.
 2. Fill in every `CHANGE-ME`:
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.
-   - `APP_URL` — already set to `https://realtimelogisticsmoves.com`.
+   - `APP_URL` — already set to `https://freewayshipments.com`.
    - SMTP settings for outgoing mail (Spaceship email or the client's provider).
 3. Generate the app key. In **Terminal** (or cPanel's "Terminal"):
    ```bash
@@ -57,23 +65,49 @@ Then import, via **phpMyAdmin** (select the database > Import) or Terminal:
 
 1. `update/setup_local.sql` — adds v5 columns and the required singleton rows
    (`settings`, `settings_conts`, `terms_privacies`).
-2. `update/realtimelogisticsmoves_branding.sql` — sets the RealTime Logistics Moves site
+2. `update/freewayshipments_branding.sql` — sets the Freeway Shipments site
    name, title and contact details (**edit the domain in the file first**).
 
 ```bash
 mysql -u DB_USER -p DB_NAME < update/setup_local.sql
-mysql -u DB_USER -p DB_NAME < update/realtimelogisticsmoves_branding.sql
+mysql -u DB_USER -p DB_NAME < update/freewayshipments_branding.sql
 ```
 
 ## 5. Create the admin account
 
-Edit `create_local_accounts.php` first — change the email/password from the
-local defaults to the client's real admin credentials — then:
+`create_local_accounts.php` is a **local development** helper. Do not edit the
+client's real password into it — it is tracked in git, it ships inside the
+deploy zip, and it also seeds a second `user@…` account with the password
+`password`. Write a throwaway script that reads the credentials from the
+environment instead, so nothing sensitive is ever written to a file:
 
 ```bash
-php create_local_accounts.php
-rm create_local_accounts.php   # remove it from the server afterwards
+cd ~/<docroot>
+cat > .mkadmin.php <<'PHP'
+<?php
+require __DIR__.'/vendor/autoload.php';
+$app = require_once __DIR__.'/bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+use Illuminate\Support\Facades\{DB, Hash, Schema};
+$email = getenv('ADMIN_EMAIL'); $pass = getenv('ADMIN_PASS');
+if (!$email || !$pass) { fwrite(STDERR, "missing creds\n"); exit(1); }
+$now = now();
+$cols = ['firstName'=>'Site','lastName'=>'Admin','password'=>Hash::make($pass),
+         'status'=>'active','type'=>'Super Admin','dashboard_style'=>'light',
+         'updated_at'=>$now];
+if (Schema::hasColumn('admins','enable_2fa')) { $cols['enable_2fa'] = 'disabled'; }
+DB::table('admins')->updateOrInsert(['email'=>$email], $cols + ['created_at'=>$now]);
+$row = DB::table('admins')->where('email',$email)->first();
+echo "verifies: ".(Hash::check($pass, $row->password) ? 'YES' : 'NO')."\n";
+PHP
+
+ADMIN_EMAIL='info@freewayshipments.com' ADMIN_PASS='...' php .mkadmin.php
+rm -f .mkadmin.php create_local_accounts.php
 ```
+
+`type` **must** be `Admin`/`Super Admin` or the sidebar hides every management
+page, and `dashboard_style` must be `light`/`dark` or the panel renders with
+unreadable text.
 
 Admin panel URL: `https://<domain>/adminlogin/motioncodes`
 
@@ -85,8 +119,12 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 ```
 
 - Ensure `storage/` and `bootstrap/cache/` are writable (755/775).
-- Enable **AutoSSL / Let's Encrypt** for the domain in the panel.
-- Visit the site: home page shows the RealTime Logistics Moves branding.
+- **SSL: enable it in the Spaceship panel, not cPanel.** These accounts ship
+  without the cPanel `autossl` feature, so cPanel's AutoSSL page is unavailable
+  and nothing issues on its own. Spaceship then provisions a Let's Encrypt cert
+  and adds the HTTP→HTTPS redirect. Once that redirect exists, `curl` without
+  `-L` returns 0 bytes, which looks like an outage but is not.
+- Visit the site: home page shows the Freeway Shipments branding.
 - Log in to the admin panel, then in **Settings**:
   - upload the logo/favicon if the client wants panel-managed images,
   - fill in Email Settings (SMTP) and test a notification,
@@ -97,7 +135,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 ## Building the package (done on the dev machine)
 
 ```powershell
-git checkout realtimelogisticsmoves
+git checkout freewayshipments
 composer install --no-dev --optimize-autoloader   # in a clean export, not your dev copy
 # zip everything except: .git, node_modules, tests, .env*, dist
 ```

@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="RealTime Logistics Moves">
-  <title>RealTime Logistics Moves</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="Freeway Shipments Logistics">
+  <title>Freeway Shipments Logistics</title>
 
   <!-- Wordmark for the dark nav and footer -->
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="46" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#ffffff">Real</tspan><tspan fill="#fb923c">Time</tspan>
+        font-size="28" font-weight="800" font-style="italic" letter-spacing="-1">
+    <tspan fill="#ffffff">Freeway</tspan><tspan fill="#fb923c">Shipments</tspan>
   </text>
 
   <text x="150" y="76" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="13" font-weight="700" letter-spacing="5.5" fill="#cbd5e1">LOGISTICS MOVES</text>
+        font-size="15" font-weight="700" letter-spacing="7.5" fill="#cbd5e1">LOGISTICS</text>
 </svg>

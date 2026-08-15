@@ -31,7 +31,7 @@ ALTER TABLE users
 
 -- Required singleton rows (id = 1).
 INSERT INTO settings (id, site_name, site_title, description, contact_email, currency, scurrency, website_theme, theme, modules, created_at, updated_at)
-VALUES (1, 'RealTime Logistics Moves', 'RealTime Logistics Moves - Global Shipping', 'Global logistics and shipping solutions.', 'support@realtimelogisticsmoves.test', 'USD', '$', 'orange.css', 'purposeTheme', '[]', NOW(), NOW());
+VALUES (1, 'Freeway Shipments', 'Freeway Shipments - Global Shipping', 'Global logistics and shipping solutions.', 'support@freewayshipments.test', 'USD', '$', 'orange.css', 'purposeTheme', '[]', NOW(), NOW());
 
 INSERT INTO settings_conts (id, created_at, updated_at) VALUES (1, NOW(), NOW());
 

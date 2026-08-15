@@ -37,9 +37,10 @@ function Invoke-Shot([string]$Html, [int]$W, [int]$H, [string]$Out, [switch]$Tra
 }
 
 # --- favicon badge -----------------------------------------------------------
-# Orange badge carrying the brand accent, with a white "Real" initial and a navy
-# "Time" initial. The badge is the orange one rather than the navy one because at
-# 16px a small accent letter on a dark ground reads as a plain dark square.
+# Orange badge carrying the brand accent, with a white "Freeway" initial and a
+# navy "Shipments" initial. The badge is the orange one rather than the navy one
+# because at 16px a small accent letter on a dark ground reads as a plain dark
+# square.
 $badge = @'
 <!doctype html><meta charset="utf-8">
 <style>
@@ -51,7 +52,7 @@ $badge = @'
      transform:translateY(-8px)}
   .r{color:#ffffff}.t{color:#1e3a8a}
 </style>
-<div class="b"><div class="m"><span class="r">R</span><span class="t">T</span></div></div>
+<div class="b"><div class="m"><span class="r">F</span><span class="t">S</span></div></div>
 '@
 $faviconPng = Join-Path $img 'favicon.png'
 Invoke-Shot -Html $badge -W 512 -H 512 -Out $faviconPng
