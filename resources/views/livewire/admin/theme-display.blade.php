@@ -19,6 +19,16 @@
             <div class="col-md-4 p-2">
                 <div class="flex-wrap btn-group-toggle d-flex justify-content-around" data-toggle="buttons">
                     <label
+                        class="mb-2 shadow btn {{ $settings->website_theme == 'orange.css' ? 'active border border-primary' : '' }}"
+                        wire:click="setTheme('orange.css')">
+                        <img src="{{ asset('dash/images/orange.png') }}" class="img-fluid">
+                        <input type="radio" name="theme" value="orange.css" autocomplete="off">
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-4 p-2">
+                <div class="flex-wrap btn-group-toggle d-flex justify-content-around" data-toggle="buttons">
+                    <label
                         class="mb-2 shadow btn {{ $settings->website_theme == 'blue.css' ? 'active border border-primary' : '' }}"
                         wire:click="setTheme('blue.css')">
                         <img src="{{ asset('dash/images/blue.png') }}" class="img-fluid">

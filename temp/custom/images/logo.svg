@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="RealTime Logistics Moves">
   <title>RealTime Logistics Moves</title>
 
-  <!-- Wordmark for light backgrounds. "Time" uses the deeper emerald so it still
-       reads against white; the bright mint is reserved for dark surfaces. -->
+  <!-- Wordmark for light backgrounds. "Time" uses the deeper orange so it still
+       reads against white; the bright orange is reserved for dark surfaces. -->
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
         font-size="46" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#1e3a8a">Real</tspan><tspan fill="#059669">Time</tspan>
+    <tspan fill="#1e3a8a">Real</tspan><tspan fill="#ea580c">Time</tspan>
   </text>
 
   <!-- The descriptor carries the rest of the name, so the lockup reads

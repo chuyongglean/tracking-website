@@ -37,18 +37,19 @@ function Invoke-Shot([string]$Html, [int]$W, [int]$H, [string]$Out, [switch]$Tra
 }
 
 # --- favicon badge -----------------------------------------------------------
-# Dark navy badge, white "Real" initial + mint "Time" initial, matching the
-# dark-surface wordmark in logo-light.svg.
+# Orange badge carrying the brand accent, with a white "Real" initial and a navy
+# "Time" initial. The badge is the orange one rather than the navy one because at
+# 16px a small accent letter on a dark ground reads as a plain dark square.
 $badge = @'
 <!doctype html><meta charset="utf-8">
 <style>
   html,body{margin:0;padding:0;width:512px;height:512px;overflow:hidden}
   .b{width:512px;height:512px;display:flex;align-items:center;justify-content:center;
-     background:linear-gradient(160deg,#1e40af 0%,#1e3a8a 45%,#172554 100%)}
+     background:linear-gradient(160deg,#fb923c 0%,#f97316 45%,#ea580c 100%)}
   .m{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;
      font-style:italic;font-size:270px;letter-spacing:-14px;line-height:1;
      transform:translateY(-8px)}
-  .r{color:#ffffff}.t{color:#34d399}
+  .r{color:#ffffff}.t{color:#1e3a8a}
 </style>
 <div class="b"><div class="m"><span class="r">R</span><span class="t">T</span></div></div>
 '@

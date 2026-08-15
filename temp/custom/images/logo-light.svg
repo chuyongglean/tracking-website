@@ -5,7 +5,7 @@
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
         font-size="46" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#ffffff">Real</tspan><tspan fill="#34d399">Time</tspan>
+    <tspan fill="#ffffff">Real</tspan><tspan fill="#fb923c">Time</tspan>
   </text>
 
   <text x="150" y="76" text-anchor="middle"
