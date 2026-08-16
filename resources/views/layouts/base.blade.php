@@ -229,9 +229,13 @@
            above cannot shorten it. */
         .js [data-reveal] {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity .8s cubic-bezier(.22, .61, .36, 1),
-                        transform .8s cubic-bezier(.22, .61, .36, 1);
+            /* Flows in from the left rather than rising. Kept as a translate on
+               the whole element instead of a left-to-right clip wipe: these
+               headings are centred inside a wider box, so a wipe would spend its
+               first stretch revealing empty gutter before it reached any text. */
+            transform: translateX(-40px);
+            transition: opacity .7s cubic-bezier(.22, .61, .36, 1),
+                        transform .9s cubic-bezier(.22, .61, .36, 1);
             will-change: opacity, transform;
         }
 
