@@ -479,11 +479,11 @@
      appear with no further change. --}}
 @php
     $services = [
-        ['n' => '01', 'file' => 'air',       'title' => 'Air cargo',          'alt' => 'Freight being loaded into an aircraft'],
+        ['n' => '01', 'file' => 'air',       'title' => 'Air cargo',          'alt' => 'Palletised freight being loaded into a cargo aircraft'],
         ['n' => '02', 'file' => 'ocean',     'title' => 'Ocean cargo',        'alt' => 'A container ship under way at sea'],
         ['n' => '03', 'file' => 'container', 'title' => 'Container cargo',    'alt' => 'A haulage truck carrying a container'],
-        ['n' => '04', 'file' => 'rail',      'title' => 'Rail transport',     'alt' => 'A freight train hauling containers'],
-        ['n' => '05', 'file' => 'lastmile',  'title' => 'Last mile delivery', 'alt' => 'A driver handing over delivery paperwork'],
+        ['n' => '04', 'file' => 'rail',      'title' => 'Rail transport',     'alt' => 'A locomotive hauling tank wagons through a rail yard'],
+        ['n' => '05', 'file' => 'lastmile',  'title' => 'Last mile delivery', 'alt' => 'Two couriers checking a parcel against a delivery list'],
     ];
 
     // Resolved once here rather than per format inside the loop.
