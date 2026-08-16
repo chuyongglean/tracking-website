@@ -225,6 +225,61 @@
         // Uses a plain IntersectionObserver rather than x-intersect - that lives
         // in Alpine's Intersect plugin, which this page does not load.
         document.addEventListener('alpine:init', () => {
+            // Services carousel. Backed by a real scroll container rather than a
+            // transform, so touch swipe and keyboard scrolling work without any
+            // extra code and the buttons just drive the same scrollLeft.
+            Alpine.data('serviceCarousel', () => ({
+                index: 0,
+                count: 0,
+                // Set while a button-driven scroll is in flight. Four cards are on
+                // screen out of five, so the rail runs out of travel after one
+                // step: asking for card 5 scrolls to the end, where card 5 is
+                // visible but card 2 is leftmost. Without this flag the scroll
+                // handler would then "correct" the pager back to 02 and the
+                // control would look broken.
+                seeking: false,
+                seekTimer: null,
+
+                init() {
+                    this.count = this.$refs.rail.children.length;
+                    this.sync();
+                },
+
+                go(i) {
+                    const rail = this.$refs.rail;
+                    const target = Math.min(this.count - 1, Math.max(0, i));
+                    const card = rail.children[target];
+                    if (!card) return;
+
+                    this.index = target;
+                    this.seeking = true;
+                    clearTimeout(this.seekTimer);
+                    this.seekTimer = setTimeout(() => { this.seeking = false; }, 700);
+
+                    // offsetLeft is relative to the rail's offset parent, so the
+                    // rail's own offset has to come back out of it.
+                    rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft, behavior: 'smooth' });
+                },
+
+                next() { this.go(this.index + 1); },
+                prev() { this.go(this.index - 1); },
+
+                // Whichever card sits nearest the rail's left edge is the current
+                // one. Keeps the pager honest when the reader swipes rather than
+                // using the buttons.
+                sync() {
+                    if (this.seeking) return;
+                    const rail = this.$refs.rail;
+                    let best = 0;
+                    let bestDistance = Infinity;
+                    [...rail.children].forEach((card, i) => {
+                        const d = Math.abs(card.offsetLeft - rail.offsetLeft - rail.scrollLeft);
+                        if (d < bestDistance) { bestDistance = d; best = i; }
+                    });
+                    this.index = best;
+                },
+            }));
+
             Alpine.data('counter', (target, suffix = '', dec = 0) => ({
                 shown: target,
                 get display() {

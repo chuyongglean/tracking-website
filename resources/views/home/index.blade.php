@@ -471,6 +471,116 @@
     </div>
 </section>
 
+<!-- Services -->
+{{-- Dark panel carousel. Slots for all five freight modes are wired now; the air
+     and rail photographs are still to come, so each card checks for its file and
+     falls back to a labelled panel rather than a broken image. Drop
+     services/air.{avif,webp,jpg} and services/rail.{avif,webp,jpg} in and they
+     appear with no further change. --}}
+@php
+    $services = [
+        ['n' => '01', 'file' => 'air',       'title' => 'Air cargo',          'alt' => 'Freight being loaded into an aircraft'],
+        ['n' => '02', 'file' => 'ocean',     'title' => 'Ocean cargo',        'alt' => 'A container ship under way at sea'],
+        ['n' => '03', 'file' => 'container', 'title' => 'Container cargo',    'alt' => 'A haulage truck carrying a container'],
+        ['n' => '04', 'file' => 'rail',      'title' => 'Rail transport',     'alt' => 'A freight train hauling containers'],
+        ['n' => '05', 'file' => 'lastmile',  'title' => 'Last mile delivery', 'alt' => 'A driver handing over delivery paperwork'],
+    ];
+
+    // Resolved once here rather than per format inside the loop.
+    foreach ($services as $i => $s) {
+        $services[$i]['has'] = is_file(base_path('temp/custom/images/services/' . $s['file'] . '.jpg'));
+    }
+@endphp
+
+<div class="p-2">
+<section class="rounded-[24px] bg-[#0c0b0d] py-16 lg:py-[100px]">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Services</span>
+
+            {{-- White here, unlike the other section headings: this panel is
+                 near-black. --}}
+            <h2 data-reveal="120" class="mt-2 mx-auto max-w-[760px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-white">
+                Freight solutions for your business
+            </h2>
+        </div>
+
+        <div class="mt-12 lg:mt-16" x-data="serviceCarousel">
+            {{-- A real scroll container, so swipe works on touch without extra
+                 code and the buttons simply drive scrollLeft. --}}
+            <div x-ref="rail" @scroll.debounce.120ms="sync()"
+                 class="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar
+                        -mx-4 px-4 scroll-px-4 pb-2
+                        sm:-mx-6 sm:px-6 sm:scroll-px-6
+                        lg:mx-0 lg:px-0 lg:scroll-px-0">
+
+                @foreach ($services as $service)
+                    <article class="group relative shrink-0 snap-start overflow-hidden rounded-[20px]
+                                    basis-[78%] sm:basis-[46%] lg:basis-[calc((100%-3rem)/4)]
+                                    aspect-[336/400] bg-[#1b1a1d]">
+
+                        @if ($service['has'])
+                            <picture class="absolute inset-0 block">
+                                <source srcset="{{ asset('temp/custom/images/services/'.$service['file'].'.avif') }}" type="image/avif">
+                                <source srcset="{{ asset('temp/custom/images/services/'.$service['file'].'.webp') }}" type="image/webp">
+                                <img src="{{ asset('temp/custom/images/services/'.$service['file'].'.jpg') }}"
+                                     alt="{{ $service['alt'] }}"
+                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                     loading="lazy" decoding="async">
+                            </picture>
+                        @else
+                            {{-- Awaiting artwork. A labelled panel rather than a
+                                 broken image or an empty box, so the card still
+                                 reads and it is obvious what is missing. --}}
+                            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white/[0.04] text-white/40">
+                                <i class="fas fa-image text-2xl"></i>
+                                <span class="text-xs">Photo to come</span>
+                            </div>
+                        @endif
+
+                        {{-- Scrim behind the label only, so the top of the photo stays clean --}}
+                        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+
+                        <span class="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">/{{ $service['n'] }}</span>
+
+                        <h3 class="absolute inset-x-0 bottom-0 px-5 pb-5 font-heading text-xl font-medium text-white">{{ $service['title'] }}</h3>
+                    </article>
+                @endforeach
+            </div>
+
+            {{-- Pager. Buttons carry real disabled state at the ends rather than
+                 wrapping, so the control matches what the rail can actually do. --}}
+            <div class="mt-8 flex items-center justify-center gap-3">
+                <button type="button" @click="prev()" :disabled="index === 0"
+                        class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 transition hover:bg-white/85 disabled:opacity-35 disabled:hover:bg-white"
+                        aria-label="Previous service">
+                    <i class="fas fa-arrow-left text-sm"></i>
+                </button>
+
+                <div class="flex items-center gap-1 rounded-full bg-white/10 px-2 py-1.5 ring-1 ring-inset ring-white/15">
+                    @foreach ($services as $i => $service)
+                        <button type="button" @click="go({{ $i }})"
+                                class="rounded-full px-2.5 py-1 text-sm transition"
+                                :class="index === {{ $i }}
+                                    ? 'bg-accent-600/20 text-accent-400 ring-1 ring-inset ring-accent-600/60'
+                                    : 'text-white/60 hover:text-white'"
+                                :aria-current="index === {{ $i }} ? 'true' : 'false'"
+                                aria-label="Go to {{ $service['title'] }}">{{ $service['n'] }}</button>
+                    @endforeach
+                </div>
+
+                <button type="button" @click="next()" :disabled="index >= count - 1"
+                        class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 transition hover:bg-white/85 disabled:opacity-35 disabled:hover:bg-white"
+                        aria-label="Next service">
+                    <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
 <!-- Stats & Achievements Section -->
 <section class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
