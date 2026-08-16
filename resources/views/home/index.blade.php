@@ -370,14 +370,24 @@
                           stroke-dasharray="5 9" stroke-linecap="round" />
                 </svg>
 
-                {{-- The plane is the badge, not a second marker beside it: a separate
-                     static badge at the apex would be flown straight through. Its
-                     position along the curve is driven by scroll in base.blade.php.
-                     Starts at the "From Us" end, so with JS off it still reads as a
-                     departure marker rather than sitting in dead centre. --}}
+                {{-- Static exchange badge at the curve's apex, as in the reference.
+                     Stacked above the plane so the plane slips behind it at the
+                     apex instead of covering it: both sit on the same curve, and at
+                     that one moment the plane would otherwise blot the badge out. --}}
+                <span class="absolute left-1/2 top-[35%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-600 text-white shadow-lg sm:h-16 sm:w-16">
+                    <i class="fas fa-right-left text-lg"></i>
+                </span>
+
+                {{-- The plane travels the same curve, driven by scroll in
+                     base.blade.php. Deliberately a smaller white marker rather than
+                     another orange disc: it passes straight over the badge at the
+                     apex, and two identical orange circles would read as a glitch
+                     at that moment. Sits above the badge so it stays legible.
+                     Starts at the "From Us" end, so with JS off it reads as a
+                     departure marker rather than parked mid-arc. --}}
                 <span data-route-plane
-                      class="absolute left-[5.7%] top-[90%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-600 text-white shadow-lg sm:h-16 sm:w-16">
-                    <i data-route-plane-icon class="fas fa-plane text-lg"></i>
+                      class="absolute left-[5.7%] top-[90%] z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-accent-600 shadow-lg ring-1 ring-gray-900/10">
+                    <i data-route-plane-icon class="fas fa-plane text-sm"></i>
                 </span>
             </div>
 
