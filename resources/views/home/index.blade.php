@@ -852,26 +852,92 @@
 </section>
 @endif
 
-<!-- Call to Action Section -->
-<section class="py-20 bg-gradient-to-r from-primary-600 to-primary-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="max-w-3xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                Ready to Ship with Confidence?
+<!-- FAQ -->
+{{-- Reads the admin-managed faqs table, seeded by SampleFaqSeeder. The reference
+     lays these out as numbered two-column rows with hairline dividers rather
+     than an accordion, so every answer is readable without a click. Renders
+     nothing when the table is empty. --}}
+@php
+    // The controller orders faqs id desc for the /faq page; here the numbered
+    // list should read 1..n in the order they were written.
+    $faqList = ($faqs ?? collect())->sortBy('id')->values();
+@endphp
+
+@if ($faqList->isNotEmpty())
+<section class="bg-white pb-20 lg:pb-[120px]">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Faqs</span>
+
+            <h2 data-reveal="120" class="mt-2 mx-auto max-w-[420px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+                Questions?<br>Glad you asked
             </h2>
-            <p class="text-xl text-primary-100 mb-8 leading-relaxed">
-                Tell us what you are shipping and we will send you a quote
+        </div>
+
+        <div class="mt-12 lg:mt-16">
+            @foreach ($faqList as $i => $faq)
+                <div class="grid gap-3 py-8 lg:grid-cols-2 lg:gap-16 {{ $loop->last ? '' : 'border-b border-gray-200' }}">
+                    <div class="flex items-start gap-5">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">{{ $i + 1 }}</span>
+                        <h3 class="pt-1.5 font-heading text-lg sm:text-xl font-semibold text-gray-900">{{ $faq->question }}</h3>
+                    </div>
+
+                    {{-- Indented to the question text on mobile, its own column at lg --}}
+                    <p class="pl-[60px] text-base leading-relaxed text-gray-700 lg:pl-0 lg:pt-1.5">{{ $faq->answer }}</p>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+<!-- Call to Action -->
+{{-- Dark textured panel matching the services section, with the client's own
+     branded container art. Headline keeps the site's existing CTA copy rather
+     than repeating a heading already used elsewhere on this page. --}}
+<div class="p-2">
+<section class="panel-dark relative overflow-hidden rounded-[24px]">
+    <div class="relative z-10 max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="max-w-[620px]">
+            <h2 data-reveal="0" class="font-heading text-4xl sm:text-5xl lg:text-[64px] font-light leading-[1.12] sm:leading-[1.12] lg:leading-[1.12] tracking-[-0.045em] text-white">
+                Ready to ship with confidence?
+            </h2>
+
+            <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-white/75">
+                Tell us what you are shipping and we will come back with a quote,
+                or drop a tracking number in and follow your cargo right now.
             </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ url('/contact') }}" class="bg-white text-primary-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
-                    Get Free Quote
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                {{-- Same two-block button as the nav: text block plus square icon
+                     block, both 8px radius, abutting. --}}
+                <a href="{{ url('/request-quote') }}"
+                   class="group inline-flex items-stretch h-[46px] text-sm font-bold text-primary-900">
+                    <span class="flex items-center rounded-lg bg-accent-400 group-hover:bg-accent-300 px-5 transition">Get a quote</span>
+                    <span class="flex w-[46px] shrink-0 items-center justify-center rounded-lg bg-accent-400 group-hover:bg-accent-300 transition">
+                        <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>
+                    </span>
                 </a>
-                <a href="{{ url('/order') }}" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300 font-semibold text-lg">
-                    Track Shipment
+
+                <a href="{{ url('/order') }}"
+                   class="inline-flex h-[46px] items-center rounded-lg px-5 text-sm font-bold text-white ring-1 ring-inset ring-white/30 transition hover:bg-white/10">
+                    Track shipment
                 </a>
             </div>
         </div>
     </div>
+
+    {{-- Container art bleeding off the panel's right edge, as in the reference.
+         Hidden below lg where it would sit behind the copy. Alpha survives via
+         the PNG fallback. --}}
+    <picture class="pointer-events-none absolute -right-24 bottom-[-14%] hidden w-[720px] select-none lg:block xl:w-[820px]" aria-hidden="true">
+        <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
+        <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
+        <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}" alt=""
+             class="h-auto w-full" loading="lazy" decoding="async">
+    </picture>
 </section>
+</div>
 
 @endsection
