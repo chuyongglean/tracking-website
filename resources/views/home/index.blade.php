@@ -783,122 +783,183 @@
     </script>
 </section>
 
-<!-- Testimonials Section -->
-<section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                Hear from our satisfied customers about their experience with our logistics solutions
-            </p>
+<!-- Testimonials -->
+{{-- Reads the admin-managed testimonies table, so real entries added in the
+     panel replace the seeded placeholders with no code change. Renders nothing
+     at all when the table is empty rather than an empty card. --}}
+@php
+    $quotes = ($testimonials ?? collect())->values();
+
+    // Where each avatar sits on the map. Percentages of the map box, chosen to
+    // land on populated areas rather than open ocean.
+    $pins = [
+        ['top' => '16%', 'left' => '14%'],
+        ['top' => '16%', 'left' => '77%'],
+        ['top' => '46%', 'left' => '8%'],
+        ['top' => '52%', 'left' => '86%'],
+        // Card is 510px centred in a 1152px map, so it covers 28% to 72%.
+        // Anything pinned inside that band disappears behind it.
+        ['top' => '28%', 'left' => '22%'],
+    ];
+
+    // Initials for the monogram fallback. Honorifics dropped, single names
+    // handled, so "Dr. Priya Raman" reads PR and "Priya" reads P.
+    $initials = function (?string $name) {
+        $parts = preg_split('/\s+/', trim((string) $name));
+        $parts = array_values(array_filter($parts, fn ($p) => !preg_match('/^(mr|mrs|ms|dr|prof)\.?$/i', $p)));
+        if (!$parts) return '';
+        return strtoupper(count($parts) === 1
+            ? substr($parts[0], 0, 1)
+            : substr($parts[0], 0, 1) . substr(end($parts), 0, 1));
+    };
+@endphp
+
+@if ($quotes->isNotEmpty())
+<section class="bg-white pt-20 pb-16 lg:pt-[120px]"
+         x-data="{ active: 0, count: {{ $quotes->count() }}, paused: false, timer: null, reduce: false,
+                   init() {
+                       this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                       this.play();
+                       document.addEventListener('visibilitychange', () => document.hidden ? this.halt() : this.play());
+                   },
+                   destroy() { this.halt(); },
+                   play() { if (this.reduce) return; this.halt(); this.timer = setInterval(() => { if (!this.paused) this.active = (this.active + 1) % this.count; }, 5000); },
+                   halt() { clearInterval(this.timer); this.timer = null; } }"
+         @mouseenter="paused = true" @mouseleave="paused = false"
+         @focusin="paused = true" @focusout="paused = false">
+
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Testimonial</span>
+
+            <h2 data-reveal="120" class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+                Customer testimonials for logistics services
+            </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Testimonial 1 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500 hover:scale-105">
-                <div class="flex items-center mb-4">
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                <blockquote class="text-gray-600 mb-6 leading-relaxed">
-                    "Given my past experiences with other logistics companies, I can say without exception that the services provided by {{$settings->site_name}} greatly exceed industry standards."
-                </blockquote>
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                        MP
-                    </div>
-                    <div>
-                        <div class="font-semibold text-gray-900">Monique Pete</div>
-                        <div class="text-sm text-gray-500">Logistics Manager, Harper Goods LLC, New York</div>
-                    </div>
-                </div>
+        <div class="relative mx-auto mt-10 max-w-[1152px]">
+
+            {{-- Dotted map, decorative only. The source is a 934KB SVG of
+                 individual dots, so it ships rasterised: 71KB avif with alpha,
+                 which keeps the white section showing through. --}}
+            <picture class="pointer-events-none absolute inset-x-0 top-0 hidden select-none sm:block" aria-hidden="true">
+                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.avif') }}" type="image/avif">
+                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.webp') }}" type="image/webp">
+                <img src="{{ asset('temp/custom/images/testimonials/worldmap.png') }}" alt=""
+                     class="w-full" loading="lazy" decoding="async">
+            </picture>
+
+            {{-- Pinned avatars. Hidden below sm, where the map is hidden too and
+                 they would have nothing to sit on. --}}
+            <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+                @foreach ($quotes as $i => $quote)
+                    @if (isset($pins[$i]))
+                        <span class="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-white shadow-md transition-all duration-500"
+                              style="top: {{ $pins[$i]['top'] }}; left: {{ $pins[$i]['left'] }}"
+                              :class="active === {{ $i }} ? 'opacity-0 scale-50' : 'opacity-100 scale-100'">
+                            @if ($quote->picture)
+                                <img src="{{ asset('storage/app/public/'.$quote->picture) }}" alt=""
+                                     class="h-full w-full object-cover" loading="lazy">
+                            @else
+                                <span class="flex h-full w-full items-center justify-center bg-accent-600/15 text-xs font-semibold text-accent-700">{{ $initials($quote->name) }}</span>
+                            @endif
+                        </span>
+                    @endif
+                @endforeach
             </div>
 
-            <!-- Testimonial 2 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500 hover:scale-105">
-                <div class="flex items-center mb-4">
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+            {{-- Active speaker, sitting above the card.
+
+                 Fixed height with every slide absolutely positioned. Leaving the
+                 first one in normal flow and the rest absolute made the container
+                 collapse whenever a later slide was active, which pulled the card
+                 up 120px and parked it right on top of the avatar. --}}
+            <div class="relative mt-16 flex h-[120px] justify-center sm:mt-24 lg:mt-28">
+                @foreach ($quotes as $i => $quote)
+                    <div x-show="active === {{ $i }}" x-cloak
+                         x-transition:enter="transition ease-out duration-500"
+                         x-transition:enter-start="opacity-0 scale-90"
+                         x-transition:enter-end="opacity-100 scale-100"
+                         x-transition:leave="transition ease-in duration-300"
+                         x-transition:leave-start="opacity-100 scale-100"
+                         x-transition:leave-end="opacity-0 scale-90"
+                         class="absolute inset-0 flex justify-center">
+                        <span class="flex h-[120px] w-[120px] items-center justify-center overflow-hidden rounded-full ring-4 ring-white shadow-xl">
+                            @if ($quote->picture)
+                                <img src="{{ asset('storage/app/public/'.$quote->picture) }}"
+                                     alt="{{ $quote->name }}" class="h-full w-full object-cover" loading="lazy">
+                            @else
+                                <span class="flex h-full w-full items-center justify-center bg-accent-600/15 font-heading text-3xl font-semibold text-accent-700">{{ $initials($quote->name) }}</span>
+                            @endif
+                        </span>
                     </div>
-                </div>
-                <blockquote class="text-gray-600 mb-6 leading-relaxed">
-                    "More than once, {{$settings->site_name}} has 'saved the day', delivering our cargo on time with short notice. They have won my gratitude and loyalty with their 'can do' approach."
-                </blockquote>
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                        SA
-                    </div>
-                    <div>
-                        <div class="font-semibold text-gray-900">Steve Anderson</div>
-                        <div class="text-sm text-gray-500">Operations Director, Northgate Supply Co, Boston</div>
-                    </div>
-                </div>
+                @endforeach
             </div>
 
-            <!-- Testimonial 3 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500 hover:scale-105">
-                <div class="flex items-center mb-4">
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
+            {{-- Quote card. Fixed minimum height so swapping between a short and a
+                 long quote does not make the section jump. --}}
+            <div class="relative z-10 mx-auto -mt-10 w-full max-w-[510px] rounded-[30px] bg-white p-[30px] text-center shadow-[0_18px_50px_rgba(17,17,17,0.10)]">
+                <div class="flex min-h-[196px] flex-col justify-center">
+                    @foreach ($quotes as $i => $quote)
+                        <div x-show="active === {{ $i }}" x-cloak
+                             x-transition:enter="transition ease-out duration-500 delay-150"
+                             x-transition:enter-start="opacity-0 translate-y-3"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             x-transition:leave="transition ease-in duration-200"
+                             x-transition:leave-start="opacity-100"
+                             {{-- x-show alone. A static `hidden` class here would
+                                  never come off: Alpine merges static classes with
+                                  bound ones rather than replacing them, so every
+                                  slide but the first stayed display:none forever.
+                                  x-cloak covers the pre-hydration flash instead. --}}
+                             >
+                            <p class="text-base leading-relaxed text-gray-900">"{{ $quote->what_is_said }}"</p>
+                            <p class="mt-6 font-semibold text-gray-900">{{ $quote->name }}</p>
+                            @if ($quote->position)
+                                <p class="mt-1 text-sm text-gray-500">{{ $quote->position }}</p>
+                            @endif
+                        </div>
+                    @endforeach
                 </div>
-                <blockquote class="text-gray-600 mb-6 leading-relaxed">
-                    "I am very pleased with the service provided by {{$settings->site_name}}. They find good carriers and use them regularly so we get a high level of service. Their communication is outstanding."
-                </blockquote>
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                        CB
-                    </div>
-                    <div>
-                        <div class="font-semibold text-gray-900">Cathy Beckman</div>
-                        <div class="text-sm text-gray-500">Supply Chain Lead, Bishopsgate Trading, London</div>
-                    </div>
+
+                {{-- Dots double as the progress indicator and manual control. --}}
+                <div class="mt-6 flex items-center justify-center gap-2">
+                    @foreach ($quotes as $i => $quote)
+                        <button type="button" @click="active = {{ $i }}"
+                                class="h-2 rounded-full transition-all duration-300"
+                                :class="active === {{ $i }} ? 'w-6 bg-accent-600' : 'w-2 bg-gray-300 hover:bg-gray-400'"
+                                :aria-current="active === {{ $i }} ? 'true' : 'false'"
+                                aria-label="Show testimonial {{ $i + 1 }}"></button>
+                    @endforeach
                 </div>
+            </div>
+        </div>
+
+        {{-- Partner strip --}}
+        <div class="mt-16 text-center">
+            <p class="font-heading text-xl text-gray-900">Partners of world leading companies</p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14">
+                @foreach ([
+                    ['file' => 'fedex',          'name' => 'FedEx'],
+                    ['file' => 'usps',           'name' => 'United States Postal Service'],
+                    ['file' => 'tnt',            'name' => 'TNT'],
+                    ['file' => 'bring',          'name' => 'Bring'],
+                    ['file' => 'singapore-post', 'name' => 'Singapore Post'],
+                ] as $partner)
+                    {{-- Greyed back so the strip reads as one row rather than five
+                         competing brand colours, and lifts on hover. --}}
+                    <img src="{{ asset('temp/custom/images/partners/'.$partner['file'].'.svg') }}"
+                         alt="{{ $partner['name'] }}"
+                         class="h-8 w-auto opacity-35 grayscale transition duration-300 hover:opacity-70 sm:h-9"
+                         loading="lazy" decoding="async">
+                @endforeach
             </div>
         </div>
     </div>
 </section>
-
-<!-- Partners Section -->
-<section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Trusted Partners</h2>
-            <p class="text-gray-600">Working with industry leaders to provide the best logistics solutions</p>
-        </div>
-        
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-01.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-02.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-03.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-04.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-05.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-        </div>
-    </div>
-</section>
+@endif
 
 <!-- Call to Action Section -->
 <section class="py-20 bg-gradient-to-r from-primary-600 to-primary-800">

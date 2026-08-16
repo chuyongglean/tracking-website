@@ -8,6 +8,7 @@ use App\Models\Settings;
 use App\Models\Faq;
 use App\Models\TermsPrivacy;
 use App\Models\Tp_Transaction;
+use App\Models\Testimony;
 use App\Mail\NewNotification;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -40,12 +41,17 @@ class HomePageController extends Controller
             ? Tp_Transaction::where('user', $sampleShipment->id)->orderBy('created_at')->orderBy('id')->get()
             : collect();
 
+        // Managed in the admin panel. May be empty on a fresh install, in which
+        // case the testimonial section renders nothing rather than an empty card.
+        $testimonials = Testimony::orderBy('created_at')->orderBy('id')->get();
+
         return view('home.index')->with(array(
             'settings' => $settings,
             'faqs'=> Faq::orderby('id', 'desc')->get(),
             'title' => $settings->site_title,
             'sampleShipment' => $sampleShipment,
             'sampleLegs' => $sampleLegs,
+            'testimonials' => $testimonials,
         ));
     }
 
