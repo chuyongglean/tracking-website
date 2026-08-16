@@ -41,7 +41,7 @@ class SampleTestimonialSeeder extends Seeder
              'what_is_said' => 'They have been our go-to partner for freight. Reliable warehousing and forwarding, and our supply chain keeps running without a hitch.'],
             ['name' => 'Tom Whitfield', 'position' => 'Logistics lead',
              'what_is_said' => 'Ocean, road and last mile all under one reference number. It sounds small until you have managed three carriers yourself.'],
-            ['name' => 'Daniel Okafor', 'position' => 'Operations manager',
+            ['name' => 'Daniel Williams', 'position' => 'Operations manager',
              'what_is_said' => 'Every consignment is trackable from pickup to delivery, so we stop chasing updates and just get on with the work.'],
             ['name' => 'Priya Raman', 'position' => 'Founder',
              'what_is_said' => 'We ship to four continents and a real person answers when plans change. That is the part other forwarders keep getting wrong.'],
