@@ -320,6 +320,103 @@
 </section>
 </div>
 
+<!-- Transportation -->
+{{-- Measured off the reference: section padding 120px top / 150px bottom, lead
+     16px at weight 300, From/To chips solid #111 at a full radius, cities 24px
+     weight 300, and the card 1040x409 at 24px radius on #f4bf4f with 40px
+     padding. --}}
+<section class="bg-white pt-20 pb-24 lg:pt-[120px] lg:pb-[150px]">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Transportation</span>
+
+            <h2 data-reveal="120" class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+                From Us to Receiver
+            </h2>
+
+            <p class="mt-4 mx-auto max-w-[560px] text-base font-light leading-relaxed text-gray-900">
+                Book it, hand it over, and follow it the whole way. One tracking number
+                covers every leg, from the first pickup to the final signature.
+            </p>
+        </div>
+
+        {{-- Route arc. Drawn inline rather than shipped as an asset so it takes the
+             brand colour and scales with the container. The wrapper holds the
+             viewBox aspect so the badge can be pinned at the curve's apex (35% of
+             the box height) instead of guessing a pixel offset. --}}
+        <div class="relative mx-auto mt-12 max-w-[760px]">
+            <div class="relative aspect-[700/200]">
+                <svg viewBox="0 0 700 200" fill="none" class="absolute inset-0 h-full w-full" aria-hidden="true">
+                    <path d="M40 180 Q350 -40 660 180" stroke="#d4d4d8" stroke-width="2"
+                          stroke-dasharray="5 9" stroke-linecap="round" />
+                </svg>
+
+                <span class="absolute left-1/2 top-[35%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-600 text-white shadow-lg sm:h-16 sm:w-16">
+                    <i class="fas fa-right-left text-lg"></i>
+                </span>
+            </div>
+
+            <div class="-mt-4 flex items-start justify-between">
+                @foreach ([['From', 'Hong Kong'], ['To', 'Los Angeles']] as [$leg, $city])
+                    <div class="text-center">
+                        <span class="inline-block rounded-full bg-[#111111] px-3.5 py-1 text-base font-medium text-white">{{ $leg }}</span>
+                        <p class="mt-3 font-heading text-xl sm:text-2xl font-light text-gray-900">{{ $city }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Sample shipment card. The container deliberately overhangs the card, so
+             this must not clip: no overflow-hidden here. --}}
+        <div class="relative mx-auto mt-14 max-w-[1040px] rounded-[24px] bg-[#f4bf4f] px-6 py-8 sm:p-10 lg:mb-16">
+
+            <div class="relative z-10 max-w-full lg:max-w-[520px]">
+                <h3 class="font-heading text-2xl font-semibold text-gray-900">Shipment No 88-729534</h3>
+
+                <ol class="mt-8">
+                    @php
+                        $steps = [
+                            ['n' => 3, 'lead' => 'Arrived at', 'place' => 'Port of Los Angeles', 'where' => 'Los Angeles, CA, USA', 'note' => 'Shipment waiting for dispatch'],
+                            ['n' => 2, 'lead' => 'Reached',    'place' => 'Port Jebel Ali',      'where' => 'Dubai, United Arab Emirates', 'note' => 'Port clearance completed'],
+                            ['n' => 1, 'lead' => 'Departed',   'place' => 'Tsim Sha Tsui',       'where' => 'Harbour Building, 38 Pier Road, HK', 'note' => '9114901075742164800018'],
+                        ];
+                    @endphp
+
+                    @foreach ($steps as $i => $step)
+                        <li class="relative flex gap-4 {{ $loop->last ? '' : 'pb-7' }}">
+                            {{-- Connector runs from under one marker to the next. Drawn on
+                                 every item but the last, so it never dangles off the end. --}}
+                            @unless ($loop->last)
+                                <span aria-hidden="true"
+                                      class="absolute left-[17px] top-9 bottom-2 w-px border-l border-dashed border-gray-900/40"></span>
+                            @endunless
+
+                            <span class="relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-white/55 text-sm font-medium text-gray-900">{{ $step['n'] }}</span>
+
+                            <div class="min-w-0">
+                                <p class="text-base text-gray-900">{{ $step['lead'] }} <span class="font-semibold">{{ $step['place'] }}</span></p>
+                                <p class="mt-0.5 text-sm text-gray-900/75">{{ $step['where'] }}</p>
+                                <p class="text-sm text-gray-900/75 break-words">{{ $step['note'] }}</p>
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+
+            {{-- Alpha has to survive here, so the fallback is PNG: JPEG has no
+                 transparency and would paint a white box over the card. --}}
+            <picture class="pointer-events-none mt-8 block select-none lg:absolute lg:right-[-40px] lg:bottom-[-70px] lg:mt-0 lg:w-[660px] xl:w-[700px]">
+                <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
+                <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
+                <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}"
+                     alt="A Freeway Shipments container being hoisted by crane"
+                     class="h-auto w-full" loading="lazy" decoding="async">
+            </picture>
+        </div>
+    </div>
+</section>
+
 <!-- Stats & Achievements Section -->
 <section class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
