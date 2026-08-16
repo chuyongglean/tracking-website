@@ -167,7 +167,7 @@
                  the lighter orange lands near 2.2:1; on accent-600 it clears AA.
                  accent-600 (#ea580c) is also all but identical to the
                  reference's own #f53c07. --}}
-            <span class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Stats</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Stats</span>
 
             {{-- Reference h2: 48px / weight 400 / -2px tracking. -2px at 48px is
                  -0.042em, which holds the ratio as the size steps down. --}}
@@ -175,7 +175,7 @@
                  their own line-height, and the responsive ones sit inside media
                  queries that outrank a bare leading-* utility. Without the
                  lg: copy this renders at 1.0 instead of 1.16. --}}
-            <h2 class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+            <h2 data-reveal="120" class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 Tailored solutions for your<br class="hidden sm:block">
                 business requirements
             </h2>
@@ -187,10 +187,10 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-14">
                 @foreach ([
-                    ['icon' => 'fa-truck-fast',   'value' => '32k',  'label' => 'Deliveries'],
-                    ['icon' => 'fa-star',         'value' => '2.8k', 'label' => 'Reviews'],
-                    ['icon' => 'fa-face-smile',   'value' => '1245', 'label' => 'Happy clients'],
-                    ['icon' => 'fa-globe',        'value' => '120',  'label' => 'Countries served'],
+                    ['icon' => 'fa-truck-fast',   'value' => 32,   'suffix' => 'k', 'dec' => 0, 'label' => 'Deliveries'],
+                    ['icon' => 'fa-star',         'value' => 2.8,  'suffix' => 'k', 'dec' => 1, 'label' => 'Reviews'],
+                    ['icon' => 'fa-face-smile',   'value' => 1245, 'suffix' => '',  'dec' => 0, 'label' => 'Happy clients'],
+                    ['icon' => 'fa-globe',        'value' => 120,  'suffix' => '',  'dec' => 0, 'label' => 'Countries served'],
                 ] as $stat)
                     <div class="relative flex flex-col items-center text-center">
                         {{-- Drop line from the rail to the badge --}}
@@ -202,8 +202,13 @@
                             <i class="fas {{ $stat['icon'] }} text-[30px]"></i>
                         </div>
 
-                        {{-- Reference counters are 60px at weight 300, not bold. --}}
-                        <p class="mt-6 font-heading text-4xl lg:text-[60px] font-light leading-none text-gray-900">{{ $stat['value'] }}</p>
+                        {{-- Reference counters are 60px at weight 300, not bold.
+                             The element's own text is the final value, so with JS
+                             off (or before Alpine hydrates) the real figure shows
+                             rather than a zero. --}}
+                        <p class="mt-6 font-heading text-4xl lg:text-[60px] font-light leading-none text-gray-900 tabular-nums"
+                           x-data="counter({{ $stat['value'] }}, '{{ $stat['suffix'] }}', {{ $stat['dec'] }})"
+                           x-text="display">{{ number_format($stat['value'], $stat['dec'], '.', '') }}{{ $stat['suffix'] }}</p>
                         <p class="mt-2 text-base text-gray-900">{{ $stat['label'] }}</p>
                     </div>
                 @endforeach
@@ -224,9 +229,9 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Why Choose Us</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Why Choose Us</span>
 
-            <h2 class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+            <h2 data-reveal="120" class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 All set for seamless transportation
             </h2>
         </div>
@@ -258,7 +263,7 @@
                 ],
                 [
                     'file'  => 'freight-team',
-                    'alt'   => 'A driver handing over delivery paperwork',
+                    'alt'   => 'A yard worker in hi-vis walking between stacked containers',
                     'title' => 'The people behind every delivery',
                     'body'  => 'Planners, drivers and customs staff who know your account. One point of contact from booking through to proof of delivery, and a real person to talk to when plans change.',
                 ],

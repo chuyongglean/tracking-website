@@ -2,6 +2,10 @@
 <html dir="ltr" lang="en-US" class="scroll-smooth">
 <head>
     <meta charset="utf-8" />
+    {{-- Marks the document as scripted before first paint. The reveal styles
+         below hang off `.js`, so with JavaScript off nothing is ever hidden and
+         every heading renders normally instead of staying at opacity 0. --}}
+    <script>document.documentElement.classList.add('js');</script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
      <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
@@ -25,6 +29,72 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.12.0/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.12.0/dist/cdn.min.js"></script>
 
+    <script>
+        // Scroll reveal. One observer for every [data-reveal] on the page rather
+        // than an Alpine component per element — these are static decorations
+        // with no state, and this also covers markup Alpine never touches.
+        // data-reveal="120" staggers that element by 120ms behind its neighbours.
+        document.addEventListener('DOMContentLoaded', () => {
+            const targets = document.querySelectorAll('[data-reveal]');
+            if (!targets.length) return;
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                targets.forEach((el) => el.classList.add('is-revealed'));
+                return;
+            }
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const delay = parseInt(entry.target.dataset.reveal, 10) || 0;
+                    setTimeout(() => entry.target.classList.add('is-revealed'), delay);
+                    io.unobserve(entry.target);   // reveal once, don't re-hide on scroll back
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+
+            targets.forEach((el) => io.observe(el));
+        });
+    </script>
+
+    <script>
+        // Count-up for the stats figures. Registered on alpine:init because the
+        // Alpine bundles above are deferred, so Alpine is not defined yet here.
+        // Uses a plain IntersectionObserver rather than x-intersect — that lives
+        // in Alpine's Intersect plugin, which this page does not load.
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('counter', (target, suffix = '', dec = 0) => ({
+                shown: target,
+                get display() {
+                    return this.shown.toFixed(dec) + suffix;
+                },
+                init() {
+                    // Honour reduced motion by simply staying on the final value.
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                    this.shown = 0;
+                    const io = new IntersectionObserver((entries) => {
+                        if (!entries[0].isIntersecting) return;
+                        io.disconnect();
+                        const duration = 1600;
+                        const started = performance.now();
+                        const tick = (now) => {
+                            const p = Math.min(1, (now - started) / duration);
+                            // ease-out cubic, so it decelerates onto the number
+                            this.shown = target * (1 - Math.pow(1 - p, 3));
+                            if (p < 1) {
+                                requestAnimationFrame(tick);
+                            } else {
+                                this.shown = target;   // land exactly, not 31.998
+                            }
+                        };
+                        requestAnimationFrame(tick);
+                    }, { threshold: 0.4 });
+                    io.observe(this.$el);
+                },
+            }));
+        });
+    </script>
+
     <!-- Heroicons -->
     <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
 
@@ -39,9 +109,14 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                        // Display face for hero/section headlines.
+                        // One family across the whole site, matching the
+                        // reference, which sets body copy in the same face as its
+                        // headings at weight 400. `sans` is overridden too so
+                        // anything falling back to Tailwind's default picks it up
+                        // rather than quietly reverting to system-ui.
+                        'sans': ['Outfit', 'Inter', 'sans-serif'],
                         'heading': ['Outfit', 'Inter', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
                     },
                     colors: {
                         // Brand blue for structure, navigation and trust
@@ -148,6 +223,31 @@
             border-radius: 9999px !important;
         }
 
+        /* Scroll reveal for section headings. Gated on .js so a no-script
+           render never hides anything, and the transition is declared here
+           rather than via Tailwind so the universal `* { transition: all .3s }`
+           above cannot shorten it. */
+        .js [data-reveal] {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .8s cubic-bezier(.22, .61, .36, 1),
+                        transform .8s cubic-bezier(.22, .61, .36, 1);
+            will-change: opacity, transform;
+        }
+
+        .js [data-reveal].is-revealed {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .js [data-reveal] {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
         /* Preloader: three rolling dots. Plain CSS rather than a Tailwind
            keyframe so it paints before the CDN script has parsed its config. */
         .rtlm-dots {
@@ -199,7 +299,7 @@
     </style>
 </head>
 
-<body class="font-inter bg-gray-50" x-data="{ mobileMenuOpen: false, searchOpen: false }" x-cloak>
+<body class="font-heading font-normal bg-gray-50" x-data="{ mobileMenuOpen: false, searchOpen: false }" x-cloak>
     <!-- iOS-Compatible Preloader -->
     <div id="preloader" class="fixed inset-0 bg-white z-[9999] flex items-center justify-center" style="-webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);">
         {{-- Three rolling dots, no logo. The favicon was being blown up into a

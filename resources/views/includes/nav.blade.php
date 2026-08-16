@@ -22,7 +22,9 @@
                         ? asset('storage/app/public/'.$settings->logo)
                         : asset($overlay ? 'temp/custom/images/logo-light.svg' : 'temp/custom/images/logo.svg') }}"
                      alt="{{ $settings->site_name }}"
-                     class="h-11 w-auto object-contain">
+                     {{-- Sized to the nav capsule's own height (~57px) so the bar
+                          reads as one row rather than a small mark beside it. --}}
+                     class="h-12 sm:h-14 w-auto object-contain">
             </a>
 
             {{-- Links live in their own translucent capsule. Measured off the
