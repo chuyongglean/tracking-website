@@ -264,7 +264,7 @@
                 ],
                 [
                     'file'  => 'freight-road',
-                    'alt'   => 'A haulage truck on the road at sunrise',
+                    'alt'   => 'A Freeway Shipments truck under way on the motorway',
                     'title' => 'Road freight, door to door',
                     'body'  => 'Once a container clears the port our road network takes over, from scheduled line hauls to the final mile, with the same tracking number following the shipment the whole way.',
                 ],
