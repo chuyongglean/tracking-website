@@ -255,8 +255,89 @@
             transition: all 0.3s ease;
         }
 
-        /* Language switcher: round the toggle button only. */
+        /* Language switcher: appearance only.
+           Nothing here touches display, position, visibility or any offset, so
+           the widget's own open/close and translation logic is untouched; it
+           toggles .gt_options via display and that is left entirely alone.
+           !important throughout because GTranslate ships its own stylesheet. */
+        /* Root wraps BOTH the chip and the open list, so it must not carry the
+           pill radius: that clipped the language list into an oval. Radius
+           belongs on .gt-selected and .gt_options individually. */
+        .gt_float_switcher {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            overflow: visible !important;
+            font-family: 'Outfit', Inter, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        /* The chip itself: dark pill, circular flag, white label. */
         .gt_float_switcher .gt-selected {
+            background: #111827 !important;
+            border: 1px solid rgba(255, 255, 255, .12) !important;
+            border-radius: 9999px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .28) !important;
+        }
+
+        .gt_float_switcher .gt-selected .gt-current-lang {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 6px 16px 6px 6px !important;
+            color: #fff !important;
+        }
+
+        .gt_float_switcher .gt-current-lang img {
+            width: 28px !important;
+            height: 28px !important;
+            object-fit: cover !important;
+            border-radius: 9999px !important;
+        }
+
+        .gt_float_switcher .gt-lang-code {
+            color: #fff !important;
+            font-weight: 500 !important;
+            text-transform: uppercase !important;
+        }
+
+        /* The reference chip carries no chevron. Decorative only: the whole
+           chip stays the click target, so hiding it costs no behaviour. */
+        .gt_float_switcher .gt_float_switcher-arrow {
+            display: none !important;
+        }
+
+        /* Open list: same glass and same left-flat, right-rounded hover as the
+           nav dropdown. Tinted dark rather than a light film because this floats
+           over arbitrary page content, most of it white. */
+        .gt_float_switcher .gt_options {
+            background: rgba(23, 37, 84, .82) !important;
+            -webkit-backdrop-filter: blur(26px) !important;
+            backdrop-filter: blur(26px) !important;
+            border: 1px solid rgba(255, 255, 255, .15) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            padding: 8px 8px 8px 0 !important;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .35) !important;
+        }
+
+        .gt_float_switcher .gt_options a {
+            background: transparent !important;
+            color: rgba(255, 255, 255, .85) !important;
+            border-radius: 0 12px 12px 0 !important;
+            padding: 10px 16px !important;
+            transition: background-color .2s ease, color .2s ease !important;
+        }
+
+        .gt_float_switcher .gt_options a:hover {
+            background: rgba(255, 255, 255, .15) !important;
+            color: #fff !important;
+        }
+
+        .gt_float_switcher .gt_options a img {
+            width: 20px !important;
+            height: 20px !important;
+            object-fit: cover !important;
             border-radius: 9999px !important;
         }
 
