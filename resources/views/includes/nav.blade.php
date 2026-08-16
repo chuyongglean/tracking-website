@@ -44,7 +44,15 @@
                     </button>
 
                     <div x-show="services" x-cloak x-transition.opacity class="absolute left-0 top-full pt-3 w-60">
-                        <div class="rounded-2xl bg-primary-900 ring-1 ring-inset ring-white/10 shadow-2xl p-2">
+                        {{-- Glass, same recipe as the nav capsule. Over the hero it
+                             is a light film; on inner pages it sits on white, where
+                             a light film would leave white text on white, so that
+                             mode tints dark and keeps the blur.
+                             overflow-hidden + pl-0: the hover fill runs flush to the
+                             panel's left edge and is clipped to its corner radius,
+                             which is what lets the fill be square on the left and
+                             rounded only on the right. --}}
+                        <div class="overflow-hidden rounded-2xl backdrop-blur-[26px] ring-1 ring-inset shadow-2xl py-2 pr-2 pl-0 {{ $overlay ? 'bg-white/10 ring-white/20' : 'bg-primary-900/80 ring-white/15' }}">
                             @foreach ([
                                 ['Air freight', 'services'],
                                 ['Ocean freight', 'services'],
@@ -52,7 +60,7 @@
                                 ['Warehousing', 'services'],
                             ] as [$label, $path])
                                 <a href="{{ url('/'.$path) }}"
-                                   class="block rounded-xl px-4 py-2.5 text-white/85 hover:bg-white/10 hover:text-white transition">{{ $label }}</a>
+                                   class="block rounded-l-none rounded-r-xl px-4 py-2.5 text-white/85 hover:bg-white/15 hover:text-white transition">{{ $label }}</a>
                             @endforeach
                         </div>
                     </div>
@@ -95,22 +103,73 @@
             </div>
         </div>
 
-        {{-- Solid navy: opacity steps outside Tailwind's scale silently produce
-             no background, which would leave white links on a white page. --}}
-        <div x-show="open" x-cloak x-transition
-             class="lg:hidden mt-3 rounded-3xl bg-primary-900 ring-1 ring-inset ring-white/10 shadow-2xl p-3">
-            @foreach ([
-                ['Home', '/'],
-                ['Services', '/services'],
-                ['Track a shipment', '/order'],
-                ['About', '/about'],
-                ['FAQ', '/faq'],
-                ['Contact', '/contact'],
-            ] as [$label, $path])
-                <a href="{{ url($path) }}" class="block rounded-xl px-4 py-3 text-white hover:bg-white/10 transition">{{ $label }}</a>
-            @endforeach
-            <a href="{{ url('/request-quote') }}"
-               class="mt-2 block rounded-xl bg-accent-400 px-4 py-3 text-center font-bold text-primary-900">Get a quote</a>
-        </div>
+        {{-- Full-screen glass menu.
+
+             Teleported to <body> on purpose. Left in place it is a fixed element
+             inside the hero's stacking context, so later sections further down the
+             document would paint over it; teleporting puts it at the top level
+             where a plain z-index is enough.
+
+             The tint is primary-900/70 rather than a light film: this overlay has
+             to hold white text over whatever it happens to cover, which includes
+             the white page body on inner pages. --}}
+        <template x-teleport="body">
+            <div x-show="open" x-cloak
+                 @keydown.escape.window="open = false"
+                 {{-- The body class drives hiding the Google Translate switcher,
+                      which is fixed with a z-index in the hundreds of thousands
+                      and otherwise floats over the menu. Outbidding it would be a
+                      race; taking it out of the picture while the menu is open is
+                      the stable fix. --}}
+                 x-effect="document.body.style.overflow = open ? 'hidden' : '';
+                           document.body.classList.toggle('menu-open', open)"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="lg:hidden fixed inset-0 z-[100] bg-primary-900/70 backdrop-blur-2xl"
+                 role="dialog" aria-modal="true" aria-label="Menu">
+
+                <div class="flex h-full flex-col">
+                    <div class="flex items-center justify-between px-4 sm:px-6 pt-3">
+                        <img src="{{ $settings->logo
+                                ? asset('storage/app/public/'.$settings->logo)
+                                : asset('temp/custom/images/logo-light.svg') }}"
+                             alt="{{ $settings->site_name }}" class="h-12 w-auto object-contain">
+
+                        <button type="button" @click="open = false"
+                                class="flex h-[42px] w-[42px] items-center justify-center rounded-lg bg-accent-400 text-primary-900 transition hover:bg-accent-300"
+                                aria-label="Close menu">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    {{-- Same left-flat, right-rounded hover as the desktop dropdown. --}}
+                    <nav class="flex-1 flex flex-col justify-center gap-1 pr-6">
+                        @foreach ([
+                            ['Home', '/'],
+                            ['Services', '/services'],
+                            ['Track a shipment', '/order'],
+                            ['About', '/about'],
+                            ['FAQ', '/faq'],
+                            ['Contact', '/contact'],
+                        ] as [$label, $path])
+                            <a href="{{ url($path) }}"
+                               class="block rounded-l-none rounded-r-2xl px-6 py-3.5 font-heading text-2xl text-white/90 transition hover:bg-white/15 hover:text-white {{ request()->is(ltrim($path, '/') ?: '/') ? 'bg-white/15 text-white' : '' }}">{{ $label }}</a>
+                        @endforeach
+                    </nav>
+
+                    <div class="px-6 pb-10">
+                        <a href="{{ url('/request-quote') }}"
+                           class="flex items-center justify-center gap-3 rounded-lg bg-accent-400 px-4 py-3.5 font-bold text-primary-900 transition hover:bg-accent-300">
+                            Get a quote
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </template>
     </div>
 </div>

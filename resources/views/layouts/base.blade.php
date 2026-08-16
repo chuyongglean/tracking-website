@@ -260,6 +260,13 @@
             border-radius: 9999px !important;
         }
 
+        /* The translate switcher is fixed at a very high z-index, so it sits on
+           top of the full-screen mobile menu. Hidden for as long as that is open. */
+        body.menu-open .gt_float_switcher,
+        body.menu-open #google_translate_element {
+            display: none !important;
+        }
+
         /* Swipe rails: keep the scroll behaviour, drop the visible bar. */
         .no-scrollbar {
             -ms-overflow-style: none;
