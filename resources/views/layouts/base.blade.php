@@ -228,26 +228,60 @@
             // Services carousel. Backed by a real scroll container rather than a
             // transform, so touch swipe and keyboard scrolling work without any
             // extra code and the buttons just drive the same scrollLeft.
+            // Services marquee. Cards drift left continuously and wrap seamlessly,
+            // which is why the markup renders the set twice: with a single copy
+            // there is nothing to show in the gap while the first card travels
+            // back round. Scroll position, not a transform, so the arrows, the
+            // pager and touch swipe all still work on the same element.
             Alpine.data('serviceCarousel', () => ({
                 index: 0,
-                count: 0,
-                // Set while a button-driven scroll is in flight. Four cards are on
-                // screen out of five, so the rail runs out of travel after one
-                // step: asking for card 5 scrolls to the end, where card 5 is
-                // visible but card 2 is leftmost. Without this flag the scroll
-                // handler would then "correct" the pager back to 02 and the
-                // control would look broken.
+                count: 0,        // cards in ONE set, not the doubled DOM
+                paused: false,
+                reduce: false,
                 seeking: false,
                 seekTimer: null,
+                frame: null,
+                speed: 0.6,      // px per frame, about 36px/s at 60fps
 
                 init() {
-                    this.count = this.$refs.rail.children.length;
+                    const rail = this.$refs.rail;
+                    this.count = rail.children.length / 2;
+                    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     this.sync();
+                    this.play();
+
+                    // Cycling in a hidden tab burns work for nobody, and rAF is
+                    // throttled there anyway, so stop cleanly instead.
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.hidden) this.halt(); else this.play();
+                    });
+                },
+
+                destroy() { this.halt(); },
+
+                play() {
+                    if (this.reduce || this.frame) return;   // no unattended motion
+                    const step = () => {
+                        this.frame = requestAnimationFrame(step);
+                        if (this.paused || this.seeking) return;
+                        const rail = this.$refs.rail;
+                        // scrollWidth covers both copies, so one set is half of it.
+                        const half = rail.scrollWidth / 2;
+                        rail.scrollLeft += this.speed;
+                        if (rail.scrollLeft >= half) rail.scrollLeft -= half;
+                        this.sync();
+                    };
+                    this.frame = requestAnimationFrame(step);
+                },
+
+                halt() {
+                    if (this.frame) cancelAnimationFrame(this.frame);
+                    this.frame = null;
                 },
 
                 go(i) {
                     const rail = this.$refs.rail;
-                    const target = Math.min(this.count - 1, Math.max(0, i));
+                    const target = ((i % this.count) + this.count) % this.count;   // wraps both ways
                     const card = rail.children[target];
                     if (!card) return;
 
@@ -264,9 +298,8 @@
                 next() { this.go(this.index + 1); },
                 prev() { this.go(this.index - 1); },
 
-                // Whichever card sits nearest the rail's left edge is the current
-                // one. Keeps the pager honest when the reader swipes rather than
-                // using the buttons.
+                // Nearest card to the rail's left edge, folded back into the first
+                // set so the pager reads 01..05 however far the marquee has run.
                 sync() {
                     if (this.seeking) return;
                     const rail = this.$refs.rail;
@@ -276,7 +309,7 @@
                         const d = Math.abs(card.offsetLeft - rail.offsetLeft - rail.scrollLeft);
                         if (d < bestDistance) { bestDistance = d; best = i; }
                     });
-                    this.index = best;
+                    this.index = best % this.count;
                 },
             }));
 

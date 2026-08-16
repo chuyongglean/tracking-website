@@ -506,17 +506,35 @@
             </h2>
         </div>
 
-        <div class="mt-12 lg:mt-16" x-data="serviceCarousel">
+        {{-- Autoplay pauses on hover and while anything inside has focus, so it
+             never yanks a card away from someone reading it or tabbing through
+             the pager. --}}
+        <div class="mt-12 lg:mt-16" x-data="serviceCarousel"
+             @mouseenter="paused = true" @mouseleave="paused = false"
+             @focusin="paused = true" @focusout="paused = false"
+             @touchstart.passive="paused = true">
             {{-- A real scroll container, so swipe works on touch without extra
-                 code and the buttons simply drive scrollLeft. --}}
-            <div x-ref="rail" @scroll.debounce.120ms="sync()"
-                 class="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar
-                        -mx-4 px-4 scroll-px-4 pb-2
-                        sm:-mx-6 sm:px-6 sm:scroll-px-6
-                        lg:mx-0 lg:px-0 lg:scroll-px-0">
+                 code and the buttons simply drive scrollLeft.
 
+                 No scroll-snap: it would drag the position back onto a card edge
+                 on every frame and fight the continuous drift.
+
+                 The set is rendered twice. The marquee wraps by subtracting one
+                 set's width once it has travelled that far, which is only
+                 seamless if the next copy is already on screen; with a single
+                 copy there would be an empty gap while the first card came back
+                 round. The second pass is aria-hidden so screen readers and the
+                 accessibility tree see five services, not ten. --}}
+            <div x-ref="rail" @scroll.debounce.120ms="sync()"
+                 class="flex gap-4 overflow-x-auto no-scrollbar
+                        -mx-4 px-4 pb-2
+                        sm:-mx-6 sm:px-6
+                        lg:mx-0 lg:px-0">
+
+                @foreach ([false, true] as $isDuplicate)
                 @foreach ($services as $service)
-                    <article class="group relative shrink-0 snap-start overflow-hidden rounded-[20px]
+                    <article @if ($isDuplicate) aria-hidden="true" @endif
+                             class="group relative shrink-0 overflow-hidden rounded-[20px]
                                     basis-[78%] sm:basis-[46%] lg:basis-[calc((100%-3rem)/4)]
                                     aspect-[336/400] bg-[#1b1a1d]">
 
@@ -547,13 +565,15 @@
                         <h3 class="absolute inset-x-0 bottom-0 px-5 pb-5 font-heading text-xl font-medium text-white">{{ $service['title'] }}</h3>
                     </article>
                 @endforeach
+                @endforeach
             </div>
 
             {{-- Pager. Buttons carry real disabled state at the ends rather than
                  wrapping, so the control matches what the rail can actually do. --}}
             <div class="mt-8 flex items-center justify-center gap-3">
-                <button type="button" @click="prev()" :disabled="index === 0"
-                        class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 transition hover:bg-white/85 disabled:opacity-35 disabled:hover:bg-white"
+                {{-- No disabled state: the rail wraps, so neither end is a dead end. --}}
+                <button type="button" @click="prev()"
+                        class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 transition hover:bg-white/85"
                         aria-label="Previous service">
                     <i class="fas fa-arrow-left text-sm"></i>
                 </button>
@@ -570,8 +590,8 @@
                     @endforeach
                 </div>
 
-                <button type="button" @click="next()" :disabled="index >= count - 1"
-                        class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 transition hover:bg-white/85 disabled:opacity-35 disabled:hover:bg-white"
+                <button type="button" @click="next()"
+                        class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 transition hover:bg-white/85"
                         aria-label="Next service">
                     <i class="fas fa-arrow-right text-sm"></i>
                 </button>
