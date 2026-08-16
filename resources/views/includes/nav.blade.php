@@ -23,14 +23,18 @@
                      class="h-11 w-auto object-contain">
             </a>
 
-            {{-- Links live in their own translucent capsule, as in the reference --}}
-            <nav class="hidden lg:flex items-center gap-1 rounded-full {{ $overlay ? 'bg-white/10 ring-white/20' : 'bg-primary-900 ring-white/10' }} backdrop-blur-md ring-1 ring-inset px-2 py-1.5 text-sm font-medium text-white/85">
+            {{-- Links live in their own translucent capsule. Measured off the
+                 reference: rgba(255,255,255,.1) fill, 8px radius, 4.5px padding,
+                 blur(26px), 1px rgba(255,255,255,.2) border, 40px between items.
+                 The 40px gap is xl-only — the reference carries five links and we
+                 carry six, which at 40px would crowd the quote button by 1280. --}}
+            <nav class="hidden lg:flex items-center gap-6 xl:gap-10 rounded-lg {{ $overlay ? 'bg-white/10 ring-white/20' : 'bg-primary-900 ring-white/10' }} backdrop-blur-[26px] ring-1 ring-inset p-[4.5px] font-heading text-base font-medium tracking-[-0.01em] text-white/85">
                 <a href="{{ url('/') }}"
-                   class="rounded-full px-4 py-2 transition {{ request()->is('/') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">Home</a>
+                   class="rounded-lg px-3 py-2.5 transition {{ request()->is('/') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">Home</a>
 
                 <div class="relative" @mouseenter="services = true" @mouseleave="services = false">
                     <button type="button" @click="services = !services"
-                            class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition {{ request()->is('services') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">
+                            class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2.5 transition {{ request()->is('services') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">
                         Services
                         <i class="fas fa-chevron-down text-[10px] transition" :class="services && 'rotate-180'"></i>
                     </button>
@@ -51,13 +55,13 @@
                 </div>
 
                 <a href="{{ url('/order') }}"
-                   class="rounded-full px-4 py-2 transition {{ request()->is('order') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">Track</a>
+                   class="rounded-lg px-3 py-2.5 transition {{ request()->is('order') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">Track</a>
                 <a href="{{ url('/about') }}"
-                   class="rounded-full px-4 py-2 transition {{ request()->is('about') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">About</a>
+                   class="rounded-lg px-3 py-2.5 transition {{ request()->is('about') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">About</a>
                 <a href="{{ url('/faq') }}"
-                   class="rounded-full px-4 py-2 transition {{ request()->is('faq') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">FAQ</a>
+                   class="rounded-lg px-3 py-2.5 transition {{ request()->is('faq') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">FAQ</a>
                 <a href="{{ url('/contact') }}"
-                   class="rounded-full px-4 py-2 transition {{ request()->is('contact') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">Contact</a>
+                   class="rounded-lg px-3 py-2.5 transition {{ request()->is('contact') ? 'bg-white/20 text-white' : 'hover:bg-white/10' }}">Contact</a>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">

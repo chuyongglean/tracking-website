@@ -10,36 +10,59 @@
 @section('content')
 
 <!-- Hero Section -->
+{{-- Rebuilt against the uthao reference: one full-bleed still rather than the
+     old four-slide carousel, headline anchored bottom-left at a light weight
+     with heavy negative tracking, and the glass panel bottom-right. --}}
 <div class="p-2">
-<section class="relative min-h-[78vh] flex flex-col overflow-hidden rounded-[15px] bg-primary-900"
-         x-data="{ currentSlide: 0, slides: 4 }"
-         x-init="setInterval(() => { currentSlide = (currentSlide + 1) % slides }, 6000)">
+{{-- Height tracks the artwork's own aspect (1720x915 = 53%) instead of a vh
+     figure. At 78vh the box was far wider than the photo, so object-cover
+     cropped away the sky and the top of the container; the reference hero
+     measured 1420x756 at a 1440 viewport, i.e. the image aspect exactly.
+     Bounded top and bottom so ultra-wide screens don't get a 1300px hero. --}}
+<section class="relative min-h-[78vh] lg:min-h-[600px] lg:h-[53vw] lg:max-h-[880px] flex flex-col overflow-hidden rounded-[24px] bg-primary-900">
 
-    <!-- Full bleed rotating backdrop -->
+    <!-- Full bleed backdrop -->
     <div class="absolute inset-0 z-0">
-        <div x-show="currentSlide === 0" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-            <video autoplay muted loop playsinline class="w-full h-full object-cover">
-                <source src="{{ asset('temp/custom/images/slider/airplane_takeoff.mp4') }}" type="video/mp4">
-            </video>
-        </div>
-        <div x-show="currentSlide === 1" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/slider/trucks.jpg') }}');"></div>
-        <div x-show="currentSlide === 2" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/slider/home-main.jpg') }}');"></div>
-        <div x-show="currentSlide === 3" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/slider/slide3.jpg') }}');"></div>
+        {{-- Source art is a 1454KB PNG; re-encoded at 1720px wide it lands at
+             33KB AVIF / 51KB WebP / 127KB JPEG. Ordered best-first — the browser
+             takes the first type it understands. The JPEG is the <img> itself so
+             there is always a real fallback: a bare <img src="…avif"> renders
+             nothing at all on Safari < 16.
+             <picture> is display:inline with no intrinsic box, so it carries the
+             positioning and gives the child's h-full something to measure. --}}
+        <picture class="absolute inset-0 block">
+            <source srcset="{{ asset('temp/custom/images/hero/motion-2.avif') }}" type="image/avif">
+            <source srcset="{{ asset('temp/custom/images/hero/motion-2.webp') }}" type="image/webp">
+            <img src="{{ asset('temp/custom/images/hero/motion-2.jpg') }}"
+                 alt="A Freeway Shipments freight container being lifted by a crane"
+                 class="w-full h-full object-cover"
+                 fetchpriority="high" decoding="async">
+        </picture>
 
-        <!-- Legibility wash, weighted to the bottom left where the copy sits -->
-        <div class="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/40 to-primary-900/20"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-primary-900/70 via-transparent to-transparent"></div>
+        {{-- Legibility wash, weighted to the bottom left where the copy sits.
+             Neutral black, not primary-900: the navy tints the red container
+             purple and the reference keeps its photography vivid. Kept shallow
+             for the same reason — just enough to hold white text. --}}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
     </div>
 
     @include('includes.nav', ['overlay' => true])
 
     <!-- Hero body, anchored to the bottom like the reference -->
     <div class="relative z-10 flex-1 flex items-end">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-20 pt-16">
+        {{-- Full width inside the hero card, not a centred max-w-7xl column:
+             px-3 is the same inset the nav uses, so the headline lines up with
+             the logo above it and the glass card sits hard against the right
+             edge, as in the reference. --}}
+        <div class="w-full px-3 pb-14 lg:pb-20 pt-16">
             <div class="grid lg:grid-cols-12 gap-10 items-end">
 
                 <div class="lg:col-span-7 text-white">
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.05] tracking-tight mb-8">
+                    {{-- Reference measures 76px / weight 300 / -4.5px tracking.
+                         -4.5px at 76px is -0.059em, so tracking-[-0.06em] holds
+                         that ratio as the size steps down on smaller screens. --}}
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.1] tracking-[-0.06em] mb-8">
                         Ready to see where<br>
                         your cargo is <span class="text-accent-400">right now?</span>
                     </h1>
@@ -83,26 +106,27 @@
                 <!-- Floating card, mirrors the reference bottom right panel -->
                 {{-- Desktop only: on small screens the tracking form is the hero
                      content, so this card is hidden rather than stacked below it. --}}
-                <div class="hidden lg:block lg:col-span-5 lg:justify-self-end w-full max-w-md">
+                {{-- Geometry measured off the reference: card 415x180 at 12px radius,
+                     thumbnail 197x160 at 12px inset ~10px — not flush to the card edge. --}}
+                <div class="hidden lg:block lg:col-span-5 lg:justify-self-end w-full max-w-[415px]">
                     {{-- Frosted glass: a light translucent fill over a strong backdrop
                          blur, with a bright top edge so it catches light like glass. --}}
                     <a href="{{ url('/services') }}"
-                       class="group block rounded-3xl bg-white/10 backdrop-blur-xl ring-1 ring-inset ring-white/25 shadow-2xl p-6 transition duration-300 hover:bg-white/15 hover:ring-white/40">
-                        <div class="flex items-center gap-6">
-                            <div class="flex-1 min-w-0">
-                                <p class="text-4xl font-bold text-white leading-none drop-shadow-sm">
-                                    <span x-text="String(currentSlide + 1).padStart(2, '0')"></span><span class="text-xl font-medium text-white/60">/04</span>
-                                </p>
+                       class="group block min-h-[180px] rounded-xl bg-white/10 backdrop-blur-xl ring-1 ring-inset ring-white/25 shadow-2xl p-2.5 transition duration-300 hover:bg-white/15 hover:ring-white/40">
+                        <div class="flex items-stretch gap-4 h-full min-h-[160px]">
+                            <div class="flex-1 min-w-0 pl-3 py-2 flex flex-col justify-between">
+                                {{-- The reference shows a slide counter here because its hero
+                                     rotates through three stills. This hero is a single image,
+                                     so a counter would be decoration pretending to be state. --}}
+                                <p class="font-heading text-2xl font-medium text-white leading-snug">See how we move it</p>
 
-                                <p class="mt-4 text-2xl font-semibold text-white leading-snug">See how we move it</p>
-
-                                <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-400">
+                                <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-400">
                                     Our services
                                     <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
                                 </span>
                             </div>
 
-                            <span class="relative shrink-0 h-32 w-36 rounded-2xl overflow-hidden ring-1 ring-white/25">
+                            <span class="relative shrink-0 w-[197px] rounded-xl overflow-hidden ring-1 ring-white/25">
                                 <span class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
                                       style="background-image: url('{{ asset('temp/custom/images/slider/trucks.jpg') }}');"></span>
                                 <span class="absolute inset-0 bg-primary-900/25"></span>

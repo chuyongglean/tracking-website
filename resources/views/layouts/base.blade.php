@@ -13,7 +13,10 @@
     <meta name="google-site-verification" content="" />
 
     <!-- Modern Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    {{-- Outfit stands in for the reference design's Rationaldisplay, which is a
+         licensed Webflow face. Same geometric character, and it holds up at the
+         300 weight the hero headline uses. --}}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -37,6 +40,8 @@
                 extend: {
                     fontFamily: {
                         'inter': ['Inter', 'sans-serif'],
+                        // Display face for hero/section headlines.
+                        'heading': ['Outfit', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         // Brand blue for structure, navigation and trust
