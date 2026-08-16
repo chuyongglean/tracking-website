@@ -875,19 +875,25 @@
             </h2>
         </div>
 
-        <div class="mt-12 lg:mt-16">
+        {{-- data-steps: the same scroll walker as the shipment timeline lights
+             one number at a time in the brand orange as the reader moves down,
+             so the count reads 1 through 5 with scroll. Rows drop in with a
+             per-item stagger via the shared [data-steps] > li reveal. --}}
+        <ol class="mt-12 lg:mt-16" data-steps>
             @foreach ($faqList as $i => $faq)
-                <div class="grid gap-3 py-8 lg:grid-cols-2 lg:gap-16 {{ $loop->last ? '' : 'border-b border-gray-200' }}">
+                <li class="grid gap-3 py-8 lg:grid-cols-2 lg:gap-16 {{ $loop->last ? '' : 'border-b border-gray-200' }}"
+                    style="transition-delay: {{ $i * 90 }}ms">
                     <div class="flex items-start gap-5">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">{{ $i + 1 }}</span>
+                        <span data-step-marker
+                              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">{{ $i + 1 }}</span>
                         <h3 class="pt-1.5 font-heading text-lg sm:text-xl font-semibold text-gray-900">{{ $faq->question }}</h3>
                     </div>
 
                     {{-- Indented to the question text on mobile, its own column at lg --}}
                     <p class="pl-[60px] text-base leading-relaxed text-gray-700 lg:pl-0 lg:pt-1.5">{{ $faq->answer }}</p>
-                </div>
+                </li>
             @endforeach
-        </div>
+        </ol>
     </div>
 </section>
 @endif
@@ -929,9 +935,11 @@
     </div>
 
     {{-- Container art bleeding off the panel's right edge, as in the reference.
-         Hidden below lg where it would sit behind the copy. Alpha survives via
-         the PNG fallback. --}}
-    <picture class="pointer-events-none absolute -right-24 bottom-[-14%] hidden w-[720px] select-none lg:block xl:w-[820px]" aria-hidden="true">
+         Anchored to the top, not the bottom: the art's hoist cables have to read
+         as coming straight off the panel's top border, the same treatment as the
+         shipment card. Hidden below lg where it would sit behind the copy. Alpha
+         survives via the PNG fallback. --}}
+    <picture class="pointer-events-none absolute -right-24 top-0 hidden w-[720px] select-none lg:block xl:w-[820px]" aria-hidden="true">
         <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
         <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
         <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}" alt=""

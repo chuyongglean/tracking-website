@@ -174,37 +174,39 @@
     </script>
 
     <script>
-        // Walks the active leg down the timeline as the reader scrolls, so exactly
-        // one marker is lit at a time.
+        // Walks the active item down every [data-steps] list as the reader
+        // scrolls, so exactly one marker per list is lit at a time. Shared by the
+        // shipment timeline and the FAQ numbering, each tracked independently.
         document.addEventListener('DOMContentLoaded', () => {
-            const list = document.querySelector('[data-steps]');
-            if (!list) return;
-
-            const items = [...list.querySelectorAll('li')];
-            if (!items.length) return;
+            const lists = [...document.querySelectorAll('[data-steps]')]
+                .map((list) => ({ list, items: [...list.querySelectorAll('li')] }))
+                .filter((entry) => entry.items.length);
+            if (!lists.length) return;
 
             let ticking = false;
 
             const update = () => {
                 ticking = false;
-                // A line across the upper-middle of the viewport: a leg becomes
+                // A line across the upper-middle of the viewport: an item becomes
                 // active once its marker has risen past it. Using the marker rather
                 // than the whole li keeps the switch tied to the numbered dot the
                 // reader is actually looking at.
                 const line = (window.innerHeight || 0) * 0.55;
 
-                let active = -1;
-                items.forEach((li, i) => {
-                    const marker = li.querySelector('[data-step-marker]') || li;
-                    if (marker.getBoundingClientRect().top <= line) active = i;
+                lists.forEach(({ items }) => {
+                    let active = -1;
+                    items.forEach((li, i) => {
+                        const marker = li.querySelector('[data-step-marker]') || li;
+                        if (marker.getBoundingClientRect().top <= line) active = i;
+                    });
+
+                    // Below the whole list, hold the final item lit rather than
+                    // dropping back to none: the sequence finished, it was not undone.
+                    const last = items[items.length - 1].getBoundingClientRect();
+                    if (last.bottom < 0) active = items.length - 1;
+
+                    items.forEach((li, i) => li.classList.toggle('is-active', i === active));
                 });
-
-                // Below the whole list, hold the final leg lit rather than dropping
-                // back to none: the journey has finished, it has not been undone.
-                const last = items[items.length - 1].getBoundingClientRect();
-                if (last.bottom < 0) active = items.length - 1;
-
-                items.forEach((li, i) => li.classList.toggle('is-active', i === active));
             };
 
             const onScroll = () => {
