@@ -212,204 +212,68 @@
     </div>
 </section>
 
-<!-- Services Section -->
-<section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                Comprehensive shipping and logistics solutions tailored to your business needs
-            </p>
+<!-- Why Choose Us -->
+{{-- Replaces the old "Our Services" and "Why Choose Us" blocks.
+     Measured off the reference: rounded #f5f5f5 panel at 50px radius with
+     80px/20px vertical padding; cards 574x500 and 383x500 at 30px radius with
+     16px gaps; the wide card's copy sits at 0 30px 30px with a 24px gap. --}}
+<div class="p-2">
+<section class="rounded-[50px] bg-[#f5f5f5] pt-16 pb-5 lg:pt-20">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+            <span class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Why Choose Us</span>
+
+            <h2 class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+                All set for seamless transportation
+            </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Air Freight -->
-            <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service1.jpg') }}');">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute top-4 left-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-plane text-white text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Air Freight</h3>
-                    <p class="text-gray-600 mb-4">
-                        {{$settings->site_name}}, as an IATA-endorsed air forwarder, offers professional and reliable global air freight
-                    </p>
-                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
-                    </a>
-                </div>
-            </div>
+        {{-- 574/383/383 keeps the reference's column ratio at any container width. --}}
+        <div class="mt-12 lg:mt-[60px] grid gap-4 sm:grid-cols-2 lg:grid-cols-[574fr_383fr_383fr]">
 
-            <!-- Sea/Ocean Freight -->
-            <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service2.jpg') }}');">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute top-4 left-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-ship text-white text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Sea/Ocean Freight</h3>
-                    <p class="text-gray-600 mb-4">
-                        International ocean freight import and export, FCL and LCL, port to port or door to door
-                    </p>
-                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
-                    </a>
-                </div>
-            </div>
+            {{-- Wide card: image plus the copy overlay --}}
+            <article class="relative isolate overflow-hidden rounded-[30px] min-h-[420px] lg:min-h-[500px] sm:col-span-2 lg:col-span-1">
+                <picture class="absolute inset-0 block -z-10">
+                    <source srcset="{{ asset('temp/custom/images/feature/freight-sea.avif') }}" type="image/avif">
+                    <source srcset="{{ asset('temp/custom/images/feature/freight-sea.webp') }}" type="image/webp">
+                    <img src="{{ asset('temp/custom/images/feature/freight-sea.jpg') }}"
+                         alt="A loaded container ship under way at sea"
+                         class="w-full h-full object-cover" loading="lazy" decoding="async">
+                </picture>
 
-            <!-- Road Transportation -->
-            <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service3.jpg') }}');">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute top-4 left-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-truck text-white text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Road Transportation</h3>
-                    <p class="text-gray-600 mb-4">
-                        Highly experienced and dependable, {{$settings->site_name}} is a trusted partner in domestic road transportation
-                    </p>
-                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
-                    </a>
-                </div>
-            </div>
+                {{-- Scrim only under the copy, so the top of the photo stays clean --}}
+                <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
 
-            <!-- Warehousing -->
-            <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service5.jpg') }}');">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute top-4 left-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-warehouse text-white text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Warehousing</h3>
-                    <p class="text-gray-600 mb-4">
-                        Shared and dedicated warehousing backed by modern technology and handling
+                <div class="flex h-full min-h-[420px] lg:min-h-[500px] flex-col justify-end gap-6 px-[30px] pb-[30px] text-white">
+                    <h3 class="font-heading text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">Ocean freight in motion</h3>
+                    <p class="max-w-[46ch] text-base leading-relaxed text-white/85">
+                        Container shipping carries the bulk of what we move. We arrange space on
+                        major lanes, take care of the paperwork, and keep every container
+                        trackable from the port of loading through to the final door.
                     </p>
-                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
-                    </a>
                 </div>
-            </div>
+            </article>
 
-            <!-- Packaging & Storage -->
-            <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="relative h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/services/service6.jpg') }}');">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
-                    <div class="absolute top-4 left-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-box text-white text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Packaging & Storage</h3>
-                    <p class="text-gray-600 mb-4">
-                        Packaging and storage for raw materials, electronics and finished goods, with cargo insurance
-                    </p>
-                    <a href="{{ url('/services') }}" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center">
-                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
-                    </a>
-                </div>
-            </div>
+            {{-- Image-only cards --}}
+            @foreach ([
+                ['file' => 'freight-road', 'alt' => 'A haulage truck on the road at sunrise'],
+                ['file' => 'freight-team', 'alt' => 'A driver handing over delivery paperwork'],
+            ] as $card)
+                <article class="relative overflow-hidden rounded-[30px] min-h-[300px] lg:min-h-[500px]">
+                    <picture class="absolute inset-0 block">
+                        <source srcset="{{ asset('temp/custom/images/feature/'.$card['file'].'.avif') }}" type="image/avif">
+                        <source srcset="{{ asset('temp/custom/images/feature/'.$card['file'].'.webp') }}" type="image/webp">
+                        <img src="{{ asset('temp/custom/images/feature/'.$card['file'].'.jpg') }}"
+                             alt="{{ $card['alt'] }}"
+                             class="w-full h-full object-cover" loading="lazy" decoding="async">
+                    </picture>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>
-
-<!-- Why Choose Us Section -->
-<section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Us</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                Trusted by thousands of customers worldwide for reliable and professional logistics solutions
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Track & Trace -->
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-search-location text-white text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-4">Track & Trace</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    Check the real time status of your shipment in seconds
-                </p>
-            </div>
-
-            <!-- Secure Warehousing -->
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-shield-alt text-white text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-4">Secure Warehousing</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    A network of operational warehouses with modern security systems
-                </p>
-            </div>
-
-            <!-- Express Delivery -->
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-shipping-fast text-white text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-4">Express Delivery</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    A diverse operating infrastructure built for the fastest delivery times
-                </p>
-            </div>
-
-            <!-- Domestic Services -->
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-truck text-white text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-4">Domestic Services</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    Next business day delivery for time sensitive parcels, nationwide
-                </p>
-            </div>
-
-            <!-- Global Coverage -->
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-globe text-white text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-4">Global Coverage</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    US, Europe and worldwide coverage by sea and air
-                </p>
-            </div>
-
-            <!-- Dedicated Support -->
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-headset text-white text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-4">24/7 Support</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    Round the clock online support and expert advice from our team
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
+</div>
 
 <!-- Stats & Achievements Section -->
 <section class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
