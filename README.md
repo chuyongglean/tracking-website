@@ -33,7 +33,7 @@ Admin > Settings). Logos and favicons live in `temp/custom/images/`
 (`logo.svg`, `logo-light.svg`, `favicon.png`). Production branding values:
 [update/freewayshipments_branding.sql](update/freewayshipments_branding.sql).
 
-The favicons and `logo.png` are rasterised from the two SVGs — regenerate them
+The favicons and `logo.png` are rasterised from the two SVGs - regenerate them
 with `pwsh tools/build_brand_images.ps1` after editing either wordmark.
 
 ## Deployment

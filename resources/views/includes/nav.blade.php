@@ -30,7 +30,7 @@
             {{-- Links live in their own translucent capsule. Measured off the
                  reference: rgba(255,255,255,.1) fill, 8px radius, 4.5px padding,
                  blur(26px), 1px rgba(255,255,255,.2) border, 40px between items.
-                 The 40px gap is xl-only — the reference carries five links and we
+                 The 40px gap is xl-only - the reference carries five links and we
                  carry six, which at 40px would crowd the quote button by 1280. --}}
             <nav class="hidden lg:flex items-center gap-6 xl:gap-10 rounded-lg {{ $overlay ? 'bg-white/10 ring-white/20' : 'bg-primary-900 ring-white/10' }} backdrop-blur-[26px] ring-1 ring-inset p-[4.5px] font-heading text-base font-medium tracking-[-0.01em] text-white/85">
                 <a href="{{ url('/') }}"
@@ -72,7 +72,7 @@
                 {{-- Reference CTA is two abutting blocks, not one pill: a 121x42
                      text block (padding 0 16px) and a 42x42 square icon block,
                      both 8px radius, in the same orange and touching with no gap
-                     — the seam you see is just their adjacent rounded corners.
+                     - the seam you see is just their adjacent rounded corners.
                      Text stays navy rather than the reference's white: their
                      orange is #f53c07 where white clears 4.5:1, ours is the
                      lighter accent-400 where it would fall to about 2.2:1. --}}

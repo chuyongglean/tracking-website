@@ -136,7 +136,7 @@ if (Auth('admin')->User()->dashboard_style != 'dark') {
                                                                         {{ $deposit->trackingnumber }}
                                                                     </a>
                                                                 @else
-                                                                    {{ $deposit->trackingnumber ?? '—' }}
+                                                                    {{ $deposit->trackingnumber ?? '-' }}
                                                                 @endif
                                                             </td>
                                                         </tr>

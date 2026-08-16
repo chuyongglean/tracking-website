@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ ($settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png')) }}" type="image/png" />
     @stack('style')
     @section('styles')
-        {{-- Removed: metaapi.cloud-sdk — see layouts/app.blade.php. Protocol-less
+        {{-- Removed: metaapi.cloud-sdk - see layouts/app.blade.php. Protocol-less
              URL that 404'd against this host on every admin page load. --}}
         <!-- Fonts and icons -->
         <script src="{{ asset('dash/js/plugin/webfont/webfont.min.js') }}"></script>

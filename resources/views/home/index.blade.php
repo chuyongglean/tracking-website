@@ -24,7 +24,7 @@
     <!-- Full bleed backdrop -->
     <div class="absolute inset-0 z-0">
         {{-- Source art is a 1454KB PNG; re-encoded at 1720px wide it lands at
-             33KB AVIF / 51KB WebP / 127KB JPEG. Ordered best-first — the browser
+             33KB AVIF / 51KB WebP / 127KB JPEG. Ordered best-first - the browser
              takes the first type it understands. The JPEG is the <img> itself so
              there is always a real fallback: a bare <img src="…avif"> renders
              nothing at all on Safari < 16.
@@ -42,7 +42,7 @@
         {{-- Legibility wash, weighted to the bottom left where the copy sits.
              Neutral black, not primary-900: the navy tints the red container
              purple and the reference keeps its photography vivid. Kept shallow
-             for the same reason — just enough to hold white text. --}}
+             for the same reason - just enough to hold white text. --}}
         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
     </div>
@@ -53,7 +53,7 @@
     <div class="relative z-10 flex-1 flex items-end">
         {{-- Full width inside the hero card, not a centred max-w-7xl column.
              The reference insets its hero content 24px from the card edge on
-             every side — measured as the headline's left gap and the glass
+             every side - measured as the headline's left gap and the glass
              card's bottom gap, and the same figure as the 24px corner radius.
              So the content sits close to the bottom border, not floating well
              above it. Trimmed to 16px below sm where 24px eats the viewport. --}}
@@ -115,7 +115,7 @@
                 {{-- Desktop only: on small screens the tracking form is the hero
                      content, so this card is hidden rather than stacked below it. --}}
                 {{-- Geometry measured off the reference: card 415x180 at 12px radius,
-                     thumbnail 197x160 at 12px inset ~10px — not flush to the card edge. --}}
+                     thumbnail 197x160 at 12px inset ~10px - not flush to the card edge. --}}
                 <div class="hidden lg:block lg:col-span-5 lg:justify-self-end w-full max-w-[415px]">
                     {{-- Frosted glass: a light translucent fill over a strong backdrop
                          blur, with a bright top edge so it catches light like glass. --}}
@@ -157,7 +157,7 @@
 {{-- Measured off the reference: section padding 120px, title block 640px wide
      with an 8px gap under the pill, counter area 60px below the title. --}}
 <section class="py-20 lg:py-[120px] bg-white">
-    {{-- Reference container is 1372px, not the 1280px of max-w-7xl — that extra
+    {{-- Reference container is 1372px, not the 1280px of max-w-7xl - that extra
          92px is what spreads the four stat columns out to their spacing. --}}
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -196,7 +196,7 @@
                         {{-- Drop line from the rail to the badge --}}
                         <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
 
-                        {{-- 80x80 circle, 30px glyph, white on orange — same
+                        {{-- 80x80 circle, 30px glyph, white on orange - same
                              contrast reasoning as the pill above. --}}
                         <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-600 text-white">
                             <i class="fas {{ $stat['icon'] }} text-[30px]"></i>
@@ -242,7 +242,7 @@
 
              Widths animate through flex-grow against a 0 basis, so the open card
              holds the reference's 574:383 ratio at any container width. Below lg
-             the container is a grid, where flex-grow is simply ignored — so the
+             the container is a grid, where flex-grow is simply ignored - so the
              cards stack at full width and every card shows its copy, since there
              is no hover on touch. --}}
         <div class="mt-12 lg:mt-[60px] grid gap-4 sm:grid-cols-2 lg:flex lg:flex-row"
@@ -259,7 +259,7 @@
                     'file'  => 'freight-road',
                     'alt'   => 'A haulage truck on the road at sunrise',
                     'title' => 'Road freight, door to door',
-                    'body'  => 'Once a container clears the port our road network takes over, from scheduled line hauls to the final mile — with the same tracking number following the shipment the whole way.',
+                    'body'  => 'Once a container clears the port our road network takes over, from scheduled line hauls to the final mile, with the same tracking number following the shipment the whole way.',
                 ],
                 [
                     'file'  => 'freight-team',

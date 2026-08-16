@@ -31,7 +31,7 @@
 
     <script>
         // Scroll reveal. One observer for every [data-reveal] on the page rather
-        // than an Alpine component per element — these are static decorations
+        // than an Alpine component per element - these are static decorations
         // with no state, and this also covers markup Alpine never touches.
         // data-reveal="120" staggers that element by 120ms behind its neighbours.
         document.addEventListener('DOMContentLoaded', () => {
@@ -59,7 +59,7 @@
     <script>
         // Count-up for the stats figures. Registered on alpine:init because the
         // Alpine bundles above are deferred, so Alpine is not defined yet here.
-        // Uses a plain IntersectionObserver rather than x-intersect — that lives
+        // Uses a plain IntersectionObserver rather than x-intersect - that lives
         // in Alpine's Intersect plugin, which this page does not load.
         document.addEventListener('alpine:init', () => {
             Alpine.data('counter', (target, suffix = '', dec = 0) => ({

@@ -91,11 +91,11 @@ if (Auth('admin')->User()->dashboard_style != 'dark') {
                                                     </tr>
                                                     <tr>
                                                         <th>Phone:</th>
-                                                        <td>{{ $shipment->sphone ?: '—' }}</td>
+                                                        <td>{{ $shipment->sphone ?: '-' }}</td>
                                                     </tr>
                                                     <tr>
                                                         <th>Email:</th>
-                                                        <td>{{ $shipment->semail ?: '—' }}</td>
+                                                        <td>{{ $shipment->semail ?: '-' }}</td>
                                                     </tr>
                                                     <tr>
                                                         <th>Address:</th>

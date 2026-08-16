@@ -9,7 +9,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 - The client's domain connected to the hosting plan (DNS pointed at Spaceship).
 - PHP **8.1 or higher** selected for the domain (PHP Selector / MultiPHP).
 - The deploy package `freewayshipments-deploy.zip` (built from this branch with
-  `vendor/` included — see "Building the package" below), or this repo cloned
+  `vendor/` included - see "Building the package" below), or this repo cloned
   via Terminal + `composer install --no-dev`.
 
 ## 1. Upload the files
@@ -17,7 +17,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 1. In the hosting panel, open **File Manager** and go to the domain's document
    root. **Do not assume `public_html/`.** On the previous deploy of this repo
    the primary `public_html/` was empty and the live docroot was `~/<domain>/`.
-   Confirm before uploading — drop a file and fetch it:
+   Confirm before uploading - drop a file and fetch it:
 
    ```bash
    echo hi > ~/<domain>/__probe.txt
@@ -34,7 +34,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
 1. Open **MySQL Databases** in the panel.
 2. Create a database and a user, and add the user to the database with **All
-   Privileges**. Note all three values — the panel prefixes them with the
+   Privileges**. Note all three values - the panel prefixes them with the
    account name.
 
 ## 3. Configure the environment
@@ -42,7 +42,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 1. In File Manager, copy `.env.spaceship` to `.env`.
 2. Fill in every `CHANGE-ME`:
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.
-   - `APP_URL` — already set to `https://freewayshipments.com`.
+   - `APP_URL` - already set to `https://freewayshipments.com`.
    - SMTP settings for outgoing mail (Spaceship email or the client's provider).
 3. Generate the app key. In **Terminal** (or cPanel's "Terminal"):
    ```bash
@@ -63,9 +63,9 @@ php artisan migrate --force
 
 Then import, via **phpMyAdmin** (select the database > Import) or Terminal:
 
-1. `update/setup_local.sql` — adds v5 columns and the required singleton rows
+1. `update/setup_local.sql` - adds v5 columns and the required singleton rows
    (`settings`, `settings_conts`, `terms_privacies`).
-2. `update/freewayshipments_branding.sql` — sets the Freeway Shipments site
+2. `update/freewayshipments_branding.sql` - sets the Freeway Shipments site
    name, title and contact details (**edit the domain in the file first**).
 
 ```bash
@@ -76,7 +76,7 @@ mysql -u DB_USER -p DB_NAME < update/freewayshipments_branding.sql
 ## 5. Create the admin account
 
 `create_local_accounts.php` is a **local development** helper. Do not edit the
-client's real password into it — it is tracked in git, it ships inside the
+client's real password into it - it is tracked in git, it ships inside the
 deploy zip, and it also seeds a second `user@…` account with the password
 `password`. Write a throwaway script that reads the credentials from the
 environment instead, so nothing sensitive is ever written to a file:

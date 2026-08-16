@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ $settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png') }}" type="image/png" />
 
     @section('styles')
-        {{-- Removed: <script src="unpkg.com/metaapi.cloud-sdk/index.js"> — a
+        {{-- Removed: <script src="unpkg.com/metaapi.cloud-sdk/index.js"> - a
              MetaTrader forex SDK left over from the original script, with no
              protocol, so it resolved against this host and 404'd on every admin
              page load. Nothing here uses it. --}}

@@ -51,7 +51,7 @@
                     <div class="text-center lg:text-left mb-8">
                         <h2 class="text-3xl font-bold text-gray-900 mb-4">Track Your Shipment</h2>
                         <p class="text-gray-600">
-                            Here's the fastest way to check the status of your shipment. No need to call Customer Service – our online results give you real-time, detailed progress as your shipment speeds through the <strong class="text-primary-600">{{$settings->site_name}}</strong> network.
+                            Here's the fastest way to check the status of your shipment. No need to call Customer Service - our online results give you real-time, detailed progress as your shipment speeds through the <strong class="text-primary-600">{{$settings->site_name}}</strong> network.
                         </p>
                     </div>
 
