@@ -31,12 +31,50 @@
 
     <script>
         // Scroll reveal. One observer for every [data-reveal] on the page rather
-        // than an Alpine component per element - these are static decorations
+        // than an Alpine component per element: these are static decorations
         // with no state, and this also covers markup Alpine never touches.
-        // data-reveal="120" staggers that element by 120ms behind its neighbours.
+        // data-reveal="120" offsets that whole heading behind its neighbours.
         document.addEventListener('DOMContentLoaded', () => {
             const targets = document.querySelectorAll('[data-reveal]');
             if (!targets.length) return;
+
+            const STEP = 45;   // ms between consecutive words
+
+            // Wrap every word in its own span so each can carry a delay, which is
+            // what makes the line reveal across rather than arrive in one piece.
+            // Walks text nodes only, so <br> survives as a line break and inline
+            // markup (a coloured span, a link) keeps its element and gets split
+            // inside it. Whitespace goes back as real text nodes, otherwise
+            // inline-block words would never wrap at the end of a line.
+            const splitWords = (root, base) => {
+                let i = 0;
+                const walk = (node) => {
+                    [...node.childNodes].forEach((child) => {
+                        if (child.nodeType === Node.TEXT_NODE) {
+                            if (!child.textContent.trim()) return;
+                            const frag = document.createDocumentFragment();
+                            child.textContent.split(/(\s+)/).forEach((part) => {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) {
+                                    frag.appendChild(document.createTextNode(part));
+                                    return;
+                                }
+                                const w = document.createElement('span');
+                                w.className = 'rv-word';
+                                w.textContent = part;
+                                w.style.transitionDelay = (base + i++ * STEP) + 'ms';
+                                frag.appendChild(w);
+                            });
+                            child.replaceWith(frag);
+                        } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+                            walk(child);
+                        }
+                    });
+                };
+                walk(root);
+            };
+
+            targets.forEach((el) => splitWords(el, parseInt(el.dataset.reveal, 10) || 0));
 
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 targets.forEach((el) => el.classList.add('is-revealed'));
@@ -46,8 +84,7 @@
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    const delay = parseInt(entry.target.dataset.reveal, 10) || 0;
-                    setTimeout(() => entry.target.classList.add('is-revealed'), delay);
+                    entry.target.classList.add('is-revealed');
                     io.unobserve(entry.target);   // reveal once, don't re-hide on scroll back
                 });
             }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
@@ -237,25 +274,28 @@
            render never hides anything, and the transition is declared here
            rather than via Tailwind so the universal `* { transition: all .3s }`
            above cannot shorten it. */
-        .js [data-reveal] {
+        /* The heading itself flows in, word by word from the left, rather than
+           the whole block sliding as one piece. Each word is wrapped by the
+           script below and given its own transition-delay, so the line reveals
+           across instead of arriving all at once. Nothing is hidden until that
+           script has actually wrapped the words, which is why the hidden state
+           hangs off .rv-word and not the heading. */
+        .js [data-reveal] .rv-word {
+            display: inline-block;
             opacity: 0;
-            /* Flows in from the left rather than rising. Kept as a translate on
-               the whole element instead of a left-to-right clip wipe: these
-               headings are centred inside a wider box, so a wipe would spend its
-               first stretch revealing empty gutter before it reached any text. */
-            transform: translateX(-40px);
-            transition: opacity .7s cubic-bezier(.22, .61, .36, 1),
-                        transform .9s cubic-bezier(.22, .61, .36, 1);
+            transform: translateY(.5em);
+            transition: opacity .55s cubic-bezier(.22, .61, .36, 1),
+                        transform .55s cubic-bezier(.22, .61, .36, 1);
             will-change: opacity, transform;
         }
 
-        .js [data-reveal].is-revealed {
+        .js [data-reveal].is-revealed .rv-word {
             opacity: 1;
             transform: none;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .js [data-reveal] {
+            .js [data-reveal] .rv-word {
                 opacity: 1;
                 transform: none;
                 transition: none;
