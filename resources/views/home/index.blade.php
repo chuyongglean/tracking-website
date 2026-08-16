@@ -64,7 +64,10 @@
                     {{-- Reference measures 76px / weight 300 / -4.5px tracking.
                          -4.5px at 76px is -0.059em, so tracking-[-0.06em] holds
                          that ratio as the size steps down on smaller screens. --}}
-                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.1] tracking-[-0.06em] mb-8">
+                    {{-- Leading repeated per breakpoint for the same reason as the
+                         h2 below: lg:text-6xl carries line-height:1 in a media
+                         query that would otherwise win over a bare leading-*. --}}
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.1] sm:leading-[1.1] lg:leading-[1.1] xl:leading-[1.1] tracking-[-0.06em] mb-8">
                         Ready to see where<br>
                         your cargo is <span class="text-accent-400">right now?</span>
                     </h1>
@@ -151,19 +154,34 @@
 </div>
 
 <!-- Stats -->
-<section class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+{{-- Measured off the reference: section padding 120px, title block 640px wide
+     with an 8px gap under the pill, counter area 60px below the title. --}}
+<section class="py-20 lg:py-[120px] bg-white">
+    {{-- Reference container is 1372px, not the 1280px of max-w-7xl — that extra
+         92px is what spreads the four stat columns out to their spacing. --}}
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span class="inline-block rounded-full bg-accent-400 px-4 py-1.5 text-sm font-bold text-primary-900">Stats</span>
+            {{-- Pill: 14px, full radius, 8px 12px padding, white on orange. The
+                 fill is accent-600 rather than accent-400 because white text on
+                 the lighter orange lands near 2.2:1; on accent-600 it clears AA.
+                 accent-600 (#ea580c) is also all but identical to the
+                 reference's own #f53c07. --}}
+            <span class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Stats</span>
 
-            <h2 class="mt-6 mx-auto max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-tight text-gray-900">
+            {{-- Reference h2: 48px / weight 400 / -2px tracking. -2px at 48px is
+                 -0.042em, which holds the ratio as the size steps down. --}}
+            {{-- Leading is repeated per breakpoint: Tailwind's text-* sizes ship
+                 their own line-height, and the responsive ones sit inside media
+                 queries that outrank a bare leading-* utility. Without the
+                 lg: copy this renders at 1.0 instead of 1.16. --}}
+            <h2 class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 Tailored solutions for your<br class="hidden sm:block">
                 business requirements
             </h2>
         </div>
 
-        <div class="relative mt-16 lg:mt-20">
+        <div class="relative mt-14 lg:mt-[60px]">
             {{-- Rail across the four columns, drawn between the outer icon centres --}}
             <div class="hidden md:block absolute top-0 left-[12.5%] right-[12.5%] border-t border-gray-200"></div>
 
@@ -178,12 +196,15 @@
                         {{-- Drop line from the rail to the badge --}}
                         <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
 
-                        <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-400 text-primary-900 shadow-sm">
-                            <i class="fas {{ $stat['icon'] }} text-2xl"></i>
+                        {{-- 80x80 circle, 30px glyph, white on orange — same
+                             contrast reasoning as the pill above. --}}
+                        <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-600 text-white">
+                            <i class="fas {{ $stat['icon'] }} text-[30px]"></i>
                         </div>
 
-                        <p class="mt-6 text-4xl lg:text-5xl font-semibold tracking-tight text-gray-900">{{ $stat['value'] }}</p>
-                        <p class="mt-2 text-gray-500">{{ $stat['label'] }}</p>
+                        {{-- Reference counters are 60px at weight 300, not bold. --}}
+                        <p class="mt-6 font-heading text-4xl lg:text-[60px] font-light leading-none text-gray-900">{{ $stat['value'] }}</p>
+                        <p class="mt-2 text-base text-gray-900">{{ $stat['label'] }}</p>
                     </div>
                 @endforeach
             </div>
