@@ -698,10 +698,13 @@
             {{-- Dotted map, decorative only. The source is a 934KB SVG of
                  individual dots, so it ships rasterised: 71KB avif with alpha,
                  which keeps the white section showing through. --}}
+            {{-- The ?v is a cache-buster: the map has been re-encoded in place
+                 several times under the same filename, so without it a browser
+                 happily keeps serving the older, fainter raster from cache. --}}
             <picture class="pointer-events-none absolute inset-x-0 top-0 hidden select-none sm:block" aria-hidden="true">
-                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.avif') }}" type="image/avif">
-                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.webp') }}" type="image/webp">
-                <img src="{{ asset('temp/custom/images/testimonials/worldmap.png') }}" alt=""
+                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.avif') }}?v=4" type="image/avif">
+                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.webp') }}?v=4" type="image/webp">
+                <img src="{{ asset('temp/custom/images/testimonials/worldmap.png') }}?v=4" alt=""
                      class="w-full" loading="lazy" decoding="async">
             </picture>
 
