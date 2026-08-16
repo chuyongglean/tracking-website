@@ -270,7 +270,7 @@
                 ],
                 [
                     'file'  => 'freight-team',
-                    'alt'   => 'A yard worker in hi-vis walking between stacked containers',
+                    'alt'   => 'A driver in a hi-vis vest stepping into a delivery van',
                     'title' => 'The people behind every delivery',
                     'body'  => 'Planners, drivers and customs staff who know your account. One point of contact from booking through to proof of delivery, and a real person to talk to when plans change.',
                 ],
