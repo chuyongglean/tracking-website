@@ -807,153 +807,97 @@
 
         @yield('content')
 
-        <!-- Modern Footer -->
-        <footer class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
-            <!-- Main Footer Content -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Company Info -->
-                    <div class="lg:col-span-2">
-                        <div class="mb-6">
-                            {{-- The light wordmark is already built for a dark
-                                 background. An uploaded logo is usually drawn for
-                                 white, so that one still gets inverted. --}}
-                            <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo-light.svg') }}"
-                                 alt="{{$settings->site_name}}"
-                                 class="h-14 w-auto mb-4 {{ $settings->logo ? 'filter brightness-0 invert' : '' }}">
+        <!-- Footer -->
+        {{-- Light footer following the reference's shape: link columns, then a
+             logo and copyright row beside a contact prompt, then a slim bottom
+             bar. Every link points at a route that actually exists on this app;
+             there are no social columns in settings, so no social icons rather
+             than dead placeholder links. Lives in the base layout, so this is
+             the footer for every public page. --}}
+        {{-- pb clears the fixed language switcher, which floats 26px off the
+             bottom-left at 42px tall and otherwise sits on top of the "Terms of
+             use" link, on every page. --}}
+        <footer class="bg-white pt-20 pb-24 lg:pt-[115px]">
+            <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+                    @foreach ([
+                        'Company' => [
+                            ['About us', '/about'],
+                            ['Contact', '/contact'],
+                            ['FAQ', '/faq'],
+                        ],
+                        'Services' => [
+                            ['Air cargo', '/services'],
+                            ['Ocean cargo', '/services'],
+                            ['Road transport', '/services'],
+                            ['Rail transport', '/services'],
+                        ],
+                        'Shipping' => [
+                            ['Track shipment', '/order'],
+                            ['Get a quote', '/request-quote'],
+                        ],
+                        'Legal' => [
+                            ['Terms of service', '/terms'],
+                            ['Privacy policy', '/privacy'],
+                        ],
+                    ] as $group => $links)
+                        <div>
+                            <h4 class="font-heading text-lg font-semibold text-gray-900">{{ $group }}</h4>
+                            <ul class="mt-5 space-y-3">
+                                @foreach ($links as [$label, $path])
+                                    <li>
+                                        <a href="{{ url($path) }}" class="text-base text-gray-600 transition hover:text-accent-600">{{ $label }}</a>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
-                        <h3 class="text-xl font-semibold mb-4 text-white">{{$settings->site_name}}</h3>
-                        <p class="text-gray-300 mb-6 leading-relaxed">
-                            Smart logistics across the world, backed by a global network of trusted partners
-                            and live tracking on every shipment
+                    @endforeach
+                </div>
+
+                <div class="mt-16 flex flex-col gap-10 border-t border-gray-200 pt-12 lg:mt-24 lg:flex-row lg:items-end lg:justify-between">
+                    <div>
+                        {{-- Standard wordmark: this footer sits on white, unlike the
+                             old dark one, so no inversion is needed. --}}
+                        <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo.svg') }}"
+                             alt="{{ $settings->site_name }}" class="h-14 w-auto" loading="lazy">
+                        <p class="mt-4 text-sm text-gray-500">
+                            Copyright &copy; <span class="font-semibold text-gray-700">{{ $settings->site_name }}</span> {{ date('Y') }} | All rights reserved
                         </p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center hover:bg-primary-700 transition-colors">
-                                <i class="fab fa-facebook-f text-white"></i>
-                            </a>
-                            <a href="#" class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center hover:bg-primary-700 transition-colors">
-                                <i class="fab fa-twitter text-white"></i>
-                            </a>
-                            <a href="#" class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center hover:bg-primary-700 transition-colors">
-                                <i class="fab fa-linkedin-in text-white"></i>
-                            </a>
-                            <a href="#" class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center hover:bg-primary-700 transition-colors">
-                                <i class="fab fa-instagram text-white"></i>
-                            </a>
-                        </div>
                     </div>
 
-                    <!-- Quick Links -->
-                    <div>
-                        <h4 class="text-lg font-semibold mb-6 text-white">Quick Links</h4>
-                        <ul class="space-y-3">
-                            <li>
-                                <a href="{{ url('/') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
-                                    <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
-                                    Home
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/about') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
-                                    <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
-                                    About Us
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/services') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
-                                    <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
-                                    Our Services
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/order') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
-                                    <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
-                                    Track Shipment
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/contact') }}" class="text-gray-300 hover:text-primary-400 transition-colors flex items-center">
-                                    <i class="fas fa-chevron-right text-xs mr-2 text-primary-500"></i>
-                                    Contact Us
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                    <div class="lg:text-right">
+                        <p class="font-heading text-2xl sm:text-3xl font-light tracking-[-0.03em] text-gray-900">Ready to ship smarter?</p>
 
-                    <!-- Contact Info -->
-                    <div>
-                        <h4 class="text-lg font-semibold mb-6 text-white">Contact Info</h4>
-                        <div class="space-y-4">
-                            <div class="flex items-start space-x-3">
-                                <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                                    <i class="fas fa-envelope text-white text-sm"></i>
-                                </div>
-                                <div>
-                                    <p class="text-gray-400 text-sm">Email Us</p>
-                                    <a href="mailto:{{$settings->contact_email}}" class="text-white hover:text-primary-400 transition-colors">
-                                        {{$settings->contact_email}}
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                                    <i class="fas fa-phone text-white text-sm"></i>
-                                </div>
-                                <div>
-                                    <p class="text-gray-400 text-sm">Call Us</p>
-                                    @if ($settings->whatsapp)
-                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings->whatsapp) }}"
-                                           class="text-white hover:text-primary-400 transition-colors">{{ $settings->whatsapp }}</a>
-                                    @else
-                                        <p class="text-white">TOLL FREE Support</p>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                                    <i class="fas fa-clock text-white text-sm"></i>
-                                </div>
-                                <div>
-                                    <p class="text-gray-400 text-sm">Working Hours</p>
-                                    <p class="text-white">24/7 Global Support</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Quick Track -->
-                        <div class="mt-8">
-                            <h5 class="text-sm font-semibold mb-3 text-white">Quick Track</h5>
-                            <form method="POST" action="{{ route('trackingresult') }}" class="space-y-2">
-                                @csrf
-                                <input type="text"
-                                       name="trackingnumber"
-                                       placeholder="Enter tracking number..."
-                                       class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all text-sm">
-                                <button type="submit"
-                                        class="w-full bg-primary-600 text-white py-2 px-3 rounded-lg hover:bg-primary-700 transition-colors text-sm font-medium">
-                                    <i class="fas fa-search mr-1"></i>Track
-                                </button>
-                            </form>
-                        </div>
+                        {{-- Same two-block button as the nav and CTA --}}
+                        <a href="{{ url('/contact') }}"
+                           class="group mt-5 inline-flex items-stretch h-[42px] text-sm font-bold text-primary-900">
+                            <span class="flex items-center rounded-lg bg-accent-400 px-4 transition group-hover:bg-accent-300">Contact us</span>
+                            <span class="flex w-[42px] shrink-0 items-center justify-center rounded-lg bg-accent-400 transition group-hover:bg-accent-300">
+                                <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>
+                            </span>
+                        </a>
                     </div>
                 </div>
-            </div>
 
-            <!-- Bottom Footer -->
-            <div class="border-t border-gray-700">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                    <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-                        <div class="text-center md:text-left">
-                            <p class="text-gray-400 text-sm">
-                                Copyright &copy; <span id="currentYear"></span> {{$settings->site_name}} | All rights reserved
-                            </p>
-                        </div>
-                        <div class="flex items-center space-x-6 text-sm">
-                            <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Privacy Policy</a>
-                            <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Terms of Service</a>
-                            <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">Shipping Policy</a>
-                        </div>
+                <div class="mt-12 flex flex-col items-center gap-4 border-t border-gray-200 py-7 text-sm text-gray-500 sm:flex-row sm:justify-between">
+                    <div class="flex items-center gap-6">
+                        <a href="{{ url('/terms') }}" class="transition hover:text-accent-600">Terms of use</a>
+                        <a href="{{ url('/privacy') }}" class="transition hover:text-accent-600">Privacy</a>
                     </div>
+
+                    <a href="mailto:{{ $settings->contact_email }}" class="transition hover:text-accent-600">{{ $settings->contact_email }}</a>
+
+                    @if ($settings->whatsapp)
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp) }}"
+                           target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2 transition hover:text-accent-600">
+                            <i class="fab fa-whatsapp text-base"></i>{{ $settings->whatsapp }}
+                        </a>
+                    @else
+                        {{-- Keeps the three-cell layout balanced when no number is set --}}
+                        <span aria-hidden="true"></span>
+                    @endif
                 </div>
             </div>
         </footer>
