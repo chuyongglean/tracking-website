@@ -35,7 +35,7 @@ class SampleShipmentSeeder extends Seeder
             // The address is unroutable on purpose: nothing should ever mail it.
             'email'             => 'sample-shipment@freewayshipments.invalid',
             'name'              => 'Sample consignment',
-            'sname'             => 'Mei Lin Chan',
+            'sname'             => 'Grace Okonkwo',
             'semail'            => 'sample.receiver@freewayshipments.com',
             'sphone'            => '+1 310 555 0142',
             'scountry'          => 'United States',

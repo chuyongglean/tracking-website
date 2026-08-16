@@ -31,15 +31,18 @@ class SampleTestimonialSeeder extends Seeder
         // No picture is set on purpose: the section falls back to an initials
         // monogram. A stock headshot here would present a real, identifiable
         // person as a customer who said words they never said.
+        // Order matters: the section pairs row N with the bundled portrait
+        // avatar-N, so these are sequenced to match the photographs rather than
+        // leaving a woman's name under a man's picture.
         $rows = [
+            ['name' => 'David Chen', 'position' => 'Head of procurement',
+             'what_is_said' => 'Customs clearance used to be where our shipments stalled. Since moving to Freeway Shipments it is handled before we have to ask.'],
             ['name' => 'Emily Rodriguez', 'position' => 'Supply chain director',
              'what_is_said' => 'They have been our go-to partner for freight. Reliable warehousing and forwarding, and our supply chain keeps running without a hitch.'],
-            ['name' => 'Daniel Okafor', 'position' => 'Operations manager',
-             'what_is_said' => 'Every consignment is trackable from pickup to delivery, so we stop chasing updates and just get on with the work.'],
-            ['name' => 'Mei Lin Chan', 'position' => 'Head of procurement',
-             'what_is_said' => 'Customs clearance used to be where our shipments stalled. Since moving to Freeway Shipments it is handled before we have to ask.'],
             ['name' => 'Tom Whitfield', 'position' => 'Logistics lead',
              'what_is_said' => 'Ocean, road and last mile all under one reference number. It sounds small until you have managed three carriers yourself.'],
+            ['name' => 'Daniel Okafor', 'position' => 'Operations manager',
+             'what_is_said' => 'Every consignment is trackable from pickup to delivery, so we stop chasing updates and just get on with the work.'],
             ['name' => 'Priya Raman', 'position' => 'Founder',
              'what_is_said' => 'We ship to four continents and a real person answers when plans change. That is the part other forwarders keep getting wrong.'],
         ];

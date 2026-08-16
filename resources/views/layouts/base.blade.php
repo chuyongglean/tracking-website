@@ -617,6 +617,33 @@
             background-repeat: no-repeat;
         }
 
+        /* Partner logo marquee. A CSS animation rather than scroll position: this
+           strip has no controls and needs a constant speed, which a keyframe
+           holds more smoothly than a per-frame scroll nudge.
+
+           The track holds the set twice and travels exactly -50%, so it lands on
+           the duplicate in the same visual position as the start and the loop is
+           invisible. */
+        @keyframes partner-drift {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        .partner-track {
+            animation: partner-drift 45s linear infinite;
+            will-change: transform;
+        }
+
+        .partner-marquee:hover .partner-track {
+            animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .partner-track {
+                animation: none;
+            }
+        }
+
         /* Swipe rails: keep the scroll behaviour, drop the visible bar. */
         .no-scrollbar {
             -ms-overflow-style: none;

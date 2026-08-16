@@ -601,188 +601,6 @@
 </section>
 </div>
 
-<!-- Stats & Achievements Section -->
-<section class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Impact & Achievements</h2>
-            <p class="text-xl text-primary-200 max-w-2xl mx-auto">Delivering excellence across the globe with industry-leading standards</p>
-        </div>
-
-        <!-- Main Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <!-- Delivered Packages -->
-            <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/15 transition-all duration-300">
-                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-box text-white text-xl"></i>
-                </div>
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" 
-                     style="transition-delay: 200ms;">
-                    101,273+
-                </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
-                    Delivered Packages
-                </div>
-            </div>
-
-            <!-- KM Per Year -->
-            <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/15 transition-all duration-300">
-                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-route text-white text-xl"></i>
-                </div>
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" 
-                     style="transition-delay: 400ms;">
-                    673,754+
-                </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
-                    KM Per Year
-                </div>
-            </div>
-
-            <!-- Happy Clients -->
-            <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/15 transition-all duration-300">
-                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-smile text-white text-xl"></i>
-                </div>
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" 
-                     style="transition-delay: 600ms;">
-                    16,714+
-                </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
-                    Happy Clients
-                </div>
-            </div>
-
-            <!-- Countries Served -->
-            <div class="text-center p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/15 transition-all duration-300">
-                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-globe text-white text-xl"></i>
-                </div>
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" 
-                     style="transition-delay: 800ms;">
-                    160+
-                </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
-                    Countries Served
-                </div>
-            </div>
-        </div>
-
-        <!-- Additional Professional Metrics -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <!-- Delivery Performance -->
-            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/15 transition-all duration-300">
-                <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-4">
-                        <i class="fas fa-shipping-fast text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold">Delivery Performance</h3>
-                </div>
-                <div class="flex items-center mb-2">
-                    <div class="text-3xl font-bold mr-2">99.8%</div>
-                    <div class="text-primary-200">On-Time Delivery</div>
-                </div>
-                <p class="text-sm text-primary-200">Industry-leading on-time delivery performance across all shipping methods</p>
-            </div>
-
-            <!-- Tracking Precision -->
-            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/15 transition-all duration-300">
-                <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-4">
-                        <i class="fas fa-search-location text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold">Tracking Precision</h3>
-                </div>
-                <div class="flex items-center mb-2">
-                    <div class="text-3xl font-bold mr-2">Real-time</div>
-                    <div class="text-primary-200">GPS Accuracy</div>
-                </div>
-                <p class="text-sm text-primary-200">Advanced tracking systems with minute-by-minute updates and GPS precision</p>
-            </div>
-
-            <!-- Customer Satisfaction -->
-            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/15 transition-all duration-300">
-                <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-4">
-                        <i class="fas fa-star text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold">Client Satisfaction</h3>
-                </div>
-                <div class="flex items-center mb-2">
-                    <div class="text-3xl font-bold mr-2">4.9/5</div>
-                    <div class="text-primary-200">Average Rating</div>
-                </div>
-                <p class="text-sm text-primary-200">Outstanding client satisfaction across all our logistics services</p>
-            </div>
-        </div>
-
-        <!-- Industry Recognition Row -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Experience -->
-            <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-xl p-4 hover:bg-white/15 transition-all duration-300">
-                <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                    <i class="fas fa-calendar-check text-white text-xl"></i>
-                </div>
-                <div>
-                    <div class="stat-number text-2xl font-bold transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 1000ms;">
-                        11+ Years
-                    </div>
-                    <div class="text-primary-200 text-sm">Industry Experience</div>
-                </div>
-            </div>
-
-            <!-- Security Rating -->
-            <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-xl p-4 hover:bg-white/15 transition-all duration-300">
-                <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                    <i class="fas fa-shield-alt text-white text-xl"></i>
-                </div>
-                <div>
-                    <div class="stat-number text-2xl font-bold transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 1200ms;">
-                        ISO 27001
-                    </div>
-                    <div class="text-primary-200 text-sm">Security Certification</div>
-                </div>
-            </div>
-
-            <!-- Awards -->
-            <div class="flex items-center bg-white/10 backdrop-blur-sm rounded-xl p-4 hover:bg-white/15 transition-all duration-300">
-                <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                    <i class="fas fa-trophy text-white text-xl"></i>
-                </div>
-                <div>
-                    <div class="stat-number text-2xl font-bold transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 1400ms;">
-                        8+ Awards
-                    </div>
-                    <div class="text-primary-200 text-sm">Industry Recognition</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Pure JavaScript Intersection Observer for stats animation
-        document.addEventListener('DOMContentLoaded', function() {
-            const statNumbers = document.querySelectorAll('.stat-number');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.remove('translate-y-4', 'opacity-0');
-                        entry.target.classList.add('translate-y-0', 'opacity-100');
-                    }
-                });
-            }, {
-                threshold: 0.5,
-                rootMargin: '0px 0px -50px 0px'
-            });
-
-            statNumbers.forEach(stat => {
-                observer.observe(stat);
-            });
-        });
-    </script>
-</section>
-
 <!-- Testimonials -->
 {{-- Reads the admin-managed testimonies table, so real entries added in the
      panel replace the seeded placeholders with no code change. Renders nothing
@@ -792,15 +610,52 @@
 
     // Where each avatar sits on the map. Percentages of the map box, chosen to
     // land on populated areas rather than open ocean.
+    // Spread to the map's edges as in the reference, which keeps them clear of
+    // the card. The card is 510px centred in a 1152px map, so it covers roughly
+    // 28% to 72%: anything pinned inside that band disappears behind it.
     $pins = [
-        ['top' => '16%', 'left' => '14%'],
-        ['top' => '16%', 'left' => '77%'],
-        ['top' => '46%', 'left' => '8%'],
-        ['top' => '52%', 'left' => '86%'],
-        // Card is 510px centred in a 1152px map, so it covers 28% to 72%.
-        // Anything pinned inside that band disappears behind it.
-        ['top' => '28%', 'left' => '22%'],
+        ['top' => '18%', 'left' => '8%'],
+        ['top' => '18%', 'left' => '82%'],
+        ['top' => '60%', 'left' => '14%'],
+        ['top' => '66%', 'left' => '90%'],
+        ['top' => '38%', 'left' => '3%'],
     ];
+
+    // Portrait resolution, in order of preference:
+    //   1. a picture uploaded against the testimonial in the admin panel
+    //   2. a bundled portrait shipped with the seeded set
+    //   3. null, meaning fall back to an initials monogram
+    //
+    // Resolved up front into a plain array rather than called from the markup.
+    // Blade's inline @php(...) mis-parses a nested function call and emits an
+    // unterminated <?php tag that swallows the rest of the template, and the
+    // three-branch @if/@elseif this replaced was not compiling either. One
+    // lookup here leaves the markup with a simple two-branch @if.
+    //
+    // Bundled files live under temp/, not storage/, because storage's own
+    // .gitignore excludes its contents, so anything seeded there would not
+    // survive a deploy.
+    $portraits = [];
+    foreach ($quotes as $i => $quote) {
+        $slug = 'avatar-' . ($i + 1);
+
+        if ($quote->picture) {
+            $portraits[$i] = [
+                'src'     => asset('storage/app/public/' . $quote->picture),
+                'sources' => [],
+            ];
+        } elseif (is_file(base_path('temp/custom/images/testimonials/' . $slug . '.jpg'))) {
+            $portraits[$i] = [
+                'src'     => asset('temp/custom/images/testimonials/' . $slug . '.jpg'),
+                'sources' => [
+                    'image/avif' => asset('temp/custom/images/testimonials/' . $slug . '.avif'),
+                    'image/webp' => asset('temp/custom/images/testimonials/' . $slug . '.webp'),
+                ],
+            ];
+        } else {
+            $portraits[$i] = null;
+        }
+    }
 
     // Initials for the monogram fallback. Honorifics dropped, single names
     // handled, so "Dr. Priya Raman" reads PR and "Priya" reads P.
@@ -823,7 +678,7 @@
                        document.addEventListener('visibilitychange', () => document.hidden ? this.halt() : this.play());
                    },
                    destroy() { this.halt(); },
-                   play() { if (this.reduce) return; this.halt(); this.timer = setInterval(() => { if (!this.paused) this.active = (this.active + 1) % this.count; }, 5000); },
+                   play() { if (this.reduce) return; this.halt(); this.timer = setInterval(() => { if (!this.paused) this.active = (this.active + 1) % this.count; }, 3000); },
                    halt() { clearInterval(this.timer); this.timer = null; } }"
          @mouseenter="paused = true" @mouseleave="paused = false"
          @focusin="paused = true" @focusout="paused = false">
@@ -858,9 +713,14 @@
                         <span class="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-white shadow-md transition-all duration-500"
                               style="top: {{ $pins[$i]['top'] }}; left: {{ $pins[$i]['left'] }}"
                               :class="active === {{ $i }} ? 'opacity-0 scale-50' : 'opacity-100 scale-100'">
-                            @if ($quote->picture)
-                                <img src="{{ asset('storage/app/public/'.$quote->picture) }}" alt=""
-                                     class="h-full w-full object-cover" loading="lazy">
+                            @if ($portraits[$i])
+                                <picture>
+                                    @foreach ($portraits[$i]['sources'] as $mime => $url)
+                                        <source srcset="{{ $url }}" type="{{ $mime }}">
+                                    @endforeach
+                                    <img src="{{ $portraits[$i]['src'] }}" alt=""
+                                         class="h-full w-full object-cover" loading="lazy" decoding="async">
+                                </picture>
                             @else
                                 <span class="flex h-full w-full items-center justify-center bg-accent-600/15 text-xs font-semibold text-accent-700">{{ $initials($quote->name) }}</span>
                             @endif
@@ -886,9 +746,14 @@
                          x-transition:leave-end="opacity-0 scale-90"
                          class="absolute inset-0 flex justify-center">
                         <span class="flex h-[120px] w-[120px] items-center justify-center overflow-hidden rounded-full ring-4 ring-white shadow-xl">
-                            @if ($quote->picture)
-                                <img src="{{ asset('storage/app/public/'.$quote->picture) }}"
-                                     alt="{{ $quote->name }}" class="h-full w-full object-cover" loading="lazy">
+                            @if ($portraits[$i])
+                                <picture>
+                                    @foreach ($portraits[$i]['sources'] as $mime => $url)
+                                        <source srcset="{{ $url }}" type="{{ $mime }}">
+                                    @endforeach
+                                    <img src="{{ $portraits[$i]['src'] }}" alt="{{ $quote->name }}"
+                                         class="h-full w-full object-cover" loading="lazy" decoding="async">
+                                </picture>
                             @else
                                 <span class="flex h-full w-full items-center justify-center bg-accent-600/15 font-heading text-3xl font-semibold text-accent-700">{{ $initials($quote->name) }}</span>
                             @endif
@@ -899,8 +764,15 @@
 
             {{-- Quote card. Fixed minimum height so swapping between a short and a
                  long quote does not make the section jump. --}}
-            <div class="relative z-10 mx-auto -mt-10 w-full max-w-[510px] rounded-[30px] bg-white p-[30px] text-center shadow-[0_18px_50px_rgba(17,17,17,0.10)]">
-                <div class="flex min-h-[196px] flex-col justify-center">
+            {{-- Positive margin, not negative: pulling the card up over the
+                 portrait sliced its bottom third off. The reference clears the
+                 avatar entirely and starts the card just beneath it. --}}
+            <div class="relative z-10 mx-auto mt-5 w-full max-w-[510px] rounded-[30px] bg-white p-[30px] text-center shadow-[0_18px_50px_rgba(17,17,17,0.10)]">
+                {{-- Slides are absolute inside a fixed-height box so the outgoing
+                     and incoming quotes overlap rather than stacking. In normal
+                     flow both occupy space mid-transition and the card shows two
+                     testimonials at once, which the 3s cadence makes constant. --}}
+                <div class="relative min-h-[196px]">
                     @foreach ($quotes as $i => $quote)
                         <div x-show="active === {{ $i }}" x-cloak
                              x-transition:enter="transition ease-out duration-500 delay-150"
@@ -913,7 +785,7 @@
                                   bound ones rather than replacing them, so every
                                   slide but the first stayed display:none forever.
                                   x-cloak covers the pre-hydration flash instead. --}}
-                             >
+                             class="absolute inset-0 flex flex-col justify-center">
                             <p class="text-base leading-relaxed text-gray-900">"{{ $quote->what_is_said }}"</p>
                             <p class="mt-6 font-semibold text-gray-900">{{ $quote->name }}</p>
                             @if ($quote->position)
@@ -940,21 +812,37 @@
         <div class="mt-16 text-center">
             <p class="font-heading text-xl text-gray-900">Partners of world leading companies</p>
 
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14">
-                @foreach ([
+            {{-- Slow leftward marquee. Masked at both edges so logos fade in and
+                 out rather than being chopped off at the container border. --}}
+            @php
+                $partners = [
                     ['file' => 'fedex',          'name' => 'FedEx'],
                     ['file' => 'usps',           'name' => 'United States Postal Service'],
                     ['file' => 'tnt',            'name' => 'TNT'],
                     ['file' => 'bring',          'name' => 'Bring'],
                     ['file' => 'singapore-post', 'name' => 'Singapore Post'],
-                ] as $partner)
-                    {{-- Greyed back so the strip reads as one row rather than five
-                         competing brand colours, and lifts on hover. --}}
-                    <img src="{{ asset('temp/custom/images/partners/'.$partner['file'].'.svg') }}"
-                         alt="{{ $partner['name'] }}"
-                         class="h-8 w-auto opacity-35 grayscale transition duration-300 hover:opacity-70 sm:h-9"
-                         loading="lazy" decoding="async">
-                @endforeach
+                ];
+            @endphp
+
+            <div class="partner-marquee mt-8 overflow-hidden"
+                 style="-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+                                mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);">
+
+                {{-- w-max keeps the track on one line so it can slide; the set is
+                     rendered twice and the animation travels exactly -50%, which
+                     is the duplicate's start, so the wrap is invisible. --}}
+                <div class="partner-track flex w-max items-center gap-x-14 sm:gap-x-20">
+                    @foreach ([false, true] as $isDuplicate)
+                        @foreach ($partners as $partner)
+                            {{-- Greyed back so the strip reads as one row rather
+                                 than five competing brand colours. --}}
+                            <img src="{{ asset('temp/custom/images/partners/'.$partner['file'].'.svg') }}"
+                                 @if ($isDuplicate) alt="" aria-hidden="true" @else alt="{{ $partner['name'] }}" @endif
+                                 class="h-9 w-auto shrink-0 opacity-60 grayscale transition duration-300 hover:opacity-90 sm:h-11"
+                                 loading="lazy" decoding="async">
+                        @endforeach
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>
