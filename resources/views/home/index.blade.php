@@ -78,7 +78,10 @@
                             </p>
                         @endif
 
-                        <div class="flex flex-col sm:flex-row items-stretch gap-2 rounded-2xl sm:rounded-full bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/25 p-2">
+                        {{-- Radii follow the reference's scale rather than a pill:
+                             panels 12px (the glass card), buttons 8px (its CTAs
+                             measured 121x42 / 112x42, both 8px). --}}
+                        <div class="flex flex-col sm:flex-row items-stretch gap-2 rounded-xl bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/25 p-2">
                             <div class="relative flex-1">
                                 <i class="fas fa-box absolute left-5 top-1/2 -translate-y-1/2 text-white/50 text-sm"></i>
                                 <input type="text"
@@ -89,9 +92,9 @@
                                        required>
                             </div>
                             <button type="submit"
-                                    class="group inline-flex items-center justify-center gap-3 rounded-xl sm:rounded-full bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition whitespace-nowrap">
+                                    class="group inline-flex items-center justify-center gap-3 rounded-lg bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition whitespace-nowrap">
                                 Track it
-                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-md bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
                                     <i class="fas fa-arrow-right text-xs"></i>
                                 </span>
                             </button>
