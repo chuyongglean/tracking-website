@@ -321,10 +321,29 @@
 </div>
 
 <!-- Transportation -->
-{{-- Measured off the reference: section padding 120px top / 150px bottom, lead
-     16px at weight 300, From/To chips solid #111 at a full radius, cities 24px
-     weight 300, and the card 1040x409 at 24px radius on #f4bf4f with 40px
-     padding. --}}
+{{-- Reads the demo consignment seeded by SampleShipmentSeeder rather than
+     hardcoded copy, so the numbers on the page are a real row that can be looked
+     up through the site's own tracking form.
+
+     $sampleShipment is legitimately null when the seeder has not been run, so
+     everything below falls back to static text rather than rendering an empty
+     card. --}}
+@php
+    $legs = ($sampleLegs ?? collect())->values();
+
+    $routeFrom = $sampleShipment->take_off_point    ?? 'Hong Kong';
+    $routeTo   = $sampleShipment->final_destination ?? 'Los Angeles';
+    $routeRef  = $sampleShipment->trackingnumber    ?? 'FS-SAMPLE-88729534';
+
+    if ($legs->isEmpty()) {
+        $legs = collect([
+            (object) ['status' => 'Picked Up',  'address' => 'Harbour Building, 38 Pier Road', 'city' => 'Tsim Sha Tsui', 'country' => 'Hong Kong', 'comment' => 'Collected from shipper and sealed', 'created_at' => null],
+            (object) ['status' => 'On The Way', 'address' => 'Port Jebel Ali',                 'city' => 'Dubai',         'country' => 'United Arab Emirates', 'comment' => 'Transhipment and customs clearance completed', 'created_at' => null],
+            (object) ['status' => 'Delivered',  'address' => '410 Terminal Way',               'city' => 'Long Beach',    'country' => 'United States', 'comment' => 'Delivered and signed for by receiver', 'created_at' => null],
+        ]);
+    }
+@endphp
+
 <section class="bg-white pt-20 pb-24 lg:pt-[120px] lg:pb-[150px]">
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -341,78 +360,103 @@
             </p>
         </div>
 
-        {{-- Route arc. Drawn inline rather than shipped as an asset so it takes the
-             brand colour and scales with the container. The wrapper holds the
-             viewBox aspect so the badge can be pinned at the curve's apex (35% of
-             the box height) instead of guessing a pixel offset. --}}
+        {{-- Route arc. Inline SVG rather than an asset so it takes the brand colour
+             and scales; the wrapper holds the viewBox aspect so anything pinned to
+             the curve can be placed as a percentage rather than a pixel guess. --}}
         <div class="relative mx-auto mt-12 max-w-[760px]">
-            <div class="relative aspect-[700/200]">
+            <div class="relative aspect-[700/200]" data-route>
                 <svg viewBox="0 0 700 200" fill="none" class="absolute inset-0 h-full w-full" aria-hidden="true">
-                    <path d="M40 180 Q350 -40 660 180" stroke="#d4d4d8" stroke-width="2"
+                    <path data-route-path d="M40 180 Q350 -40 660 180" stroke="#d4d4d8" stroke-width="2"
                           stroke-dasharray="5 9" stroke-linecap="round" />
                 </svg>
 
-                <span class="absolute left-1/2 top-[35%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-600 text-white shadow-lg sm:h-16 sm:w-16">
-                    <i class="fas fa-right-left text-lg"></i>
+                {{-- The plane is the badge, not a second marker beside it: a separate
+                     static badge at the apex would be flown straight through. Its
+                     position along the curve is driven by scroll in base.blade.php.
+                     Starts at the "From Us" end, so with JS off it still reads as a
+                     departure marker rather than sitting in dead centre. --}}
+                <span data-route-plane
+                      class="absolute left-[5.7%] top-[90%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-600 text-white shadow-lg sm:h-16 sm:w-16">
+                    <i data-route-plane-icon class="fas fa-plane text-lg"></i>
                 </span>
             </div>
 
-            <div class="-mt-4 flex items-start justify-between">
-                @foreach ([['From', 'Hong Kong'], ['To', 'Los Angeles']] as [$leg, $city])
+            {{-- Positive margin, not negative: the plane badge is 64px across and
+                 its centre rides the arc's end points, so it hangs below the arc
+                 box. A negative pull here put it straight on top of the chips. --}}
+            <div class="mt-4 flex items-start justify-between">
+                {{-- The origin side names the coverage rather than one city: the arc
+                     is the general promise, and the card underneath is one worked
+                     example of it. --}}
+                @foreach ([['From Us', 'USA, UK, AUS, GLOBAL'], ['To Receiver', $routeTo]] as [$leg, $city])
                     <div class="text-center">
-                        <span class="inline-block rounded-full bg-[#111111] px-3.5 py-1 text-base font-medium text-white">{{ $leg }}</span>
+                        <span class="inline-block rounded-full bg-[#111111] px-3.5 py-1 text-sm sm:text-base font-medium text-white whitespace-nowrap">{{ $leg }}</span>
                         <p class="mt-3 font-heading text-xl sm:text-2xl font-light text-gray-900">{{ $city }}</p>
                     </div>
                 @endforeach
             </div>
         </div>
 
-        {{-- Sample shipment card. The container deliberately overhangs the card, so
-             this must not clip: no overflow-hidden here. --}}
-        <div class="relative mx-auto mt-14 max-w-[1040px] rounded-[24px] bg-[#f4bf4f] px-6 py-8 sm:p-10 lg:mb-16">
+        {{-- Sample shipment card. The container overhangs it, so this must not clip.
+             Two columns at lg rather than an absolutely placed image over a
+             max-width text block: with fixed pixel widths the art kept biting into
+             the timeline at some viewport or other, and every fix drifted at the
+             next breakpoint. A grid makes the two share the row by construction,
+             and the art overflows its own column instead of the text's. --}}
+        <div class="relative mx-auto mt-14 max-w-[1240px] rounded-[24px] bg-[#f4bf4f] px-6 py-8 sm:p-10 lg:mb-20
+                    lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start">
 
-            <div class="relative z-10 max-w-full lg:max-w-[520px]">
-                <h3 class="font-heading text-2xl font-semibold text-gray-900">Shipment No 88-729534</h3>
+            <div class="relative z-10 max-w-full">
+                <h3 class="font-heading text-xl sm:text-2xl font-semibold text-gray-900">Shipment No {{ $routeRef }}</h3>
 
-                <ol class="mt-8">
-                    @php
-                        $steps = [
-                            ['n' => 3, 'lead' => 'Arrived at', 'place' => 'Port of Los Angeles', 'where' => 'Los Angeles, CA, USA', 'note' => 'Shipment waiting for dispatch'],
-                            ['n' => 2, 'lead' => 'Reached',    'place' => 'Port Jebel Ali',      'where' => 'Dubai, United Arab Emirates', 'note' => 'Port clearance completed'],
-                            ['n' => 1, 'lead' => 'Departed',   'place' => 'Tsim Sha Tsui',       'where' => 'Harbour Building, 38 Pier Road, HK', 'note' => '9114901075742164800018'],
-                        ];
-                    @endphp
+                {{-- Steps drop in top down, first leg to last, so the eye follows the
+                     journey in the order it happened. --}}
+                <ol class="mt-8" data-steps>
+                    @foreach ($legs as $i => $leg)
+                        <li class="relative flex gap-4 {{ $loop->last ? '' : 'pb-7' }}"
+                            style="transition-delay: {{ $i * 140 }}ms">
 
-                    @foreach ($steps as $i => $step)
-                        <li class="relative flex gap-4 {{ $loop->last ? '' : 'pb-7' }}">
-                            {{-- Connector runs from under one marker to the next. Drawn on
-                                 every item but the last, so it never dangles off the end. --}}
                             @unless ($loop->last)
                                 <span aria-hidden="true"
                                       class="absolute left-[17px] top-9 bottom-2 w-px border-l border-dashed border-gray-900/40"></span>
                             @endunless
 
-                            <span class="relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-white/55 text-sm font-medium text-gray-900">{{ $step['n'] }}</span>
+                            <span data-step-marker
+                                  class="relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-white/55 text-sm font-medium text-gray-900">{{ $i + 1 }}</span>
 
                             <div class="min-w-0">
-                                <p class="text-base text-gray-900">{{ $step['lead'] }} <span class="font-semibold">{{ $step['place'] }}</span></p>
-                                <p class="mt-0.5 text-sm text-gray-900/75">{{ $step['where'] }}</p>
-                                <p class="text-sm text-gray-900/75 break-words">{{ $step['note'] }}</p>
+                                <p class="text-base text-gray-900">
+                                    {{ $leg->status }} <span class="font-semibold">{{ $leg->address }}</span>
+                                </p>
+                                <p class="mt-0.5 text-sm text-gray-900/75">{{ $leg->city }}, {{ $leg->country }}</p>
+                                <p class="text-sm text-gray-900/75">
+                                    {{ $leg->comment }}@if ($leg->created_at)
+                                        <span class="whitespace-nowrap">&middot; {{ \Carbon\Carbon::parse($leg->created_at)->format('j M Y') }}</span>
+                                    @endif
+                                </p>
                             </div>
                         </li>
                     @endforeach
                 </ol>
             </div>
 
-            {{-- Alpha has to survive here, so the fallback is PNG: JPEG has no
-                 transparency and would paint a white box over the card. --}}
-            <picture class="pointer-events-none mt-8 block select-none lg:absolute lg:right-[-40px] lg:bottom-[-70px] lg:mt-0 lg:w-[660px] xl:w-[700px]">
-                <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
-                <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
-                <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}"
-                     alt="A Freeway Shipments container being hoisted by crane"
-                     class="h-auto w-full" loading="lazy" decoding="async">
-            </picture>
+            {{-- Top aligned to the card so the hoist cables read as coming straight
+                 off the top border. Alpha has to survive, so the fallback is PNG:
+                 a JPEG would paint a white box over the yellow. --}}
+            {{-- Pulled up by the card's own padding so the hoist cables start at the
+                 top border rather than floating inside it, and widened past the
+                 column so the container still overhangs the card's right edge.
+                 Alpha has to survive, so the fallback is PNG: a JPEG would paint a
+                 white box over the yellow. --}}
+            <div class="relative mt-8 lg:mt-0">
+                <picture class="pointer-events-none block select-none lg:absolute lg:left-0 lg:top-[-40px] lg:w-[calc(100%+72px)]">
+                    <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
+                    <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
+                    <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}"
+                         alt="A Freeway Shipments container being hoisted by crane"
+                         class="h-auto w-full" loading="lazy" decoding="async">
+                </picture>
+            </div>
         </div>
     </div>
 </section>

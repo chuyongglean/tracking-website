@@ -25,10 +25,27 @@ class HomePageController extends Controller
     public function index(){
         $settings = $this->settings();
 
+        // Demo consignment behind the home page's transportation section, seeded
+        // by Database\Seeders\SampleShipmentSeeder. Read by tracking number
+        // rather than by id so it survives a reseed.
+        //
+        // Both may legitimately be null: the seeder is optional and will not have
+        // run on a fresh deploy. The section falls back to static sample text in
+        // that case rather than rendering an empty card.
+        $sampleShipment = User::where('trackingnumber', 'FS-SAMPLE-88729534')->first();
+
+        // Oldest first: the section numbers these 1..n and reveals them top down,
+        // so the reader follows the journey in the order it happened.
+        $sampleLegs = $sampleShipment
+            ? Tp_Transaction::where('user', $sampleShipment->id)->orderBy('created_at')->orderBy('id')->get()
+            : collect();
+
         return view('home.index')->with(array(
             'settings' => $settings,
             'faqs'=> Faq::orderby('id', 'desc')->get(),
             'title' => $settings->site_title,
+            'sampleShipment' => $sampleShipment,
+            'sampleLegs' => $sampleLegs,
         ));
     }
 

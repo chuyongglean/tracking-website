@@ -90,6 +90,132 @@
             }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
 
             targets.forEach((el) => io.observe(el));
+
+            // Timeline legs. Same observer pattern, but no word splitting: these
+            // are addresses and reference numbers, which should not be chopped
+            // into separately animating fragments.
+            const steps = document.querySelectorAll('[data-steps]');
+            if (steps.length) {
+                const stepIo = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-revealed');
+                        stepIo.unobserve(entry.target);
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+                steps.forEach((el) => stepIo.observe(el));
+            }
+        });
+    </script>
+
+    <script>
+        // Plane flies along the route arc, driven by scroll position rather than
+        // a timer, so it tracks the reader instead of running off on its own.
+        document.addEventListener('DOMContentLoaded', () => {
+            const box = document.querySelector('[data-route]');
+            if (!box) return;
+
+            const path  = box.querySelector('[data-route-path]');
+            const plane = box.querySelector('[data-route-plane]');
+            const icon  = box.querySelector('[data-route-plane-icon]');
+            if (!path || !plane) return;
+
+            // Percentages, not pixels: the SVG scales with its container, and the
+            // wrapper carries the same aspect, so a point in viewBox space maps
+            // straight onto a percentage of the box at any width.
+            const VB = { w: 700, h: 200 };
+            const length = path.getTotalLength();
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let ticking = false;
+
+            const place = (t) => {
+                const at = path.getPointAtLength(t * length);
+                plane.style.left = ((at.x / VB.w) * 100) + '%';
+                plane.style.top  = ((at.y / VB.h) * 100) + '%';
+
+                if (!icon) return;
+                // Aim the nose down the tangent, sampled a little further along.
+                const next = path.getPointAtLength(Math.min(length, t * length + 2));
+                const angle = Math.atan2(next.y - at.y, next.x - at.x) * 180 / Math.PI;
+                icon.style.transform = 'rotate(' + angle + 'deg)';
+            };
+
+            const update = () => {
+                ticking = false;
+                const r = box.getBoundingClientRect();
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+
+                // Travel is spread over the approach: it departs as the arc enters
+                // from the bottom and lands as it clears the upper third, so the
+                // whole flight is visible without having to scroll past it.
+                const enter = vh * 0.92;
+                const exit  = vh * 0.30;
+                const t = Math.min(1, Math.max(0, (enter - r.top) / (enter - exit)));
+                place(t);
+            };
+
+            const onScroll = () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(update);
+            };
+
+            if (reduce) {
+                place(1);   // land it; no scroll-linked motion
+                return;
+            }
+
+            place(0);
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+        });
+    </script>
+
+    <script>
+        // Walks the active leg down the timeline as the reader scrolls, so exactly
+        // one marker is lit at a time.
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = document.querySelector('[data-steps]');
+            if (!list) return;
+
+            const items = [...list.querySelectorAll('li')];
+            if (!items.length) return;
+
+            let ticking = false;
+
+            const update = () => {
+                ticking = false;
+                // A line across the upper-middle of the viewport: a leg becomes
+                // active once its marker has risen past it. Using the marker rather
+                // than the whole li keeps the switch tied to the numbered dot the
+                // reader is actually looking at.
+                const line = (window.innerHeight || 0) * 0.55;
+
+                let active = -1;
+                items.forEach((li, i) => {
+                    const marker = li.querySelector('[data-step-marker]') || li;
+                    if (marker.getBoundingClientRect().top <= line) active = i;
+                });
+
+                // Below the whole list, hold the final leg lit rather than dropping
+                // back to none: the journey has finished, it has not been undone.
+                const last = items[items.length - 1].getBoundingClientRect();
+                if (last.bottom < 0) active = items.length - 1;
+
+                items.forEach((li, i) => li.classList.toggle('is-active', i === active));
+            };
+
+            const onScroll = () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(update);
+            };
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
         });
     </script>
 
@@ -417,6 +543,55 @@
         .js [data-reveal].is-revealed .rv-word {
             opacity: 1;
             transform: none;
+        }
+
+        /* Timeline legs drop in from above, first to last. Delay is set per item
+           in the markup so the stagger follows the journey's order. */
+        .js [data-steps] > li {
+            opacity: 0;
+            transform: translateY(-14px);
+            transition: opacity .5s cubic-bezier(.22, .61, .36, 1),
+                        transform .5s cubic-bezier(.22, .61, .36, 1);
+        }
+
+        .js [data-steps].is-revealed > li {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Active leg. One at a time, walking down the timeline as the reader
+           scrolls, so the marker tracks where they are in the journey. */
+        [data-step-marker] {
+            transition: background-color .3s ease, color .3s ease, transform .3s ease;
+        }
+
+        [data-steps] > li.is-active [data-step-marker] {
+            background-color: #ea580c;
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        /* The plane rides the arc under scroll, so it must not also inherit the
+           page's universal `* { transition: all .3s }` or it fights the JS. */
+        [data-route-plane] {
+            transition: none !important;
+            will-change: left, top;
+        }
+
+        [data-route-plane-icon] {
+            transition: transform .25s ease-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .js [data-steps] > li {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            [data-route-plane-icon] {
+                transition: none;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
