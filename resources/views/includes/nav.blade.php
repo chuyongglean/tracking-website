@@ -67,17 +67,26 @@
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
+                {{-- Reference CTA is two abutting blocks, not one pill: a 121x42
+                     text block (padding 0 16px) and a 42x42 square icon block,
+                     both 8px radius, in the same orange and touching with no gap
+                     — the seam you see is just their adjacent rounded corners.
+                     Text stays navy rather than the reference's white: their
+                     orange is #f53c07 where white clears 4.5:1, ours is the
+                     lighter accent-400 where it would fall to about 2.2:1. --}}
                 <a href="{{ url('/request-quote') }}"
-                   class="group inline-flex items-center gap-2 sm:gap-3 rounded-full bg-accent-400 hover:bg-accent-300 pl-4 sm:pl-5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 text-sm font-bold text-primary-900 transition">
-                    <span class="hidden sm:inline">Get a quote</span>
-                    <span class="sm:hidden">Quote</span>
-                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
-                        <i class="fas fa-arrow-right text-xs"></i>
+                   class="group inline-flex items-stretch h-[42px] text-sm font-bold text-primary-900">
+                    <span class="flex items-center rounded-lg bg-accent-400 group-hover:bg-accent-300 px-4 transition">
+                        <span class="hidden sm:inline">Get a quote</span>
+                        <span class="sm:hidden">Quote</span>
+                    </span>
+                    <span class="flex w-[42px] shrink-0 items-center justify-center rounded-lg bg-accent-400 group-hover:bg-accent-300 transition">
+                        <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>
                     </span>
                 </a>
 
                 <button type="button" @click="open = !open"
-                        class="lg:hidden flex h-10 w-10 items-center justify-center rounded-full bg-accent-400 text-primary-900 hover:bg-accent-300 transition"
+                        class="lg:hidden flex h-[42px] w-[42px] items-center justify-center rounded-lg bg-accent-400 text-primary-900 hover:bg-accent-300 transition"
                         :aria-expanded="open" aria-label="Toggle navigation">
                     <i class="fas" :class="open ? 'fa-times' : 'fa-bars'"></i>
                 </button>
