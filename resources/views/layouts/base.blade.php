@@ -223,6 +223,16 @@
             border-radius: 9999px !important;
         }
 
+        /* Swipe rails: keep the scroll behaviour, drop the visible bar. */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
         /* Scroll reveal for section headings. Gated on .js so a no-script
            render never hides anything, and the transition is declared here
            rather than via Tailwind so the universal `* { transition: all .3s }`

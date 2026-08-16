@@ -245,7 +245,14 @@
              the container is a grid, where flex-grow is simply ignored - so the
              cards stack at full width and every card shows its copy, since there
              is no hover on touch. --}}
-        <div class="mt-12 lg:mt-[60px] grid gap-4 sm:grid-cols-2 lg:flex lg:flex-row"
+        {{-- Below lg this is a snap carousel rather than a stack: three tall
+             cards stacked made the section a long scroll on a phone, and swiping
+             suits it better. The negative margin lets cards bleed to the screen
+             edge while scroll-padding keeps the snap position inset. --}}
+        <div class="mt-12 lg:mt-[60px] flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar
+                    -mx-4 px-4 pb-3 scroll-px-4
+                    sm:-mx-6 sm:px-6 sm:scroll-px-6
+                    lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible"
              x-data="{ active: 0 }">
 
             @foreach ([
@@ -270,8 +277,14 @@
             ] as $i => $card)
                 {{-- tabindex + focusin so this is reachable without a mouse; a
                      hover-only control is invisible to keyboard users. --}}
+                {{-- Carousel slide below lg (fixed basis, snaps), accordion panel
+                     at lg (zero basis so flex-grow drives the width). --}}
                 <article tabindex="0"
-                         class="group relative isolate overflow-hidden rounded-[30px] min-h-[320px] lg:min-h-[500px] lg:basis-0 outline-none transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2 {{ $i === 0 ? 'sm:col-span-2 lg:col-span-1' : '' }}"
+                         class="group relative isolate overflow-hidden rounded-[30px] min-h-[440px] lg:min-h-[500px]
+                                shrink-0 basis-[86%] snap-center sm:basis-[62%]
+                                lg:shrink lg:basis-0
+                                outline-none transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none
+                                focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
                          :style="'flex-grow:' + (active === {{ $i }} ? 574 : 383)"
                          @mouseenter="active = {{ $i }}"
                          @focusin="active = {{ $i }}">
@@ -290,7 +303,12 @@
 
                     {{-- No opacity class in the base list, so the copy stays visible
                          below lg; the lg: variants take over from there. --}}
-                    <div class="flex h-full min-h-[320px] lg:min-h-[500px] flex-col justify-end gap-6 px-[30px] pb-[30px] text-white transition-all duration-500 ease-out motion-reduce:transition-none"
+                    {{-- Top padding is deliberately much larger than the bottom.
+                         The copy is bottom-anchored, so this reserves a clear band
+                         of photograph above it instead of letting the text crowd
+                         up the card; it matters most on the carousel, where the
+                         card is shorter and the paragraph would otherwise fill it. --}}
+                    <div class="flex h-full min-h-[440px] lg:min-h-[500px] flex-col justify-end gap-6 px-[30px] pt-32 pb-[30px] lg:pt-40 text-white transition-all duration-500 ease-out motion-reduce:transition-none"
                          :class="active === {{ $i }} ? 'lg:opacity-100 lg:translate-y-0' : 'lg:opacity-0 lg:translate-y-3'">
                         <h3 class="font-heading text-2xl sm:text-3xl font-semibold tracking-[-0.02em] whitespace-nowrap">{{ $card['title'] }}</h3>
                         <p class="max-w-[46ch] text-base leading-relaxed text-white/85">{{ $card['body'] }}</p>
