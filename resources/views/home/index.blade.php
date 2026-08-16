@@ -217,7 +217,9 @@
      Measured off the reference: rounded #f5f5f5 panel at 50px radius with
      80px/20px vertical padding; cards 574x500 and 383x500 at 30px radius with
      16px gaps; the wide card's copy sits at 0 30px 30px with a 24px gap. --}}
-<div class="p-2">
+{{-- White gutter around the panel so it sits on the same ground as the stats
+     section above it; the page default is gray-50, which read as a seam. --}}
+<div class="p-2 bg-white">
 <section class="rounded-[50px] bg-[#f5f5f5] pt-16 pb-5 lg:pt-20">
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -229,45 +231,65 @@
             </h2>
         </div>
 
-        {{-- 574/383/383 keeps the reference's column ratio at any container width. --}}
-        <div class="mt-12 lg:mt-[60px] grid gap-4 sm:grid-cols-2 lg:grid-cols-[574fr_383fr_383fr]">
+        {{-- Expanding gallery. The reference toggles on click; this opens on hover
+             per the brief. One card is open at a time and carries the copy, the
+             rest collapse to image-only.
 
-            {{-- Wide card: image plus the copy overlay --}}
-            <article class="relative isolate overflow-hidden rounded-[30px] min-h-[420px] lg:min-h-[500px] sm:col-span-2 lg:col-span-1">
-                <picture class="absolute inset-0 block -z-10">
-                    <source srcset="{{ asset('temp/custom/images/feature/freight-sea.avif') }}" type="image/avif">
-                    <source srcset="{{ asset('temp/custom/images/feature/freight-sea.webp') }}" type="image/webp">
-                    <img src="{{ asset('temp/custom/images/feature/freight-sea.jpg') }}"
-                         alt="A loaded container ship under way at sea"
-                         class="w-full h-full object-cover" loading="lazy" decoding="async">
-                </picture>
+             Widths animate through flex-grow against a 0 basis, so the open card
+             holds the reference's 574:383 ratio at any container width. Below lg
+             the container is a grid, where flex-grow is simply ignored — so the
+             cards stack at full width and every card shows its copy, since there
+             is no hover on touch. --}}
+        <div class="mt-12 lg:mt-[60px] grid gap-4 sm:grid-cols-2 lg:flex lg:flex-row"
+             x-data="{ active: 0 }">
 
-                {{-- Scrim only under the copy, so the top of the photo stays clean --}}
-                <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
-
-                <div class="flex h-full min-h-[420px] lg:min-h-[500px] flex-col justify-end gap-6 px-[30px] pb-[30px] text-white">
-                    <h3 class="font-heading text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">Ocean freight in motion</h3>
-                    <p class="max-w-[46ch] text-base leading-relaxed text-white/85">
-                        Container shipping carries the bulk of what we move. We arrange space on
-                        major lanes, take care of the paperwork, and keep every container
-                        trackable from the port of loading through to the final door.
-                    </p>
-                </div>
-            </article>
-
-            {{-- Image-only cards --}}
             @foreach ([
-                ['file' => 'freight-road', 'alt' => 'A haulage truck on the road at sunrise'],
-                ['file' => 'freight-team', 'alt' => 'A driver handing over delivery paperwork'],
-            ] as $card)
-                <article class="relative overflow-hidden rounded-[30px] min-h-[300px] lg:min-h-[500px]">
-                    <picture class="absolute inset-0 block">
+                [
+                    'file'  => 'freight-sea',
+                    'alt'   => 'A loaded container ship under way at sea',
+                    'title' => 'Ocean freight in motion',
+                    'body'  => 'Container shipping carries the bulk of what we move. We arrange space on major lanes, take care of the paperwork, and keep every container trackable from the port of loading through to the final door.',
+                ],
+                [
+                    'file'  => 'freight-road',
+                    'alt'   => 'A haulage truck on the road at sunrise',
+                    'title' => 'Road freight, door to door',
+                    'body'  => 'Once a container clears the port our road network takes over, from scheduled line hauls to the final mile — with the same tracking number following the shipment the whole way.',
+                ],
+                [
+                    'file'  => 'freight-team',
+                    'alt'   => 'A driver handing over delivery paperwork',
+                    'title' => 'The people behind every delivery',
+                    'body'  => 'Planners, drivers and customs staff who know your account. One point of contact from booking through to proof of delivery, and a real person to talk to when plans change.',
+                ],
+            ] as $i => $card)
+                {{-- tabindex + focusin so this is reachable without a mouse; a
+                     hover-only control is invisible to keyboard users. --}}
+                <article tabindex="0"
+                         class="group relative isolate overflow-hidden rounded-[30px] min-h-[320px] lg:min-h-[500px] lg:basis-0 outline-none transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2 {{ $i === 0 ? 'sm:col-span-2 lg:col-span-1' : '' }}"
+                         :style="'flex-grow:' + (active === {{ $i }} ? 574 : 383)"
+                         @mouseenter="active = {{ $i }}"
+                         @focusin="active = {{ $i }}">
+
+                    <picture class="absolute inset-0 block -z-10">
                         <source srcset="{{ asset('temp/custom/images/feature/'.$card['file'].'.avif') }}" type="image/avif">
                         <source srcset="{{ asset('temp/custom/images/feature/'.$card['file'].'.webp') }}" type="image/webp">
                         <img src="{{ asset('temp/custom/images/feature/'.$card['file'].'.jpg') }}"
                              alt="{{ $card['alt'] }}"
                              class="w-full h-full object-cover" loading="lazy" decoding="async">
                     </picture>
+
+                    {{-- Scrim rides with the copy: a closed card is just its photo --}}
+                    <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-black/85 via-black/40 to-transparent transition-opacity duration-500 motion-reduce:transition-none"
+                         :class="active === {{ $i }} ? 'lg:opacity-100' : 'lg:opacity-0'"></div>
+
+                    {{-- No opacity class in the base list, so the copy stays visible
+                         below lg; the lg: variants take over from there. --}}
+                    <div class="flex h-full min-h-[320px] lg:min-h-[500px] flex-col justify-end gap-6 px-[30px] pb-[30px] text-white transition-all duration-500 ease-out motion-reduce:transition-none"
+                         :class="active === {{ $i }} ? 'lg:opacity-100 lg:translate-y-0' : 'lg:opacity-0 lg:translate-y-3'">
+                        <h3 class="font-heading text-2xl sm:text-3xl font-semibold tracking-[-0.02em] whitespace-nowrap">{{ $card['title'] }}</h3>
+                        <p class="max-w-[46ch] text-base leading-relaxed text-white/85">{{ $card['body'] }}</p>
+                    </div>
                 </article>
             @endforeach
         </div>
