@@ -274,7 +274,7 @@
 
         /* The chip itself: dark pill, circular flag, white label. */
         .gt_float_switcher .gt-selected {
-            background: #111827 !important;
+            background: #0c0b0d !important;
             border: 1px solid rgba(255, 255, 255, .12) !important;
             border-radius: 9999px !important;
             box-shadow: 0 8px 24px rgba(0, 0, 0, .28) !important;
@@ -293,12 +293,24 @@
             height: 28px !important;
             object-fit: cover !important;
             border-radius: 9999px !important;
+            /* GTranslate ships margin-right: 5px here, which stacks on top of the
+               flex gap and makes the spacing 13px instead of 8. Gap owns it. */
+            margin: 0 !important;
+            flex: none !important;
         }
 
         .gt_float_switcher .gt-lang-code {
             color: #fff !important;
             font-weight: 500 !important;
             text-transform: uppercase !important;
+            /* The label sat 2px below the flag's centre: its own line-height and
+               offsets were pushing the box down inside the centred row. Reset so
+               align-items has a clean box to centre. */
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1 !important;
+            position: static !important;
+            top: auto !important;
         }
 
         /* The reference chip carries no chevron. Decorative only: the whole
@@ -316,9 +328,34 @@
             backdrop-filter: blur(26px) !important;
             border: 1px solid rgba(255, 255, 255, .15) !important;
             border-radius: 16px !important;
-            overflow: hidden !important;
+            /* overflow-y must stay auto: the widget caps this list's height and
+               relies on it scrolling through all 104 languages. A blanket
+               `overflow: hidden` clips the hover fill to the rounded corners but
+               silently kills that scroll. Only the x axis is hidden; the radius
+               still clips the fill on a scroll container. */
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            overscroll-behavior: contain !important;
             padding: 8px 8px 8px 0 !important;
             box-shadow: 0 18px 40px rgba(0, 0, 0, .35) !important;
+        }
+
+        /* Slim scrollbar so the list reads as scrollable without a chunky bar. */
+        .gt_float_switcher .gt_options::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .gt_float_switcher .gt_options::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .gt_float_switcher .gt_options::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .25);
+            border-radius: 9999px;
+        }
+
+        .gt_float_switcher .gt_options::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, .4);
         }
 
         .gt_float_switcher .gt_options a {
