@@ -566,6 +566,24 @@
             display: none !important;
         }
 
+        /* Dark panel texture. A CSS background rather than an <img>, so the plain
+           url() line comes first as the fallback and image-set() overrides it
+           where supported; browsers that do not understand image-set simply keep
+           the JPEG. background-color stays set underneath so the panel is the
+           right colour before the texture loads and wherever cover leaves an
+           edge. */
+        .panel-dark {
+            background-color: #0c0b0d;
+            background-image: url('{{ asset('temp/custom/images/services/panel-bg.jpg') }}');
+            background-image: image-set(
+                url('{{ asset('temp/custom/images/services/panel-bg.avif') }}') type('image/avif'),
+                url('{{ asset('temp/custom/images/services/panel-bg.webp') }}') type('image/webp'),
+                url('{{ asset('temp/custom/images/services/panel-bg.jpg') }}') type('image/jpeg'));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
         /* Swipe rails: keep the scroll behaviour, drop the visible bar. */
         .no-scrollbar {
             -ms-overflow-style: none;

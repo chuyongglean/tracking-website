@@ -493,7 +493,7 @@
 @endphp
 
 <div class="p-2">
-<section class="rounded-[24px] bg-[#0c0b0d] py-16 lg:py-[100px]">
+<section class="panel-dark rounded-[24px] py-16 lg:py-[100px]">
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
