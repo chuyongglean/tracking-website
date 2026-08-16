@@ -51,11 +51,13 @@
 
     <!-- Hero body, anchored to the bottom like the reference -->
     <div class="relative z-10 flex-1 flex items-end">
-        {{-- Full width inside the hero card, not a centred max-w-7xl column:
-             px-3 is the same inset the nav uses, so the headline lines up with
-             the logo above it and the glass card sits hard against the right
-             edge, as in the reference. --}}
-        <div class="w-full px-3 pb-14 lg:pb-20 pt-16">
+        {{-- Full width inside the hero card, not a centred max-w-7xl column.
+             The reference insets its hero content 24px from the card edge on
+             every side — measured as the headline's left gap and the glass
+             card's bottom gap, and the same figure as the 24px corner radius.
+             So the content sits close to the bottom border, not floating well
+             above it. Trimmed to 16px below sm where 24px eats the viewport. --}}
+        <div class="w-full px-4 sm:px-6 pb-4 sm:pb-6 pt-16">
             <div class="grid lg:grid-cols-12 gap-10 items-end">
 
                 <div class="lg:col-span-7 text-white">

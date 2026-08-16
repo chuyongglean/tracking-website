@@ -6,7 +6,9 @@
 --}}
 @php($overlay = $overlay ?? false)
 
-<div class="{{ $overlay ? 'relative z-30 px-3 pt-3' : 'sticky top-0 z-50 px-3 pt-3' }}"
+{{-- Horizontal inset matches the hero body's 24px so the logo lines up with the
+     headline beneath it; the reference uses the same figure for both. --}}
+<div class="{{ $overlay ? 'relative z-30 px-4 sm:px-6 pt-3' : 'sticky top-0 z-50 px-4 sm:px-6 pt-3' }}"
      x-data="{ open: false, services: false }">
     {{-- Full width: the logo sits hard left and the quote button hard right,
          rather than being centred inside a 1280px column. --}}
