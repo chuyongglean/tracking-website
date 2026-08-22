@@ -15,7 +15,7 @@ UPDATE settings SET
   site_name     = 'Freeway Shipments',
   site_title    = 'Freeway Shipments - Global Shipping & Tracking',
   description   = 'Freeway Shipments - global logistics, freight and shipment tracking.',
-  contact_email = 'info@freewayshipments.com',
+  contact_email = 'hello@freewayshipments.com',
   site_address  = 'https://freewayshipments.com',
   install_type  = 'Domain'
 WHERE id = 1;

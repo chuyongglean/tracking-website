@@ -4,6 +4,12 @@ Guide for deploying this site to a Spaceship (spaceship.com) shared hosting
 plan. Spaceship's web hosting uses a cPanel-style panel with File Manager,
 MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
+> **Live since 2026-08-22** at <https://freewayshipments.com> on
+> `server58.shared.spaceship.host` (`66.29.148.179`, SSH port 21098).
+> Docroot `~/freewayshipments.com/`, PHP 8.2.33 for CLI *and* web, database
+> and user both `mmycvocrmh_manik`. What follows is the recipe that produced
+> it; the notes in each step are what actually bit on this box.
+
 ## 0. Prerequisites
 
 - The client's domain connected to the hosting plan (DNS pointed at Spaceship).
@@ -124,6 +130,25 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
   and nothing issues on its own. Spaceship then provisions a Let's Encrypt cert
   and adds the HTTP→HTTPS redirect. Once that redirect exists, `curl` without
   `-L` returns 0 bytes, which looks like an outage but is not.
+  On the freewayshipments.com deploy the cert was already in place when the
+  files went up, so this needed no action - check before assuming otherwise.
+- **Test forms over HTTPS, not HTTP.** The session and XSRF cookies are set
+  `secure`, so a plain-HTTP request never sends them back and every POST comes
+  back **419 page expired**. That is not a broken CSRF setup, it is the wrong
+  scheme: the same request over `https://` succeeds.
+- **A fresh database renders a home page with holes in it.** The testimonials,
+  partner strip and FAQ sections read from tables that `migrate` leaves empty,
+  and each renders nothing at all rather than an empty frame. Seed the
+  shipped samples, then edit them in the panel:
+
+  ```bash
+  php artisan db:seed --class=SampleFaqSeeder --force
+  php artisan db:seed --class=SampleTestimonialSeeder --force
+  php artisan db:seed --class=SampleShipmentSeeder --force
+  ```
+
+  The testimonials are **placeholders with invented names** - replace them
+  with real quotes before the client's launch.
 - Visit the site: home page shows the Freeway Shipments branding.
 - Log in to the admin panel, then in **Settings**:
   - upload the logo/favicon if the client wants panel-managed images,
