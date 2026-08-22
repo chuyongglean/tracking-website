@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\ClearCacheController;
 use App\Http\Controllers\Admin\FrontendController;
 use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\Admin\HomepageContentController;
 use App\Http\Controllers\Admin\ManageAdminController;
 use App\Http\Controllers\Admin\Settings\AppSettingsController;
 use App\Http\Controllers\Admin\Settings\PaymentController;
@@ -91,6 +92,16 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
         // Settings Routes
         Route::get('dashboard/settings/app-settings', 'appsettingshow')->name('appsettingshow');
         Route::post('update-theme', 'updateTheme')->name('theme.update');
+    });
+
+    Route::controller(HomepageContentController::class)->group(function () {
+        // Home page copy and artwork. Every field is declared in
+        // config/homepage.php; the controller writes nothing that is not.
+        Route::get('dashboard/settings/home-page', 'edit')->name('homepagecontent');
+        Route::post('dashboard/settings/home-page/text', 'saveText')->name('homepagecontent.text');
+        Route::post('dashboard/settings/home-page/image', 'saveImage')->name('homepagecontent.image');
+        Route::post('dashboard/settings/home-page/alt', 'saveAlt')->name('homepagecontent.alt');
+        Route::post('dashboard/settings/home-page/reset', 'reset')->name('homepagecontent.reset');
     });
 
     Route::controller(PaymentController::class)->group(function () {

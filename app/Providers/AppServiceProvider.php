@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use League\Flysystem\Filesystem;
 use League\Flysystem\Sftp\SftpAdapter;
+use App\Support\HomepageContent;
 use Illuminate\Support\Facades\View;
 use App\Models\Settings;
 use App\Models\SettingsCont;
@@ -23,7 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        // One instance per request, so the home page's copy and artwork are
+        // read from the two tables once however many views ask for them.
+        $this->app->singleton(HomepageContent::class);
     }
 
     /**
@@ -38,6 +41,10 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Paginator::useBootstrap();
+
+        // Editable home page content. Nothing is queried until a view actually
+        // asks for a field, so sharing it with every view costs nothing.
+        View::share('hp', $this->app->make(HomepageContent::class));
 
         // Sharing settings with all view
         try {

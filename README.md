@@ -36,6 +36,21 @@ Admin > Settings). Logos and favicons live in `temp/custom/images/`
 The favicons and `logo.png` are rasterised from the two SVGs - regenerate them
 with `pwsh tools/build_brand_images.ps1` after editing either wordmark.
 
+## Home page content
+
+Every picture and every piece of copy on the home page is editable at
+**Admin > Settings > Home Page**. The fields are declared once in
+[config/homepage.php](config/homepage.php); the page reads them through
+`App\Support\HomepageContent` (shared with all views as `$hp`) and the admin
+form is generated from the same list, so making something else editable is one
+entry in that file.
+
+Nothing is written to the database until an admin changes something: the
+`default` in the registry is what the page renders, uploads land in
+`storage/app/public/homepage/`, and Reset deletes the override row rather than
+writing the original back. Testimonials, FAQs and the terms/privacy text stay
+where they were, under Admin > Settings > Front Page Content.
+
 ## Deployment
 
 See [DEPLOY-SPACESHIP.md](DEPLOY-SPACESHIP.md) for the step-by-step Spaceship

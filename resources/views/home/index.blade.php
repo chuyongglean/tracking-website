@@ -2,8 +2,6 @@
 
 @section('title', $settings->site_title)
 
-@inject('content', 'App\Http\Controllers\FrontController')
-
 {{-- The hero renders the nav inside its own rounded container. --}}
 @section('own_header', 'hero')
 
@@ -30,11 +28,16 @@
              nothing at all on Safari < 16.
              <picture> is display:inline with no intrinsic box, so it carries the
              positioning and gives the child's h-full something to measure. --}}
+        {{-- $hp is the home page's editable content: the bundled art above until
+             an admin uploads a replacement at Settings > Home page, in which case
+             there is a single uploaded format and no <source> at all. --}}
+        @php $hero = $hp->image('hero.image'); @endphp
         <picture class="absolute inset-0 block">
-            <source srcset="{{ asset('temp/custom/images/hero/motion-2.avif') }}" type="image/avif">
-            <source srcset="{{ asset('temp/custom/images/hero/motion-2.webp') }}" type="image/webp">
-            <img src="{{ asset('temp/custom/images/hero/motion-2.jpg') }}"
-                 alt="A Freeway Shipments freight container being lifted by a crane"
+            @foreach ($hero['sources'] as $type => $url)
+                <source srcset="{{ $url }}" type="{{ $type }}">
+            @endforeach
+            <img src="{{ $hero['src'] }}"
+                 alt="{{ $hero['alt'] }}"
                  class="w-full h-full object-cover"
                  fetchpriority="high" decoding="async">
         </picture>
@@ -68,8 +71,8 @@
                          h2 below: lg:text-6xl carries line-height:1 in a media
                          query that would otherwise win over a bare leading-*. --}}
                     <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.1] sm:leading-[1.1] lg:leading-[1.1] xl:leading-[1.1] tracking-[-0.06em] mb-8">
-                        Ready to see where<br>
-                        your cargo is <span class="text-accent-400">right now?</span>
+                        {!! $hp->lines('hero.heading') !!}
+                        <span class="text-accent-400">{{ $hp->text('hero.heading_highlight') }}</span>
                     </h1>
 
                     <!-- Primary action -->
@@ -89,14 +92,14 @@
                                 <i class="fas fa-box absolute left-5 top-1/2 -translate-y-1/2 text-white/50 text-sm"></i>
                                 <input type="text"
                                        name="trackingnumber"
-                                       placeholder="Enter your tracking number"
+                                       placeholder="{{ $hp->text('hero.placeholder') }}"
                                        aria-label="Tracking number"
                                        class="w-full bg-transparent pl-12 pr-4 py-3 text-base text-white placeholder-white/60 border-0 focus:ring-0 focus:outline-none"
                                        required>
                             </div>
                             <button type="submit"
                                     class="group inline-flex items-center justify-center gap-3 rounded-lg bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition whitespace-nowrap">
-                                Track it
+                                {{ $hp->text('hero.button') }}
                                 <span class="flex h-8 w-8 items-center justify-center rounded-md bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
                                     <i class="fas fa-arrow-right text-xs"></i>
                                 </span>
@@ -105,9 +108,12 @@
                     </form>
 
                     <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-white/70">
-                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> No account needed</span>
-                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> Live map and timeline</span>
-                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> Email updates at every step</span>
+                        @foreach (['hero.bullet_1', 'hero.bullet_2', 'hero.bullet_3'] as $tick)
+                            {{-- An empty tick is how an admin drops one of the three --}}
+                            @if ($hp->text($tick) !== '')
+                                <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> {{ $hp->text($tick) }}</span>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
 
@@ -126,17 +132,17 @@
                                 {{-- The reference shows a slide counter here because its hero
                                      rotates through three stills. This hero is a single image,
                                      so a counter would be decoration pretending to be state. --}}
-                                <p class="font-heading text-2xl font-medium text-white leading-snug">See how we move it</p>
+                                <p class="font-heading text-2xl font-medium text-white leading-snug">{{ $hp->text('hero.card_title') }}</p>
 
                                 <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-400">
-                                    Our services
+                                    {{ $hp->text('hero.card_link') }}
                                     <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
                                 </span>
                             </div>
 
                             <span class="relative shrink-0 w-[197px] rounded-xl overflow-hidden ring-1 ring-white/25">
                                 <span class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                                      style="background-image: url('{{ asset('temp/custom/images/slider/trucks.jpg') }}');"></span>
+                                      style="background-image: url('{{ $hp->image('hero.card_image')['src'] }}');"></span>
                                 <span class="absolute inset-0 bg-primary-900/25"></span>
                                 <span class="absolute inset-0 flex items-center justify-center">
                                     <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 backdrop-blur text-primary-900 shadow-lg transition group-hover:scale-110 group-hover:bg-white">
@@ -167,7 +173,7 @@
                  the lighter orange lands near 2.2:1; on accent-600 it clears AA.
                  accent-600 (#ea580c) is also all but identical to the
                  reference's own #f53c07. --}}
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Stats</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('stats.eyebrow') }}</span>
 
             {{-- Reference h2: 48px / weight 400 / -2px tracking. -2px at 48px is
                  -0.042em, which holds the ratio as the size steps down. --}}
@@ -176,8 +182,9 @@
                  queries that outrank a bare leading-* utility. Without the
                  lg: copy this renders at 1.0 instead of 1.16. --}}
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
-                Tailored solutions for your<br class="hidden sm:block">
-                business requirements
+                {{-- The break is a phone's enemy here: at that width the heading
+                     already wraps, so it only takes effect from sm up. --}}
+                {!! $hp->lines('stats.heading', 'hidden sm:block') !!}
             </h2>
         </div>
 
@@ -186,12 +193,27 @@
             <div class="hidden md:block absolute top-0 left-[12.5%] right-[12.5%] border-t border-gray-200"></div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-14">
-                @foreach ([
-                    ['icon' => 'fa-truck-fast',   'value' => 32,   'suffix' => 'k', 'dec' => 0, 'label' => 'Deliveries'],
-                    ['icon' => 'fa-star',         'value' => 2.8,  'suffix' => 'k', 'dec' => 1, 'label' => 'Reviews'],
-                    ['icon' => 'fa-face-smile',   'value' => 1245, 'suffix' => '',  'dec' => 0, 'label' => 'Happy clients'],
-                    ['icon' => 'fa-globe',        'value' => 120,  'suffix' => '',  'dec' => 0, 'label' => 'Countries served'],
-                ] as $stat)
+                @php
+                    // Editable at Settings > Home page. The decimal places are read
+                    // off the number itself, so 2.8 counts up to one place and 32 to
+                    // none, with no second field to keep in step. Anything that is
+                    // not a digit is stripped: the counter is driven by JS and a
+                    // stray character would leave it stuck at zero.
+                    $stats = [];
+                    foreach (range(1, 4) as $n) {
+                        $clean = preg_replace('/[^0-9.]/', '', $hp->text("stats.$n.value"));
+                        $dot = strpos($clean, '.');
+
+                        $stats[] = [
+                            'icon'   => $hp->text("stats.$n.icon"),
+                            'value'  => (float) $clean,
+                            'suffix' => $hp->text("stats.$n.suffix"),
+                            'dec'    => $dot === false ? 0 : min(2, strlen(substr($clean, $dot + 1))),
+                            'label'  => $hp->text("stats.$n.label"),
+                        ];
+                    }
+                @endphp
+                @foreach ($stats as $stat)
                     <div class="relative flex flex-col items-center text-center">
                         {{-- Drop line from the rail to the badge --}}
                         <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
@@ -207,7 +229,10 @@
                              off (or before Alpine hydrates) the real figure shows
                              rather than a zero. --}}
                         <p class="mt-6 font-heading text-4xl lg:text-[60px] font-light leading-none text-gray-900 tabular-nums"
-                           x-data="counter({{ $stat['value'] }}, '{{ $stat['suffix'] }}', {{ $stat['dec'] }})"
+                           {{-- json_encode, not a quoted string: the suffix is admin
+                                supplied and an apostrophe in it would end the JS
+                                literal and break the counter. --}}
+                           x-data="counter({{ $stat['value'] }}, {{ json_encode($stat['suffix']) }}, {{ $stat['dec'] }})"
                            x-text="display">{{ number_format($stat['value'], $stat['dec'], '.', '') }}{{ $stat['suffix'] }}</p>
                         <p class="mt-2 text-base text-gray-900">{{ $stat['label'] }}</p>
                     </div>
@@ -229,10 +254,10 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Why Choose Us</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('why.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
-                All set for seamless transportation
+                {!! $hp->lines('why.heading') !!}
             </h2>
         </div>
 
@@ -255,26 +280,19 @@
                     lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible"
              x-data="{ active: 0 }">
 
-            @foreach ([
-                [
-                    'file'  => 'freight-sea',
-                    'alt'   => 'A loaded container ship under way at sea',
-                    'title' => 'Ocean freight in motion',
-                    'body'  => 'Container shipping carries the bulk of what we move. We arrange space on major lanes, take care of the paperwork, and keep every container trackable from the port of loading through to the final door.',
-                ],
-                [
-                    'file'  => 'freight-road',
-                    'alt'   => 'A Freeway Shipments truck under way on the motorway',
-                    'title' => 'Road freight, door to door',
-                    'body'  => 'Once a container clears the port our road network takes over, from scheduled line hauls to the final mile, with the same tracking number following the shipment the whole way.',
-                ],
-                [
-                    'file'  => 'freight-team',
-                    'alt'   => 'A driver in a hi-vis vest stepping into a delivery van',
-                    'title' => 'The people behind every delivery',
-                    'body'  => 'Planners, drivers and customs staff who know your account. One point of contact from booking through to proof of delivery, and a real person to talk to when plans change.',
-                ],
-            ] as $i => $card)
+            @php
+                // Picture, heading and text of each card are editable at
+                // Settings > Home page.
+                $cards = [];
+                foreach (range(1, 3) as $n) {
+                    $cards[] = [
+                        'image' => $hp->image("why.$n.image"),
+                        'title' => $hp->text("why.$n.title"),
+                        'body'  => $hp->text("why.$n.body"),
+                    ];
+                }
+            @endphp
+            @foreach ($cards as $i => $card)
                 {{-- tabindex + focusin so this is reachable without a mouse; a
                      hover-only control is invisible to keyboard users. --}}
                 {{-- Carousel slide below lg (fixed basis, snaps), accordion panel
@@ -290,10 +308,11 @@
                          @focusin="active = {{ $i }}">
 
                     <picture class="absolute inset-0 block -z-10">
-                        <source srcset="{{ asset('temp/custom/images/feature/'.$card['file'].'.avif') }}" type="image/avif">
-                        <source srcset="{{ asset('temp/custom/images/feature/'.$card['file'].'.webp') }}" type="image/webp">
-                        <img src="{{ asset('temp/custom/images/feature/'.$card['file'].'.jpg') }}"
-                             alt="{{ $card['alt'] }}"
+                        @foreach ($card['image']['sources'] as $type => $url)
+                            <source srcset="{{ $url }}" type="{{ $type }}">
+                        @endforeach
+                        <img src="{{ $card['image']['src'] }}"
+                             alt="{{ $card['image']['alt'] }}"
                              class="w-full h-full object-cover" loading="lazy" decoding="async">
                     </picture>
 
@@ -332,7 +351,7 @@
     $legs = ($sampleLegs ?? collect())->values();
 
     $routeFrom = $sampleShipment->take_off_point    ?? 'Hong Kong';
-    $routeTo   = $sampleShipment->final_destination ?? 'Los Angeles';
+    $routeTo   = $sampleShipment->final_destination ?? $hp->text('transport.to_value');
     $routeRef  = $sampleShipment->trackingnumber    ?? 'FS-SAMPLE-88729534';
 
     if ($legs->isEmpty()) {
@@ -348,15 +367,14 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Transportation</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('transport.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
-                From Us to Receiver
+                {!! $hp->lines('transport.heading') !!}
             </h2>
 
             <p class="mt-4 mx-auto max-w-[560px] text-base font-light leading-relaxed text-gray-900">
-                Book it, hand it over, and follow it the whole way. One tracking number
-                covers every leg, from the first pickup to the final signature.
+                {!! $hp->lines('transport.body') !!}
             </p>
         </div>
 
@@ -398,7 +416,10 @@
                 {{-- The origin side names the coverage rather than one city: the arc
                      is the general promise, and the card underneath is one worked
                      example of it. --}}
-                @foreach ([['From Us', 'USA, UK, AUS, GLOBAL'], ['To Receiver', $routeTo]] as [$leg, $city])
+                @foreach ([
+                    [$hp->text('transport.from_label'), $hp->text('transport.from_value')],
+                    [$hp->text('transport.to_label'), $routeTo],
+                ] as [$leg, $city])
                     <div class="text-center">
                         <span class="inline-block rounded-full bg-[#111111] px-3.5 py-1 text-sm sm:text-base font-medium text-white whitespace-nowrap">{{ $leg }}</span>
                         <p class="mt-3 font-heading text-xl sm:text-2xl font-light text-gray-900">{{ $city }}</p>
@@ -459,11 +480,13 @@
                  Alpha has to survive, so the fallback is PNG: a JPEG would paint a
                  white box over the yellow. --}}
             <div class="relative mt-8 lg:mt-0">
+                @php $hoist = $hp->image('transport.image'); @endphp
                 <picture class="pointer-events-none block select-none lg:absolute lg:left-0 lg:top-[-40px] lg:w-[calc(100%+72px)]">
-                    <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
-                    <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
-                    <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}"
-                         alt="A Freeway Shipments container being hoisted by crane"
+                    @foreach ($hoist['sources'] as $type => $url)
+                        <source srcset="{{ $url }}" type="{{ $type }}">
+                    @endforeach
+                    <img src="{{ $hoist['src'] }}"
+                         alt="{{ $hoist['alt'] }}"
                          class="h-auto w-full" loading="lazy" decoding="async">
                 </picture>
             </div>
@@ -478,17 +501,16 @@
      services/air.{avif,webp,jpg} and services/rail.{avif,webp,jpg} in and they
      appear with no further change. --}}
 @php
-    $services = [
-        ['n' => '01', 'file' => 'air',       'title' => 'Air cargo',          'alt' => 'Palletised freight being loaded into a cargo aircraft'],
-        ['n' => '02', 'file' => 'ocean',     'title' => 'Ocean cargo',        'alt' => 'A container ship under way at sea'],
-        ['n' => '03', 'file' => 'container', 'title' => 'Container cargo',    'alt' => 'A haulage truck carrying a container'],
-        ['n' => '04', 'file' => 'rail',      'title' => 'Rail transport',     'alt' => 'A locomotive hauling tank wagons through a rail yard'],
-        ['n' => '05', 'file' => 'lastmile',  'title' => 'Last mile delivery', 'alt' => 'Two couriers checking a parcel against a delivery list'],
-    ];
-
-    // Resolved once here rather than per format inside the loop.
-    foreach ($services as $i => $s) {
-        $services[$i]['has'] = is_file(base_path('temp/custom/images/services/' . $s['file'] . '.jpg'));
+    // Number, name and photograph of each card are editable at
+    // Settings > Home page. Resolved once here rather than inside the loop,
+    // which renders the whole set twice to make the marquee seamless.
+    $services = [];
+    foreach (range(1, 5) as $n) {
+        $services[] = [
+            'n'     => $hp->text("services.$n.number"),
+            'title' => $hp->text("services.$n.title"),
+            'image' => $hp->image("services.$n.image"),
+        ];
     }
 @endphp
 
@@ -497,12 +519,12 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Services</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('services.eyebrow') }}</span>
 
             {{-- White here, unlike the other section headings: this panel is
                  near-black. --}}
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[760px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-white">
-                Freight solutions for your business
+                {!! $hp->lines('services.heading') !!}
             </h2>
         </div>
 
@@ -538,12 +560,13 @@
                                     basis-[78%] sm:basis-[46%] lg:basis-[calc((100%-3rem)/4)]
                                     aspect-[336/400] bg-[#1b1a1d]">
 
-                        @if ($service['has'])
+                        @if ($service['image']['exists'])
                             <picture class="absolute inset-0 block">
-                                <source srcset="{{ asset('temp/custom/images/services/'.$service['file'].'.avif') }}" type="image/avif">
-                                <source srcset="{{ asset('temp/custom/images/services/'.$service['file'].'.webp') }}" type="image/webp">
-                                <img src="{{ asset('temp/custom/images/services/'.$service['file'].'.jpg') }}"
-                                     alt="{{ $service['alt'] }}"
+                                @foreach ($service['image']['sources'] as $type => $url)
+                                    <source srcset="{{ $url }}" type="{{ $type }}">
+                                @endforeach
+                                <img src="{{ $service['image']['src'] }}"
+                                     alt="{{ $service['image']['alt'] }}"
                                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                      loading="lazy" decoding="async">
                             </picture>
@@ -686,10 +709,10 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Testimonial</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('testimonials.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
-                Customer testimonials for logistics services
+                {!! $hp->lines('testimonials.heading') !!}
             </h2>
         </div>
 
@@ -698,13 +721,16 @@
             {{-- Dotted map, decorative only. The source is a 934KB SVG of
                  individual dots, so it ships rasterised: 71KB avif with alpha,
                  which keeps the white section showing through. --}}
-            {{-- The ?v is a cache-buster: the map has been re-encoded in place
-                 several times under the same filename, so without it a browser
-                 happily keeps serving the older, fainter raster from cache. --}}
+            {{-- The ?v every one of these URLs carries is the file's own
+                 modification time, added by the resolver: the map has been
+                 re-encoded in place several times under the same filename, and
+                 without it a browser keeps serving the older, fainter raster. --}}
+            @php $worldmap = $hp->image('testimonials.map'); @endphp
             <picture class="pointer-events-none absolute inset-x-0 top-0 hidden select-none sm:block" aria-hidden="true">
-                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.avif') }}?v=4" type="image/avif">
-                <source srcset="{{ asset('temp/custom/images/testimonials/worldmap.webp') }}?v=4" type="image/webp">
-                <img src="{{ asset('temp/custom/images/testimonials/worldmap.png') }}?v=4" alt=""
+                @foreach ($worldmap['sources'] as $type => $url)
+                    <source srcset="{{ $url }}" type="{{ $type }}">
+                @endforeach
+                <img src="{{ $worldmap['src'] }}" alt=""
                      class="w-full" loading="lazy" decoding="async">
             </picture>
 
@@ -813,18 +839,22 @@
 
         {{-- Partner strip --}}
         <div class="mt-16 text-center">
-            <p class="font-heading text-xl text-gray-900">Partners of world leading companies</p>
+            <p class="font-heading text-xl text-gray-900">{{ $hp->text('partners.heading') }}</p>
 
             {{-- Slow leftward marquee. Masked at both edges so logos fade in and
                  out rather than being chopped off at the container border. --}}
             @php
-                $partners = [
-                    ['file' => 'fedex',          'name' => 'FedEx'],
-                    ['file' => 'usps',           'name' => 'United States Postal Service'],
-                    ['file' => 'tnt',            'name' => 'TNT'],
-                    ['file' => 'bring',          'name' => 'Bring'],
-                    ['file' => 'singapore-post', 'name' => 'Singapore Post'],
-                ];
+                // Each logo is a slot at Settings > Home page; the company name
+                // is that slot's description, which is also its alt text. A slot
+                // with no artwork is skipped rather than left as a gap in the
+                // strip, so a site with three partners shows three.
+                $partners = [];
+                foreach (range(1, 5) as $n) {
+                    $logo = $hp->image("partners.$n.image");
+                    if ($logo['exists']) {
+                        $partners[] = $logo;
+                    }
+                }
             @endphp
 
             <div class="partner-marquee mt-8 overflow-hidden"
@@ -839,8 +869,8 @@
                         @foreach ($partners as $partner)
                             {{-- Greyed back so the strip reads as one row rather
                                  than five competing brand colours. --}}
-                            <img src="{{ asset('temp/custom/images/partners/'.$partner['file'].'.svg') }}"
-                                 @if ($isDuplicate) alt="" aria-hidden="true" @else alt="{{ $partner['name'] }}" @endif
+                            <img src="{{ $partner['src'] }}"
+                                 @if ($isDuplicate) alt="" aria-hidden="true" @else alt="{{ $partner['alt'] }}" @endif
                                  class="h-9 w-auto shrink-0 opacity-60 grayscale transition duration-300 hover:opacity-90 sm:h-11"
                                  loading="lazy" decoding="async">
                         @endforeach
@@ -868,10 +898,10 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">Faqs</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('faq.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[420px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
-                Questions?<br>Glad you asked
+                {!! $hp->lines('faq.heading') !!}
             </h2>
         </div>
 
@@ -907,12 +937,11 @@
     <div class="relative z-10 max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div class="max-w-[620px]">
             <h2 data-reveal="0" class="font-heading text-4xl sm:text-5xl lg:text-[64px] font-light leading-[1.12] sm:leading-[1.12] lg:leading-[1.12] tracking-[-0.045em] text-white">
-                Ready to ship with confidence?
+                {!! $hp->lines('cta.heading') !!}
             </h2>
 
             <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-white/75">
-                Tell us what you are shipping and we will come back with a quote,
-                or drop a tracking number in and follow your cargo right now.
+                {!! $hp->lines('cta.body') !!}
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -920,7 +949,7 @@
                      block, both 8px radius, abutting. --}}
                 <a href="{{ url('/request-quote') }}"
                    class="group inline-flex items-stretch h-[46px] text-sm font-bold text-primary-900">
-                    <span class="flex items-center rounded-lg bg-accent-400 group-hover:bg-accent-300 px-5 transition">Get a quote</span>
+                    <span class="flex items-center rounded-lg bg-accent-400 group-hover:bg-accent-300 px-5 transition">{{ $hp->text('cta.button_primary') }}</span>
                     <span class="flex w-[46px] shrink-0 items-center justify-center rounded-lg bg-accent-400 group-hover:bg-accent-300 transition">
                         <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>
                     </span>
@@ -928,7 +957,7 @@
 
                 <a href="{{ url('/order') }}"
                    class="inline-flex h-[46px] items-center rounded-lg px-5 text-sm font-bold text-white ring-1 ring-inset ring-white/30 transition hover:bg-white/10">
-                    Track shipment
+                    {{ $hp->text('cta.button_secondary') }}
                 </a>
             </div>
         </div>
@@ -939,10 +968,12 @@
          as coming straight off the panel's top border, the same treatment as the
          shipment card. Hidden below lg where it would sit behind the copy. Alpha
          survives via the PNG fallback. --}}
+    @php $ctaArt = $hp->image('cta.image'); @endphp
     <picture class="pointer-events-none absolute -right-24 top-0 hidden w-[720px] select-none lg:block xl:w-[820px]" aria-hidden="true">
-        <source srcset="{{ asset('temp/custom/images/feature/container-hoist.avif') }}" type="image/avif">
-        <source srcset="{{ asset('temp/custom/images/feature/container-hoist.webp') }}" type="image/webp">
-        <img src="{{ asset('temp/custom/images/feature/container-hoist.png') }}" alt=""
+        @foreach ($ctaArt['sources'] as $type => $url)
+            <source srcset="{{ $url }}" type="{{ $type }}">
+        @endforeach
+        <img src="{{ $ctaArt['src'] }}" alt=""
              class="h-auto w-full" loading="lazy" decoding="async">
     </picture>
 </section>

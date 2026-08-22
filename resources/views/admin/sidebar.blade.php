@@ -61,7 +61,7 @@
                     </li>
 
                     <li
-                        class="nav-item {{ request()->routeIs('appsettingshow') ? 'active' : '' }} {{ request()->routeIs('termspolicy') ? 'active' : '' }} {{ request()->routeIs('paymentview') ? 'active' : '' }} {{ request()->routeIs('frontpage') ? 'active' : '' }} {{ request()->routeIs('editpaymethod') ? 'active' : '' }}">
+                        class="nav-item {{ request()->routeIs('appsettingshow') ? 'active' : '' }} {{ request()->routeIs('termspolicy') ? 'active' : '' }} {{ request()->routeIs('paymentview') ? 'active' : '' }} {{ request()->routeIs('frontpage') ? 'active' : '' }} {{ request()->routeIs('homepagecontent') ? 'active' : '' }} {{ request()->routeIs('editpaymethod') ? 'active' : '' }}">
                         <a data-toggle="collapse" href="#settings">
                             <i class="fa fa-cog"></i>
                             <p>Settings</p>
@@ -82,6 +82,11 @@
                                 <li>
                                     <a href="{{ route('frontpage') }}">
                                         <span class="sub-item">Front Page Content</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('homepagecontent') }}">
+                                        <span class="sub-item">Home Page</span>
                                     </a>
                                 </li>
                                 <li>
