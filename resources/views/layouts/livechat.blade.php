@@ -24,10 +24,18 @@
 
 {{-- Paste Your  Live chart code  From Down Here --}}
 
-{{-- Chatway live chat: create a widget for THIS site at chatway.app and put its
-     ID below, then remove the surrounding comment markers. Do not reuse another
-     client's widget ID - their conversations would land in that inbox. --}}
-{{-- <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=WIDGET-ID-HERE"></script> --}}
+{{-- Chatway live chat. This widget ID belongs to Freeway Shipments; a new
+     client branch must create its own at chatway.app, because reusing this one
+     would drop their visitors' conversations into this client's inbox.
+
+     base.blade.php includes this file, and the admin panel extends a different
+     layout, so the widget renders on the public pages only.
+
+     Do not try to confirm it with headless Chrome: Chatway paints nothing under
+     a HeadlessChrome user agent, and under a spoofed one it loads its DOM but
+     keeps .disable--widget (display:none). That is its own bot handling, not a
+     broken install. Check the tag is in the HTML, then look in a real browser. --}}
+<script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=r63hdNxHjMm5"></script>
 
 {{-- End livechat code  --}}
 
