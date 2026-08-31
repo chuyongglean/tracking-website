@@ -1,4 +1,4 @@
-# Builds dist/freewayshipments-deploy.zip: a clean export of the current branch
+# Builds dist/shipfreeway-deploy.zip: a clean export of the current branch
 # with production vendor/ included, ready to upload to Spaceship hosting.
 # Run from the repo root:  pwsh tools/build_deploy_package.ps1
 
@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $repo  = (git rev-parse --show-toplevel)
 $dist  = Join-Path $repo 'dist'
 $stage = Join-Path $dist 'build'
-$zip   = Join-Path $dist 'freewayshipments-deploy.zip'
+$zip   = Join-Path $dist 'shipfreeway-deploy.zip'
 
 if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force $stage | Out-Null

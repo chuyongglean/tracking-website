@@ -16,7 +16,11 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('adminlogin')->group(function () {
     Route::controller(LoginController::class)->group(function () {
         Route::get('motioncodes', 'showLoginForm')->name('adminloginform')->middleware('adminguest');
-        Route::post('login', 'adminlogin')->name('adminlogin');
+        // The admin address is the site's public contact address, so the
+        // username is not a secret and this POST is the whole lock. Throttled
+        // per IP: five tries a minute is generous for a person typing and
+        // useless for a bot working a wordlist.
+        Route::post('login', 'adminlogin')->name('adminlogin')->middleware('throttle:5,1');
         Route::post('logout', 'adminlogout')->name('adminlogout');
         Route::get('dashboard', 'validate_admin')->name('validate_admin');
         // NB: there used to be a second, unnamed GET 'validate_admin' here that
@@ -30,14 +34,16 @@ Route::prefix('adminlogin')->group(function () {
 Route::controller(TwoFactorController::class)->group(function () {
     // Two Factor controller for Admin.
     Route::get('admin/2fa', 'showTwoFactorForm')->name('2fa');
-    Route::post('admin/twofa', 'verifyTwoFactor')->name('twofalogin');
+    Route::post('admin/twofa', 'verifyTwoFactor')->name('twofalogin')->middleware('throttle:5,1');
 });
 
 Route::controller(ForgotPasswordController::class)->group(function () {
     Route::get('admin/forgot-password', 'forgotPassword')->name('admin.forgetpassword');
-    Route::post('admin/send-request', 'sendPasswordRequest')->name('sendpasswordrequest');
+    // Sends mail to an address the caller supplies, so an unthrottled POST is
+    // both an account-enumeration oracle and a way to bomb the inbox.
+    Route::post('admin/send-request', 'sendPasswordRequest')->name('sendpasswordrequest')->middleware('throttle:3,1');
     Route::get('/admin/reset-password/{email}', 'resetPassword')->name('resetview');
-    Route::post('/reset-password-admin', 'validateResetPasswordToken')->name('restpass');
+    Route::post('/reset-password-admin', 'validateResetPasswordToken')->name('restpass')->middleware('throttle:5,1');
 });
 
 Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {

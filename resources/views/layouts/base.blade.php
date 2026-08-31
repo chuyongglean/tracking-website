@@ -385,20 +385,20 @@
                             800: '#1e40af',
                             900: '#172554',
                         },
-                        // Brand orange for calls to action and highlights.
+                        // Brand green for calls to action and highlights.
                         // Still pair with dark blue text, never white: 400/500
                         // clear 4.5:1 against primary-900 but not against white.
                         accent: {
-                            50: '#fff7ed',
-                            100: '#ffedd5',
-                            200: '#fed7aa',
-                            300: '#fdba74',
-                            400: '#fb923c',
-                            500: '#f97316',
-                            600: '#ea580c',
-                            700: '#c2410c',
-                            800: '#9a3412',
-                            900: '#7c2d12',
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
                         },
                         secondary: {
                             50: '#f8fafc',
@@ -701,7 +701,7 @@
         }
 
         [data-steps] > li.is-active [data-step-marker] {
-            background-color: #ea580c;
+            background-color: #059669;
             color: #ffffff;
             transform: scale(1.08);
         }
@@ -750,7 +750,7 @@
             width: 14px;
             height: 14px;
             border-radius: 9999px;
-            background-color: #f97316;
+            background-color: #10b981;
             /* The universal `* { transition: all .3s }` above would otherwise
                fight the keyframe on transform/opacity. */
             transition: none;

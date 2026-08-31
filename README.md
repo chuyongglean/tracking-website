@@ -1,8 +1,8 @@
-# Freeway Shipments
+# ShipFreeway
 
-Laravel-based shipment tracking site branded for **Freeway Shipments**
+Laravel-based shipment tracking site branded for **ShipFreeway**
 (client deployment on Spaceship hosting, domain
-`freewayshipments.com`). Visitors track shipments by tracking number;
+`shipfreeway.com`). Visitors track shipments by tracking number;
 admins manage shipments, statuses and site content from the admin panel.
 
 ## Stack
@@ -31,7 +31,7 @@ Admin panel: `/adminlogin/motioncodes`
 Site name, title and contact details live in the `settings` DB row (editable in
 Admin > Settings). Logos and favicons live in `temp/custom/images/`
 (`logo.svg`, `logo-light.svg`, `favicon.png`). Production branding values:
-[update/freewayshipments_branding.sql](update/freewayshipments_branding.sql).
+[update/shipfreeway_branding.sql](update/shipfreeway_branding.sql).
 
 The favicons and `logo.png` are rasterised from the two SVGs - regenerate them
 with `pwsh tools/build_brand_images.ps1` after editing either wordmark.

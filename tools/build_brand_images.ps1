@@ -36,19 +36,17 @@ function Invoke-Shot([string]$Html, [int]$W, [int]$H, [string]$Out, [switch]$Tra
     if (-not (Test-Path $Out)) { throw "Chrome produced no screenshot for $Out" }
 }
 
-# --- favicon badge -----------------------------------------------------------
-# Orange badge carrying the brand accent, with a white "Freeway" initial and a
-# navy "Shipments" initial. The badge is the orange one rather than the navy one
-# The badge is gone: the mark now sits on transparency so it takes the colour of
-# whatever tab strip or panel it lands on.
+# --- favicon mark ------------------------------------------------------------
+# An "SF" monogram on transparency, so the mark takes the colour of whatever tab
+# strip or panel it lands on rather than carrying its own badge.
 #
-# That forces the fill colour. The old mark was white "F" + navy "S" on orange,
-# and neither of those survives on transparency — white disappears on a light
-# tab strip, navy on a dark one. Solid brand orange is the one fill that holds
-# against both, so the two-tone split is dropped rather than made illegible.
-# 16px is the size that actually matters here, and the split was invisible at
-# that size anyway. Glyphs are set larger than before because there is no longer
-# a badge for them to sit inside.
+# Transparency forces a single fill. A two-tone split (one glyph white, one navy)
+# does not survive it: white disappears on a light tab strip and navy on a dark
+# one. Brand green at accent-600 is the one fill that holds against both, at
+# roughly 3.8:1 on white and 4.3:1 on a dark strip, so the split is dropped
+# rather than made illegible. It was invisible at 16px anyway, which is the size
+# that actually matters here. The glyphs are set large because there is no badge
+# for them to sit inside.
 $badge = @'
 <!doctype html><meta charset="utf-8">
 <style>
@@ -56,9 +54,9 @@ $badge = @'
   .b{width:512px;height:512px;display:flex;align-items:center;justify-content:center}
   .m{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;
      font-style:italic;font-size:340px;letter-spacing:-18px;line-height:1;
-     transform:translateY(-10px);color:#f97316}
+     transform:translateY(-10px);color:#059669}
 </style>
-<div class="b"><div class="m"><span>F</span><span>S</span></div></div>
+<div class="b"><div class="m"><span>S</span><span>F</span></div></div>
 '@
 $faviconPng = Join-Path $img 'favicon.png'
 Invoke-Shot -Html $badge -W 512 -H 512 -Out $faviconPng -Transparent

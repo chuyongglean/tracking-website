@@ -43,7 +43,7 @@ return [
                     'default' => 'temp/custom/images/hero/motion-2',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A Freeway Shipments freight container being lifted by a crane',
+                    'alt'     => 'A ShipFreeway freight container being lifted by a crane',
                 ],
                 'hero.heading' => [
                     'type'    => 'textarea',
@@ -244,7 +244,7 @@ return [
                     'default' => 'temp/custom/images/feature/freight-road',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A Freeway Shipments truck under way on the motorway',
+                    'alt'     => 'A ShipFreeway truck under way on the motorway',
                 ],
                 'why.2.title' => [
                     'type'    => 'text',
@@ -324,7 +324,7 @@ return [
                     'default' => 'temp/custom/images/feature/container-hoist',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'png',
-                    'alt'     => 'A Freeway Shipments container being hoisted by crane',
+                    'alt'     => 'A ShipFreeway container being hoisted by crane',
                 ],
             ],
         ],

@@ -1,20 +1,24 @@
-# Deploying Freeway Shipments to Spaceship hosting
+# Deploying ShipFreeway to Spaceship hosting
 
 Guide for deploying this site to a Spaceship (spaceship.com) shared hosting
 plan. Spaceship's web hosting uses a cPanel-style panel with File Manager,
 MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
-> **Live since 2026-08-22** at <https://freewayshipments.com> on
-> `server58.shared.spaceship.host` (`66.29.148.179`, SSH port 21098).
-> Docroot `~/freewayshipments.com/`, PHP 8.2.33 for CLI *and* web, database
-> and user both `mmycvocrmh_manik`. What follows is the recipe that produced
+> **Live since 2026-08-31** at <https://shipfreeway.com> on
+> `server1.shared.spaceship.host` (`66.29.148.7`, SSH port 21098).
+> Docroot `~/shipfreeway.com/`, PHP 8.2.33 for CLI *and* web, database
+> and user both `ofvlsfsbdu_lee`. What follows is the recipe that produced
 > it; the notes in each step are what actually bit on this box.
+>
+> SSL was already issued when the files went up, so HTTP already 301s to
+> HTTPS. `curl` without `-L` therefore returns 0 bytes here, which reads as
+> "the site is down". It is not: use `-L` or check `%{http_code}`.
 
 ## 0. Prerequisites
 
 - The client's domain connected to the hosting plan (DNS pointed at Spaceship).
 - PHP **8.1 or higher** selected for the domain (PHP Selector / MultiPHP).
-- The deploy package `freewayshipments-deploy.zip` (built from this branch with
+- The deploy package `shipfreeway-deploy.zip` (built from this branch with
   `vendor/` included - see "Building the package" below), or this repo cloned
   via Terminal + `composer install --no-dev`.
 
@@ -30,7 +34,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
    curl -s https://<domain>/__probe.txt      # should print "hi"
    ```
 
-2. Upload `freewayshipments-deploy.zip` and **Extract** it there.
+2. Upload `shipfreeway-deploy.zip` and **Extract** it there.
 3. Delete the zip and the probe file after extraction.
 
 > The app serves from the project root via `index.php` / `.htaccess` (no
@@ -48,7 +52,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 1. In File Manager, copy `.env.spaceship` to `.env`.
 2. Fill in every `CHANGE-ME`:
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.
-   - `APP_URL` - already set to `https://freewayshipments.com`.
+   - `APP_URL` - already set to `https://shipfreeway.com`.
    - SMTP settings for outgoing mail (Spaceship email or the client's provider).
 3. Generate the app key. In **Terminal** (or cPanel's "Terminal"):
    ```bash
@@ -71,12 +75,12 @@ Then import, via **phpMyAdmin** (select the database > Import) or Terminal:
 
 1. `update/setup_local.sql` - adds v5 columns and the required singleton rows
    (`settings`, `settings_conts`, `terms_privacies`).
-2. `update/freewayshipments_branding.sql` - sets the Freeway Shipments site
+2. `update/shipfreeway_branding.sql` - sets the ShipFreeway site
    name, title and contact details (**edit the domain in the file first**).
 
 ```bash
 mysql -u DB_USER -p DB_NAME < update/setup_local.sql
-mysql -u DB_USER -p DB_NAME < update/freewayshipments_branding.sql
+mysql -u DB_USER -p DB_NAME < update/shipfreeway_branding.sql
 ```
 
 ## 5. Create the admin account
@@ -107,7 +111,7 @@ $row = DB::table('admins')->where('email',$email)->first();
 echo "verifies: ".(Hash::check($pass, $row->password) ? 'YES' : 'NO')."\n";
 PHP
 
-ADMIN_EMAIL='info@freewayshipments.com' ADMIN_PASS='...' php .mkadmin.php
+ADMIN_EMAIL='info@shipfreeway.com' ADMIN_PASS='...' php .mkadmin.php
 rm -f .mkadmin.php create_local_accounts.php
 ```
 
@@ -130,7 +134,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
   and nothing issues on its own. Spaceship then provisions a Let's Encrypt cert
   and adds the HTTP→HTTPS redirect. Once that redirect exists, `curl` without
   `-L` returns 0 bytes, which looks like an outage but is not.
-  On the freewayshipments.com deploy the cert was already in place when the
+  On the shipfreeway.com deploy the cert was already in place when the
   files went up, so this needed no action - check before assuming otherwise.
 - **Test forms over HTTPS, not HTTP.** The session and XSRF cookies are set
   `secure`, so a plain-HTTP request never sends them back and every POST comes
@@ -149,7 +153,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 
   The testimonials are **placeholders with invented names** - replace them
   with real quotes before the client's launch.
-- Visit the site: home page shows the Freeway Shipments branding.
+- Visit the site: home page shows the ShipFreeway branding.
 - Log in to the admin panel, then in **Settings**:
   - upload the logo/favicon if the client wants panel-managed images,
   - fill in Email Settings (SMTP) and test a notification,
@@ -160,7 +164,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 ## Building the package (done on the dev machine)
 
 ```powershell
-git checkout freewayshipments
+git checkout shipfreeway
 composer install --no-dev --optimize-autoloader   # in a clean export, not your dev copy
 # zip everything except: .git, node_modules, tests, .env*, dist
 ```

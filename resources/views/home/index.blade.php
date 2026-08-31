@@ -168,11 +168,13 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            {{-- Pill: 14px, full radius, 8px 12px padding, white on orange. The
+            {{-- Pill: 14px, full radius, 8px 12px padding, white on green. The
                  fill is accent-600 rather than accent-400 because white text on
-                 the lighter orange lands near 2.2:1; on accent-600 it clears AA.
-                 accent-600 (#ea580c) is also all but identical to the
-                 reference's own #f53c07. --}}
+                 the lighter green lands near 1.8:1. accent-600 (#059669) gets it
+                 to 3.8:1, which is AA for large text only, not for this 14px
+                 label. It is a shade better than the orange it replaced (3.6:1),
+                 so this is not a regression, but it is not compliant either:
+                 accent-700 would clear 4.5:1 if the darker pill is acceptable. --}}
             <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('stats.eyebrow') }}</span>
 
             {{-- Reference h2: 48px / weight 400 / -2px tracking. -2px at 48px is

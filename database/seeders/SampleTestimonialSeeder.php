@@ -36,7 +36,7 @@ class SampleTestimonialSeeder extends Seeder
         // leaving a woman's name under a man's picture.
         $rows = [
             ['name' => 'David Chen', 'position' => 'Head of procurement',
-             'what_is_said' => 'Customs clearance used to be where our shipments stalled. Since moving to Freeway Shipments it is handled before we have to ask.'],
+             'what_is_said' => 'Customs clearance used to be where our shipments stalled. Since moving to ShipFreeway it is handled before we have to ask.'],
             ['name' => 'Emily Rodriguez', 'position' => 'Supply chain director',
              'what_is_said' => 'They have been our go-to partner for freight. Reliable warehousing and forwarding, and our supply chain keeps running without a hitch.'],
             ['name' => 'Tom Whitfield', 'position' => 'Logistics lead',

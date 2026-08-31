@@ -33,10 +33,10 @@ class SampleShipmentSeeder extends Seeder
             // users.email and users.name are NOT NULL with no default, so a
             // shipment row has to carry them even though it is not a person.
             // The address is unroutable on purpose: nothing should ever mail it.
-            'email'             => 'sample-shipment@freewayshipments.invalid',
+            'email'             => 'sample-shipment@shipfreeway.invalid',
             'name'              => 'Sample consignment',
             'sname'             => 'Grace Okonkwo',
-            'semail'            => 'sample.receiver@freewayshipments.com',
+            'semail'            => 'sample.receiver@shipfreeway.com',
             'sphone'            => '+1 310 555 0142',
             'scountry'          => 'United States',
             'saddress'          => '410 Terminal Way, Long Beach, CA 90802',

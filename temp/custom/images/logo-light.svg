@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="Freeway Shipments Logistics">
-  <title>Freeway Shipments Logistics</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="ShipFreeway Logistics">
+  <title>ShipFreeway Logistics</title>
 
-  <!-- Wordmark for the dark nav and footer -->
+  <!-- Wordmark for the dark nav and footer. "Freeway" takes accent-400, which is
+       bright enough to hold against primary-900; the accent-700 used on white
+       would disappear here. -->
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="28" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#ffffff">Freeway</tspan><tspan fill="#fb923c">Shipments</tspan>
+        font-size="32" font-weight="800" font-style="italic" letter-spacing="-1">
+    <tspan fill="#ffffff">Ship</tspan><tspan fill="#34d399">Freeway</tspan>
   </text>
 
   <text x="150" y="76" text-anchor="middle"
