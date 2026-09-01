@@ -24,12 +24,11 @@
 
 {{-- Paste Your  Live chart code  From Down Here --}}
 
-{{-- Chatway live chat. DISABLED: this branch has no widget of its own yet.
-
-     It is commented out rather than inherited on purpose. The previous client's
-     ID was r63hdNxHjMm5, and leaving that in place would drop ShipFreeway's
-     visitors' conversations into Freeway Shipments' inbox. Create a widget at
-     chatway.app, then put its ID in the src below and uncomment the tag.
+{{-- Chatway live chat. This widget ID belongs to ShipFreeway; a new client
+     branch must create its own at chatway.app, because reusing this one would
+     drop their visitors' conversations into this client's inbox. The branch
+     shipped with the tag commented out for exactly that reason, so that the
+     previous client's ID (r63hdNxHjMm5) was never inherited.
 
      base.blade.php includes this file, and the admin panel extends a different
      layout, so the widget renders on the public pages only.
@@ -37,8 +36,10 @@
      Do not try to confirm it with headless Chrome: Chatway paints nothing under
      a HeadlessChrome user agent, and under a spoofed one it loads its DOM but
      keeps .disable--widget (display:none). That is its own bot handling, not a
-     broken install. Check the tag is in the HTML, then look in a real browser. --}}
-{{-- <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=YOUR_WIDGET_ID"></script> --}}
+     broken install. prod-api.chatway.app/api/widget/<id> 404s for every ID
+     including known-live ones, so it is useless as a check too. Confirm the tag
+     is in the served HTML, then look in a real browser. --}}
+<script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=UQhYWb3fGePe"></script>
 
 {{-- End livechat code  --}}
 
