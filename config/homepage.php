@@ -40,18 +40,19 @@ return [
                     'type'    => 'image',
                     'label'   => 'Hero photograph',
                     'hint'    => 'Landscape, about 1720x915. Shown full bleed, so keep the subject clear of the bottom left where the headline sits.',
-                    // Pexels 16229885 (see IMAGE-SOURCES.md): a container ship
-                    // loading under cranes at night, from above. 1920x1022, dark
-                    // enough at the bottom left for the white headline, and no
-                    // terminal or carrier name legible anywhere in it.
+                    // Pexels 8193332 (see IMAGE-SOURCES.md): port cranes in
+                    // silhouette at twilight over calm water. 1920x1022, dark and
+                    // even through the middle where the centred headline sits, so
+                    // the white text holds and the gold words land on deep blue.
+                    // No terminal or carrier name is legible anywhere in it.
                     'default' => 'temp/custom/images/hero/motion-2',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A container ship being loaded under cranes at night, seen from above',
+                    'alt'     => 'Port cranes silhouetted at twilight, reflected in calm water',
                     // On a phone the portrait frame keeps a narrow slice; the
-                    // ship's loading cranes sit just left of centre. Bundled
-                    // photo only: an uploaded replacement is centred as usual.
-                    'phone_focus' => '45% 50%',
+                    // tallest cranes and their reflections sit right of centre.
+                    // Bundled photo only: an uploaded replacement is centred.
+                    'phone_focus' => '62% 50%',
                 ],
                 'hero.heading' => [
                     'type'    => 'textarea',

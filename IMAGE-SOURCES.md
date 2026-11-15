@@ -15,7 +15,7 @@ photo page link is the authoritative record of source and license.
 
 | File | Shows | Source | Photographer |
 | --- | --- | --- | --- |
-| `temp/custom/images/hero/motion-2.jpg` (+ .webp, .avif) | Container ship being loaded under cranes at night, from above | [pexels.com/photo/16229885](https://www.pexels.com/photo/16229885/) | fatih-turan |
+| `temp/custom/images/hero/motion-2.jpg` (+ .webp, .avif) | Port cranes silhouetted at twilight, reflected in calm water (home hero) | [pexels.com/photo/8193332](https://www.pexels.com/photo/8193332/) | njeromin |
 | `temp/custom/images/feature/freight-sea.jpg` (+ .webp, .avif) | Drone view of a container ship at sea | [pexels.com/photo/12530455](https://www.pexels.com/photo/12530455/) | kelly |
 | `temp/custom/images/feature/freight-road.jpg` (+ .webp, .avif) | Two freight trucks on a highway | [pexels.com/photo/40226285](https://www.pexels.com/photo/40226285/) | r9media |
 | `temp/custom/images/feature/freight-team.jpg` (+ .webp, .avif) | Courier with boxes beside a delivery van | [pexels.com/photo/4391625](https://www.pexels.com/photo/4391625/) | norma-mortenson |
