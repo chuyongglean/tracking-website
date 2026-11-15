@@ -217,7 +217,7 @@
                         {{-- Drop line from the rail to the badge --}}
                         <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
 
-                        {{-- 80x80 circle, 30px glyph, white on orange - same
+                        {{-- 80x80 circle, 30px glyph, navy on gold - same
                              contrast reasoning as the pill above. --}}
                         <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-400 text-primary-900">
                             <i class="fas {{ $stat['icon'] }} text-[30px]"></i>
@@ -397,8 +397,8 @@
 
                 {{-- The plane travels the same curve, driven by scroll in
                      base.blade.php. Deliberately a smaller white marker rather than
-                     another orange disc: it passes straight over the badge at the
-                     apex, and two identical orange circles would read as a glitch
+                     another gold disc: it passes straight over the badge at the
+                     apex, and two identical gold circles would read as a glitch
                      at that moment. Sits above the badge so it stays legible.
                      Starts at the "From Us" end, so with JS off it reads as a
                      departure marker rather than parked mid-arc. --}}
@@ -905,7 +905,7 @@
         </div>
 
         {{-- data-steps: the same scroll walker as the shipment timeline lights
-             one number at a time in the brand orange as the reader moves down,
+             one number at a time in the brand gold as the reader moves down,
              so the count reads 1 through 5 with scroll. Rows drop in with a
              per-item stagger via the shared [data-steps] > li reveal. --}}
         <ol class="mt-12 lg:mt-16" data-steps>
