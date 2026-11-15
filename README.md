@@ -1,8 +1,7 @@
-# ShipFreeway
+# Logistics Experts Mail
 
-Laravel-based shipment tracking site branded for **ShipFreeway**
-(client deployment on Spaceship hosting, domain
-`shipfreeway.com`). Visitors track shipments by tracking number;
+Laravel-based shipment tracking site branded for **Logistics Experts Mail**
+(domain `logisticsexpertsmail.com`). Visitors track shipments by tracking number;
 admins manage shipments, statuses and site content from the admin panel.
 
 ## Stack
@@ -31,10 +30,25 @@ Admin panel: `/adminlogin/motioncodes`
 Site name, title and contact details live in the `settings` DB row (editable in
 Admin > Settings). Logos and favicons live in `temp/custom/images/`
 (`logo.svg`, `logo-light.svg`, `favicon.png`). Production branding values:
-[update/shipfreeway_branding.sql](update/shipfreeway_branding.sql).
+[update/logisticsexpertsmail_branding.sql](update/logisticsexpertsmail_branding.sql).
 
 The favicons and `logo.png` are rasterised from the two SVGs - regenerate them
-with `pwsh tools/build_brand_images.ps1` after editing either wordmark.
+with `powershell -File tools/build_brand_images.ps1` (Windows PowerShell 5.1:
+PowerShell 7 does not resolve the script's `[Drawing.*]` type names) after
+editing either wordmark.
+
+Brand colours: navy (`primary`) for structure and gold (`accent`, Tailwind
+yellow) for calls to action. On the public site gold buttons carry navy text,
+and gold text on white uses `accent-700` (#a16207); white text on any lighter
+gold is unreadable. The admin skin is `gold.css` (see the branding SQL), one
+shade deeper so its white button text stays readable.
+
+Tracking codes start with the first two letters of the site name, so new
+shipments get the `LO` prefix; the home page's sample shipment is
+`LO-SAMPLE-88729534`.
+
+Live chat (Chatway) is off until this site has its own widget ID; see
+`resources/views/layouts/livechat.blade.php`.
 
 ## Home page content
 

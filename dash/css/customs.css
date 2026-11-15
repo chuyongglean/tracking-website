@@ -142,7 +142,7 @@ header {
     z-index: 10;
     bottom: 0;
     height: 3px;
-    background: #059669;
+    background: #a16207;
     display: block;
     left: 0;
     transition: left .2s ease;
@@ -233,7 +233,7 @@ input:checked+.slider {
 }
 
 input:focus+.slider {
-    box-shadow: 0 0 1px #059669;
+    box-shadow: 0 0 1px #a16207;
 }
 
 input:checked+.slider:before {
@@ -274,7 +274,7 @@ input:checked+.s_slider {
 }
 
 input:focus+.s_slider {
-    box-shadow: 0 0 1px #059669;
+    box-shadow: 0 0 1px #a16207;
 }
 
 input:checked+.s_slider:before {

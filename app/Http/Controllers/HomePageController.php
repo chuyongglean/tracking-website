@@ -33,7 +33,7 @@ class HomePageController extends Controller
         // Both may legitimately be null: the seeder is optional and will not have
         // run on a fresh deploy. The section falls back to static sample text in
         // that case rather than rendering an empty card.
-        $sampleShipment = User::where('trackingnumber', 'FS-SAMPLE-88729534')->first();
+        $sampleShipment = User::where('trackingnumber', 'LO-SAMPLE-88729534')->first();
 
         // Oldest first: the section numbers these 1..n and reveals them top down,
         // so the reader follows the journey in the order it happened.

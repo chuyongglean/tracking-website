@@ -168,14 +168,11 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            {{-- Pill: 14px, full radius, 8px 12px padding, white on green. The
-                 fill is accent-600 rather than accent-400 because white text on
-                 the lighter green lands near 1.8:1. accent-600 (#059669) gets it
-                 to 3.8:1, which is AA for large text only, not for this 14px
-                 label. It is a shade better than the orange it replaced (3.6:1),
-                 so this is not a regression, but it is not compliant either:
-                 accent-700 would clear 4.5:1 if the darker pill is acceptable. --}}
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('stats.eyebrow') }}</span>
+            {{-- Pill: 14px, full radius, 8px 12px padding, navy on gold. White
+                 text fails on every gold up to accent-600 (about 2.9:1), so the
+                 pill takes the bright accent-400 with primary-900 text, the same
+                 pairing as the buttons, which clears AA comfortably. --}}
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('stats.eyebrow') }}</span>
 
             {{-- Reference h2: 48px / weight 400 / -2px tracking. -2px at 48px is
                  -0.042em, which holds the ratio as the size steps down. --}}
@@ -222,7 +219,7 @@
 
                         {{-- 80x80 circle, 30px glyph, white on orange - same
                              contrast reasoning as the pill above. --}}
-                        <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-600 text-white">
+                        <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-400 text-primary-900">
                             <i class="fas {{ $stat['icon'] }} text-[30px]"></i>
                         </div>
 
@@ -256,7 +253,7 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('why.eyebrow') }}</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('why.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 {!! $hp->lines('why.heading') !!}
@@ -304,7 +301,7 @@
                                 shrink-0 basis-[86%] snap-center sm:basis-[62%]
                                 lg:shrink lg:basis-0
                                 outline-none transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none
-                                focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
+                                focus-visible:ring-2 focus-visible:ring-accent-700 focus-visible:ring-offset-2"
                          :style="'flex-grow:' + (active === {{ $i }} ? 574 : 383)"
                          @mouseenter="active = {{ $i }}"
                          @focusin="active = {{ $i }}">
@@ -354,7 +351,7 @@
 
     $routeFrom = $sampleShipment->take_off_point    ?? 'Hong Kong';
     $routeTo   = $sampleShipment->final_destination ?? $hp->text('transport.to_value');
-    $routeRef  = $sampleShipment->trackingnumber    ?? 'FS-SAMPLE-88729534';
+    $routeRef  = $sampleShipment->trackingnumber    ?? 'LO-SAMPLE-88729534';
 
     if ($legs->isEmpty()) {
         $legs = collect([
@@ -369,7 +366,7 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('transport.eyebrow') }}</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('transport.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[520px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 {!! $hp->lines('transport.heading') !!}
@@ -394,7 +391,7 @@
                      Stacked above the plane so the plane slips behind it at the
                      apex instead of covering it: both sit on the same curve, and at
                      that one moment the plane would otherwise blot the badge out. --}}
-                <span class="absolute left-1/2 top-[35%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-600 text-white shadow-lg sm:h-16 sm:w-16">
+                <span class="absolute left-1/2 top-[35%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-400 text-primary-900 shadow-lg sm:h-16 sm:w-16">
                     <i class="fas fa-right-left text-lg"></i>
                 </span>
 
@@ -406,7 +403,7 @@
                      Starts at the "From Us" end, so with JS off it reads as a
                      departure marker rather than parked mid-arc. --}}
                 <span data-route-plane
-                      class="absolute left-[5.7%] top-[90%] z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-accent-600 shadow-lg ring-1 ring-gray-900/10">
+                      class="absolute left-[5.7%] top-[90%] z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-accent-700 shadow-lg ring-1 ring-gray-900/10">
                     <i data-route-plane-icon class="fas fa-plane text-sm"></i>
                 </span>
             </div>
@@ -521,7 +518,7 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('services.eyebrow') }}</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('services.eyebrow') }}</span>
 
             {{-- White here, unlike the other section headings: this panel is
                  near-black. --}}
@@ -711,7 +708,7 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('testimonials.eyebrow') }}</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('testimonials.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 {!! $hp->lines('testimonials.heading') !!}
@@ -900,7 +897,7 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            <span data-reveal="0" class="inline-block rounded-full bg-accent-600 px-3 py-2 text-sm font-normal leading-[21px] text-white">{{ $hp->text('faq.eyebrow') }}</span>
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('faq.eyebrow') }}</span>
 
             <h2 data-reveal="120" class="mt-2 mx-auto max-w-[420px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
                 {!! $hp->lines('faq.heading') !!}

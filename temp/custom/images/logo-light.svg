@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="ShipFreeway Logistics">
-  <title>ShipFreeway Logistics</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="Logistics Experts Mail">
+  <title>Logistics Experts Mail</title>
 
-  <!-- Wordmark for the dark nav and footer. "Freeway" takes accent-400, which is
-       bright enough to hold against primary-900; the accent-700 used on white
-       would disappear here. -->
+  <!-- Wordmark for the dark nav and footer. "Experts" takes accent-400
+       (#facc15), which is bright enough to hold against primary-900; the
+       accent-700 used on white would sink here. -->
   <text x="150" y="52" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="32" font-weight="800" font-style="italic" letter-spacing="-1">
-    <tspan fill="#ffffff">Ship</tspan><tspan fill="#34d399">Freeway</tspan>
+        font-size="30" font-weight="800" font-style="italic" letter-spacing="-1">
+    <tspan fill="#ffffff">Logistics</tspan><tspan fill="#facc15">Experts</tspan>
   </text>
 
   <text x="150" y="76" text-anchor="middle"
         font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="15" font-weight="700" letter-spacing="7.5" fill="#cbd5e1">LOGISTICS</text>
+        font-size="15" font-weight="700" letter-spacing="7.5" fill="#cbd5e1">MAIL</text>
 </svg>

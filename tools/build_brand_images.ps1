@@ -30,23 +30,31 @@ function Invoke-Shot([string]$Html, [int]$W, [int]$H, [string]$Out, [switch]$Tra
     $page = Join-Path $tmp ([IO.Path]::GetRandomFileName() + '.html')
     [IO.File]::WriteAllText($page, $Html)
     $bg = if ($Transparent) { '--default-background-color=00000000' } else { '--default-background-color=ffffffff' }
-    & $chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 `
-        $bg "--screenshot=$Out" "--window-size=$W,$H" `
-        ("file:///" + $page.Replace('\', '/')) 2>$null | Out-Null
+    # Chrome logs harmless warnings to stderr. Under Windows PowerShell 5.1 (which
+    # this script needs for the [Drawing.*] type names) a native command's stderr
+    # becomes an error record, and 'Stop' would abort on it, so relax it here;
+    # success is judged by the screenshot existing.
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        if (Test-Path $Out) { Remove-Item $Out -Force }
+        & $chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 `
+            $bg "--screenshot=$Out" "--window-size=$W,$H" `
+            ("file:///" + $page.Replace('\', '/')) 2>$null | Out-Null
+    } finally { $ErrorActionPreference = $prev }
     if (-not (Test-Path $Out)) { throw "Chrome produced no screenshot for $Out" }
 }
 
 # --- favicon mark ------------------------------------------------------------
-# An "SF" monogram on transparency, so the mark takes the colour of whatever tab
+# An "LE" monogram on transparency, so the mark takes the colour of whatever tab
 # strip or panel it lands on rather than carrying its own badge.
 #
 # Transparency forces a single fill. A two-tone split (one glyph white, one navy)
 # does not survive it: white disappears on a light tab strip and navy on a dark
-# one. Brand green at accent-600 is the one fill that holds against both, at
-# roughly 3.8:1 on white and 4.3:1 on a dark strip, so the split is dropped
-# rather than made illegible. It was invisible at 16px anyway, which is the size
-# that actually matters here. The glyphs are set large because there is no badge
-# for them to sit inside.
+# one. Brand gold at accent-700 (#a16207) is the fill that holds against both,
+# at roughly 4.9:1 on white and 3.8:1 on a dark strip; the bright accent-400
+# would vanish on white. The split was invisible at 16px anyway, which is the
+# size that actually matters here. The glyphs are set large because there is no
+# badge for them to sit inside.
 $badge = @'
 <!doctype html><meta charset="utf-8">
 <style>
@@ -54,9 +62,9 @@ $badge = @'
   .b{width:512px;height:512px;display:flex;align-items:center;justify-content:center}
   .m{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;
      font-style:italic;font-size:340px;letter-spacing:-18px;line-height:1;
-     transform:translateY(-10px);color:#059669}
+     transform:translate(-18px,-10px);color:#a16207}
 </style>
-<div class="b"><div class="m"><span>S</span><span>F</span></div></div>
+<div class="b"><div class="m"><span>L</span><span>E</span></div></div>
 '@
 $faviconPng = Join-Path $img 'favicon.png'
 Invoke-Shot -Html $badge -W 512 -H 512 -Out $faviconPng -Transparent

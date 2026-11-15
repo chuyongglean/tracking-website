@@ -385,20 +385,20 @@
                             800: '#1e40af',
                             900: '#172554',
                         },
-                        // Brand green for calls to action and highlights.
-                        // Still pair with dark blue text, never white: 400/500
-                        // clear 4.5:1 against primary-900 but not against white.
+                        // Brand gold for calls to action and highlights.
+                        // Pair with dark blue text, never white: white on any
+                        // shade up to 600 is under 3:1. For text on white use 700.
                         accent: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            200: '#a7f3d0',
-                            300: '#6ee7b7',
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
                         },
                         secondary: {
                             50: '#f8fafc',
@@ -701,8 +701,8 @@
         }
 
         [data-steps] > li.is-active [data-step-marker] {
-            background-color: #059669;
-            color: #ffffff;
+            background-color: #facc15;
+            color: #172554;
             transform: scale(1.08);
         }
 
@@ -750,7 +750,7 @@
             width: 14px;
             height: 14px;
             border-radius: 9999px;
-            background-color: #10b981;
+            background-color: #eab308;
             /* The universal `* { transition: all .3s }` above would otherwise
                fight the keyframe on transform/opacity. */
             transition: none;
@@ -847,7 +847,7 @@
                             <ul class="mt-5 space-y-3">
                                 @foreach ($links as [$label, $path])
                                     <li>
-                                        <a href="{{ url($path) }}" class="text-base text-gray-600 transition hover:text-accent-600">{{ $label }}</a>
+                                        <a href="{{ url($path) }}" class="text-base text-gray-600 transition hover:text-accent-700">{{ $label }}</a>
                                     </li>
                                 @endforeach
                             </ul>
@@ -882,16 +882,16 @@
 
                 <div class="mt-12 flex flex-col items-center gap-4 border-t border-gray-200 py-7 text-sm text-gray-500 sm:flex-row sm:justify-between">
                     <div class="flex items-center gap-6">
-                        <a href="{{ url('/terms') }}" class="transition hover:text-accent-600">Terms of use</a>
-                        <a href="{{ url('/privacy') }}" class="transition hover:text-accent-600">Privacy</a>
+                        <a href="{{ url('/terms') }}" class="transition hover:text-accent-700">Terms of use</a>
+                        <a href="{{ url('/privacy') }}" class="transition hover:text-accent-700">Privacy</a>
                     </div>
 
-                    <a href="mailto:{{ $settings->contact_email }}" class="transition hover:text-accent-600">{{ $settings->contact_email }}</a>
+                    <a href="mailto:{{ $settings->contact_email }}" class="transition hover:text-accent-700">{{ $settings->contact_email }}</a>
 
                     @if ($settings->whatsapp)
                         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp) }}"
                            target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-2 transition hover:text-accent-600">
+                           class="inline-flex items-center gap-2 transition hover:text-accent-700">
                             <i class="fab fa-whatsapp text-base"></i>{{ $settings->whatsapp }}
                         </a>
                     @else
