@@ -65,13 +65,13 @@
             <div class="relative" x-data="{ currentImage: 0, images: 3 }" x-init="setInterval(() => { currentImage = (currentImage + 1) % images }, 4000)">
                 <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
                     <div x-show="currentImage === 0" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="{{ asset('temp/custom/images/slider/company-slide-1.jpg') }}" alt="Company Image 1" class="w-full h-full object-cover">
+                        <img src="{{ asset('temp/custom/images/slider/company-slide-1.jpg') }}" alt="Warehouse team beside a forklift" class="w-full h-full object-cover">
                     </div>
                     <div x-show="currentImage === 1" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="{{ asset('temp/custom/images/slider/company-slide-2.jpg') }}" alt="Company Image 2" class="w-full h-full object-cover">
+                        <img src="{{ asset('temp/custom/images/slider/company-slide-2.jpg') }}" alt="A courier with a clipboard beside a van of parcels" class="w-full h-full object-cover">
                     </div>
                     <div x-show="currentImage === 2" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="{{ asset('temp/custom/images/slider/company-slide-3.jpg') }}" alt="Company Image 3" class="w-full h-full object-cover">
+                        <img src="{{ asset('temp/custom/images/slider/company-slide-3.jpg') }}" alt="A forklift operator moving pallets in a warehouse" class="w-full h-full object-cover">
                     </div>
                 </div>
                 

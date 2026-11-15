@@ -43,7 +43,7 @@ return [
                     'default' => 'temp/custom/images/hero/motion-2',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A Logistics Experts Mail freight container being lifted by a crane',
+                    'alt'     => 'A container ship being loaded under cranes at night, seen from above',
                 ],
                 'hero.heading' => [
                     'type'    => 'textarea',
@@ -225,7 +225,7 @@ return [
                     'default' => 'temp/custom/images/feature/freight-sea',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A loaded container ship under way at sea',
+                    'alt'     => 'A loaded container ship at sea, seen from above',
                 ],
                 'why.1.title' => [
                     'type'    => 'text',
@@ -244,7 +244,7 @@ return [
                     'default' => 'temp/custom/images/feature/freight-road',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A Logistics Experts Mail truck under way on the motorway',
+                    'alt'     => 'Two freight trucks on a highway',
                 ],
                 'why.2.title' => [
                     'type'    => 'text',
@@ -262,7 +262,7 @@ return [
                     'default' => 'temp/custom/images/feature/freight-team',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A driver in a hi-vis vest stepping into a delivery van',
+                    'alt'     => 'A courier standing in the back of a van full of parcels',
                 ],
                 'why.3.title' => [
                     'type'    => 'text',
@@ -324,7 +324,7 @@ return [
                     'default' => 'temp/custom/images/feature/container-hoist',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'png',
-                    'alt'     => 'A Logistics Experts Mail container being hoisted by crane',
+                    'alt'     => 'A shipping container being hoisted by crane',
                 ],
             ],
         ],
@@ -361,7 +361,7 @@ return [
                     'default' => 'temp/custom/images/services/air',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'Palletised freight being loaded into a cargo aircraft',
+                    'alt'     => 'Freight being loaded through the nose of a cargo aircraft',
                 ],
                 'services.2.number' => [
                     'type'    => 'text',
@@ -397,7 +397,7 @@ return [
                     'default' => 'temp/custom/images/services/container',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A haulage truck carrying a container',
+                    'alt'     => 'Stacked containers and cranes in a container yard',
                 ],
                 'services.4.number' => [
                     'type'    => 'text',
@@ -415,7 +415,7 @@ return [
                     'default' => 'temp/custom/images/services/rail',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'A locomotive hauling tank wagons through a rail yard',
+                    'alt'     => 'A locomotive hauling containers through the hills',
                 ],
                 'services.5.number' => [
                     'type'    => 'text',
@@ -433,7 +433,7 @@ return [
                     'default' => 'temp/custom/images/services/lastmile',
                     'sources' => ['image/avif' => 'avif', 'image/webp' => 'webp'],
                     'ext'     => 'jpg',
-                    'alt'     => 'Two couriers checking a parcel against a delivery list',
+                    'alt'     => 'A courier handing a parcel to a customer at her door',
                 ],
             ],
         ],
