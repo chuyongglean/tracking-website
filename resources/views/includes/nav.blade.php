@@ -54,10 +54,12 @@
                              rounded only on the right. --}}
                         <div class="overflow-hidden rounded-2xl backdrop-blur-[26px] ring-1 ring-inset shadow-2xl py-2 pr-2 pl-0 {{ $overlay ? 'bg-white/10 ring-white/20' : 'bg-primary-900/80 ring-white/15' }}">
                             @foreach ([
-                                ['Air freight', 'services'],
-                                ['Ocean freight', 'services'],
-                                ['Road transport', 'services'],
-                                ['Warehousing', 'services'],
+                                ['Air freight', 'services#air'],
+                                ['Ocean freight', 'services#ocean'],
+                                ['Road transport', 'services#road'],
+                                ['Rail freight', 'services#rail'],
+                                ['Warehousing', 'services#warehousing'],
+                                ['Packaging and storage', 'services#packaging'],
                             ] as [$label, $path])
                                 <a href="{{ url('/'.$path) }}"
                                    class="block rounded-l-none rounded-r-xl px-4 py-2.5 text-white/85 hover:bg-white/15 hover:text-white transition">{{ $label }}</a>
@@ -85,7 +87,7 @@
                      orange is #f53c07 where white clears 4.5:1, ours is the
                      lighter accent-400 where it would fall to about 2.2:1. --}}
                 <a href="{{ url('/request-quote') }}"
-                   class="group inline-flex items-stretch h-[42px] text-sm font-bold text-primary-900">
+                   class="group inline-flex items-stretch gap-1.5 h-[42px] text-sm font-bold text-primary-900">
                     <span class="flex items-center rounded-lg bg-accent-400 group-hover:bg-accent-300 px-4 transition">
                         <span class="hidden sm:inline">Get a quote</span>
                         <span class="sm:hidden">Quote</span>

@@ -133,6 +133,9 @@ class HomePageController extends Controller
         return view('home.privacy')
         ->with(array(
             'title' => 'Privacy Policy',
+            // The admin-written policy; the view falls back to its built-in
+            // text while this still holds the seed placeholder.
+            'terms' => $terms,
             'settings' => $this->settings(),
         ));
     }

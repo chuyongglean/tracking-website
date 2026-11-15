@@ -1,431 +1,135 @@
 @extends('layouts.base')
 
-@section('title', 'About Us')
+@section('title', 'About us')
 
-@inject('content', 'App\Http\Controllers\FrontController')
+{{-- The hero renders the nav inside itself. --}}
+@section('own_header', 'hero')
 
 @section('content')
+@php $site = $settings->site_name; @endphp
 
-<!-- Hero Section -->
-<section class="relative h-96 flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about-page-bg.jpg') }}');"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-primary-900/80 to-accent-700/60"></div>
-    
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-        <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade-in">About Us</h1>
-        <nav class="flex justify-center" aria-label="Breadcrumb">
-            <ol class="flex items-center space-x-2 text-accent-200">
-                <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
-                <li><i class="fas fa-chevron-right text-xs"></i></li>
-                <li class="text-white">About Us</li>
+<x-page-hero image="about" crumb="About" eyebrow="About us"
+             title="Logistics experts who" highlight="keep you posted"
+             :intro="$site . ' books, moves and tracks freight by air, ocean, road and rail, with one tracking number from collection to delivery.'" />
+
+{{-- Who we are. Plain statements of what the company does; no figures, awards
+     or client names, none of which could be backed up. --}}
+<section class="py-20 lg:py-[120px] bg-white">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+            <x-section-heading align="left" eyebrow="Who we are" title="One team for every leg of the journey" />
+
+            <div data-animate class="mt-6 space-y-4 text-base leading-relaxed text-gray-600" style="--d: 200ms">
+                <p>{{ $site }} arranges freight for businesses and private customers: collection, export paperwork, the main leg by air, sea, road or rail, customs clearance and the final delivery.</p>
+                <p>Every shipment gets a tracking number the day it is booked. Each time it changes hands the update goes onto that number, so you can see where it is and what happens next without having to call anyone.</p>
+            </div>
+
+            <div data-animate class="mt-8 flex flex-wrap gap-3" style="--d: 300ms">
+                <x-button href="{{ url('/request-quote') }}">Get a quote</x-button>
+                <x-button href="{{ url('/contact') }}" variant="ghost-light">Contact us</x-button>
+            </div>
+        </div>
+
+        <div class="lg:col-span-6" data-animate="right">
+            <div class="relative">
+                <img src="{{ asset('temp/custom/images/slider/company-slide-1.jpg') }}" alt="Warehouse team beside a forklift"
+                     class="aspect-[4/3] w-full rounded-[24px] object-cover" loading="lazy" decoding="async">
+                {{-- Glass card, the same recipe as the home hero's --}}
+                <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-[320px] rounded-xl bg-primary-900/70 backdrop-blur-xl ring-1 ring-inset ring-white/20 p-5 text-white">
+                    <p class="font-heading text-lg font-medium leading-snug">One tracking number, from pickup to the final signature.</p>
+                    <a href="{{ url('/order') }}" class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-accent-300 hover:text-accent-200">
+                        Track a shipment <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- Mission, vision, values: the specialist-card shape from the home page. --}}
+<div class="p-2">
+<section class="rounded-[24px] bg-[#f5f5f5] py-20 lg:py-[120px]">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+        <x-section-heading eyebrow="What drives us" title="Built on clear promises" />
+
+        <div class="mt-12 lg:mt-[60px] grid gap-6 md:grid-cols-3" data-animate-group="120">
+            @foreach ([
+                ['about_our_mission', 'Two smiling staff working with parcels', 'fa-bullseye', 'Our mission', 'Move freight safely and on time, and keep the people who own it informed at every step.'],
+                ['about_our_vision', 'A container port at night, seen from the air', 'fa-eye', 'Our vision', 'Shipping that feels as simple as posting a letter, wherever it is going.'],
+                ['about_core_values', 'Two workers loading parcels into a van', 'fa-heart', 'Our values', 'Straight answers, careful handling, and updates you do not have to chase.'],
+            ] as [$img, $alt, $icon, $title, $body])
+                <article data-animate class="flex flex-col rounded-[30px] bg-white p-2">
+                    <div class="aspect-[4/3] overflow-hidden rounded-[24px] bg-gray-200">
+                        <img src="{{ asset('temp/custom/images/' . $img . '.jpg') }}" alt="{{ $alt }}"
+                             class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" decoding="async">
+                    </div>
+                    <div class="flex flex-1 flex-col p-5 sm:p-6">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent-400 text-primary-900">
+                            <i class="fas {{ $icon }}" aria-hidden="true"></i>
+                        </span>
+                        <h3 class="mt-4 font-heading text-2xl font-medium tracking-[-0.02em] text-gray-900">{{ $title }}</h3>
+                        <p class="mt-2 text-base leading-relaxed text-gray-600">{{ $body }}</p>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+</div>
+
+{{-- How we work: four steps on a rail, the stats layout from the home page. --}}
+<section class="py-20 lg:py-[120px] bg-white">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+        <x-section-heading eyebrow="How we work" title="From booking to the doorstep in four steps" />
+
+        <div class="relative mt-14 lg:mt-[60px]">
+            <div class="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] border-t border-dashed border-gray-300" aria-hidden="true"></div>
+
+            <ol class="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-4" data-animate-group="130">
+                @foreach ([
+                    ['fa-file-signature', 'Book', 'Tell us what you are shipping, from where and to where, and we come back with a price.'],
+                    ['fa-dolly', 'Collect', 'We pick it up, check the paperwork and give you the tracking number.'],
+                    ['fa-route', 'Move', 'By air, ocean, road or rail, with customs cleared on the way.'],
+                    ['fa-house-circle-check', 'Deliver', 'Signed for at the door, with every stop recorded on your tracking number.'],
+                ] as $i => [$icon, $title, $body])
+                    <li data-animate class="relative flex flex-col items-center text-center">
+                        <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent-400 text-xl text-primary-900">
+                            <i class="fas {{ $icon }}" aria-hidden="true"></i>
+                            <span class="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary-900 text-xs font-semibold text-white">{{ $i + 1 }}</span>
+                        </span>
+                        <h3 class="mt-5 font-heading text-xl font-medium text-gray-900">{{ $title }}</h3>
+                        <p class="mt-2 max-w-[28ch] text-sm leading-relaxed text-gray-600">{{ $body }}</p>
+                    </li>
+                @endforeach
             </ol>
-        </nav>
-    </div>
-</section>
-
-<!-- Company Profile Section -->
-<section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <!-- Company Description -->
-            <div class="space-y-6">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Company Profile</h2>
-                    <h3 class="text-xl font-semibold text-accent-700 mb-6">
-                        {{$settings->site_name}} is a privately owned, premier international freight forwarder, delivery and logistics service provider.
-                    </h3>
-                </div>
-                
-                <div class="space-y-4 text-gray-600 leading-relaxed">
-                    <p>
-                        {{$settings->site_name}} has extensive experience handling and delivery sensitive domestic and industrial products including consumer technology products like networking equipment, desktop and mobile computers, servers, cell phones and more.
-                    </p>
-                    
-                    <p>
-                        {{$settings->site_name}} delivers real-time, actionable information reliably and ensures optimal efficiency and on-time activities by utilizing advanced, custom software systems. Fully EDI capable, {{$settings->site_name}}'s systems interface with your trading partners to provide unprecedented product visibility throughout the entire supply chain.
-                    </p>
-                    
-                    <p>
-                        Our global regional hubs offer a wide range of mission-critical technology, logistic, IT and security services to clients and its partners overseas. Through our overseas secure services to more than 250 diplomatic offices, across 160 countries, we support around 14,000 staff globally, as well as many more from other government departments co-located at posts under the One HMG ethos.
-                    </p>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="{{ url('/contact') }}" class="bg-accent-600 text-white px-6 py-3 rounded-lg hover:bg-accent-700 transition-colors font-medium inline-flex items-center justify-center">
-                        Get In Touch
-                        <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                    <a href="{{ url('/services') }}" class="border border-accent-600 text-accent-700 px-6 py-3 rounded-lg hover:bg-accent-50 transition-colors font-medium inline-flex items-center justify-center">
-                        Our Services
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Company Images Slider -->
-            <div class="relative" x-data="{ currentImage: 0, images: 3 }" x-init="setInterval(() => { currentImage = (currentImage + 1) % images }, 4000)">
-                <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
-                    <div x-show="currentImage === 0" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="{{ asset('temp/custom/images/slider/company-slide-1.jpg') }}" alt="Warehouse team beside a forklift" class="w-full h-full object-cover">
-                    </div>
-                    <div x-show="currentImage === 1" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="{{ asset('temp/custom/images/slider/company-slide-2.jpg') }}" alt="A courier with a clipboard beside a van of parcels" class="w-full h-full object-cover">
-                    </div>
-                    <div x-show="currentImage === 2" x-cloak x-transition:enter="transition-opacity duration-1000" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-1000" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0">
-                        <img src="{{ asset('temp/custom/images/slider/company-slide-3.jpg') }}" alt="A forklift operator moving pallets in a warehouse" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Image Indicators -->
-                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                    <template x-for="i in images" :key="i">
-                        <button @click="currentImage = i - 1" :class="currentImage === (i - 1) ? 'bg-white' : 'bg-white bg-opacity-50'" class="w-3 h-3 rounded-full transition-all duration-300"></button>
-                    </template>
-                </div>
-            </div>
         </div>
     </div>
 </section>
 
-<!-- Mission, Vision & Values -->
-<section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Foundation</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                Built on strong values and clear vision, driving excellence in logistics
-            </p>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Mission -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_our_mission.jpg') }}');"></div>
-                <div class="p-8">
-                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-bullseye text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Mission</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Connecting people, businesses and communities to a better future - through logistics.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Vision -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_our_vision.jpg') }}');"></div>
-                <div class="p-8">
-                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-eye text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Vision</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        To become the world's preferred supply chain logistics company - applying insights, service quality and innovation to create sustainable growth for business and society.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Values -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_core_values.jpg') }}');"></div>
-                <div class="p-8">
-                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-heart text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Core Values</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Value Creation - Openness - Integrity - Commitment - Excellence - Mutual Respect - Customer Orientation
-                    </p>
-                </div>
-            </div>
-        </div>
+{{-- On the ground: two photos with captions, then the partner strip. --}}
+<section class="pb-20 lg:pb-[120px] bg-white">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2" data-animate-group="140">
+        @foreach ([
+            ['slider/company-slide-2', 'A courier with a clipboard beside a van of parcels', 'On the road', 'Collections and deliveries handled by people who do it every day.'],
+            ['slider/company-slide-3', 'A forklift operator moving pallets in a warehouse', 'In the warehouse', 'Goods received, checked and sent on, with every move recorded.'],
+        ] as [$img, $alt, $title, $body])
+            <figure data-animate class="group relative overflow-hidden rounded-[24px]">
+                <img src="{{ asset('temp/custom/images/' . $img . '.jpg') }}" alt="{{ $alt }}"
+                     class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" aria-hidden="true"></div>
+                <figcaption class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                    <p class="font-heading text-2xl font-medium">{{ $title }}</p>
+                    <p class="mt-1 max-w-[44ch] text-sm text-white/80">{{ $body }}</p>
+                </figcaption>
+            </figure>
+        @endforeach
+    </div>
+
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+        <x-partner-strip class="mt-20" />
     </div>
 </section>
 
-<!-- Safety & Security -->
-<section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <!-- Safety -->
-            <div class="space-y-6">
-                <div class="flex items-center space-x-4 mb-6">
-                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center">
-                        <i class="fas fa-shield-alt text-white text-2xl"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold text-gray-900">Safety First</h2>
-                </div>
-                
-                <div class="space-y-4 text-gray-600 leading-relaxed">
-                    <p>
-                        At {{$settings->site_name}}, ensuring the safety of our customers, employees and our communities is our priority. We understand the importance of continuous training and are proud of our safety knowledge, experienced staff and ability to exceed industry standards year after year.
-                    </p>
-                    <p>
-                        We have established and continually maintain excellent motor carrier safety ratings and low accident frequencies. As a company, we have a solid safety performance history and will continue to be a leader in the area of safety and compliance.
-                    </p>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4 pt-4">
-                    <div class="text-center p-4 bg-green-50 rounded-lg">
-                        <div class="text-2xl font-bold text-green-600">99.9%</div>
-                        <div class="text-sm text-gray-600">Safety Rating</div>
-                    </div>
-                    <div class="text-center p-4 bg-green-50 rounded-lg">
-                        <div class="text-2xl font-bold text-green-600">24/7</div>
-                        <div class="text-sm text-gray-600">Monitoring</div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Security -->
-            <div class="space-y-6">
-                <div class="flex items-center space-x-4 mb-6">
-                    <div class="w-16 h-16 bg-gradient-to-br from-accent-600 to-accent-600 rounded-full flex items-center justify-center">
-                        <i class="fas fa-lock text-white text-2xl"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold text-gray-900">Advanced Security</h2>
-                </div>
-                
-                <div class="space-y-4 text-gray-600 leading-relaxed">
-                    <p>
-                        At {{$settings->site_name}}, we offer industry-leading asset protection and security compliance programs. We understand that our customers may have important and unique needs related to homeland security regulatory compliance, high-risk products, or brand protection.
-                    </p>
-                    <p>
-                        By leveraging modern and proven technologies, we provide for the integrity of customer assets while in-transit or at one of our facilities. We offer consultation and proactive partnership to ensure that our customers' security needs are met.
-                    </p>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4 pt-4">
-                    <div class="text-center p-4 bg-accent-50 rounded-lg">
-                        <div class="text-2xl font-bold text-accent-700">256-bit</div>
-                        <div class="text-sm text-gray-600">Encryption</div>
-                    </div>
-                    <div class="text-center p-4 bg-accent-50 rounded-lg">
-                        <div class="text-2xl font-bold text-accent-700">ISO</div>
-                        <div class="text-sm text-gray-600">Certified</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Stats Section -->
-<section class="py-20 bg-gradient-to-br from-accent-600 to-accent-800 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Achievements</h2>
-            <p class="text-xl text-accent-200">Numbers that speak for our excellence</p>
-        </div>
-        
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
-            <div class="text-center">
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 200ms;">
-                    101,273+
-                </div>
-                <div class="text-accent-200 text-sm md:text-base font-medium">
-                    Delivered Packages
-                </div>
-            </div>
-            
-            <div class="text-center">
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 400ms;">
-                    673,754+
-                </div>
-                <div class="text-accent-200 text-sm md:text-base font-medium">
-                    KM Per Year
-                </div>
-            </div>
-            
-            <div class="text-center">
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 600ms;">
-                    11+
-                </div>
-                <div class="text-accent-200 text-sm md:text-base font-medium">
-                    Years Experience
-                </div>
-            </div>
-            
-            <div class="text-center">
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 800ms;">
-                    16,714+
-                </div>
-                <div class="text-accent-200 text-sm md:text-base font-medium">
-                    Happy Clients
-                </div>
-            </div>
-            
-            <div class="text-center">
-                <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 1000ms;">
-                    8+
-                </div>
-                <div class="text-accent-200 text-sm md:text-base font-medium">
-                    Industry Awards
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <script>
-        // Stats animation
-        document.addEventListener('DOMContentLoaded', function() {
-            const statNumbers = document.querySelectorAll('.stat-number');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.remove('translate-y-4', 'opacity-0');
-                        entry.target.classList.add('translate-y-0', 'opacity-100');
-                    }
-                });
-            }, {
-                threshold: 0.5,
-                rootMargin: '0px 0px -50px 0px'
-            });
-
-            statNumbers.forEach(stat => {
-                observer.observe(stat);
-            });
-        });
-    </script>
-</section>
-
-<!-- Testimonials Section -->
-<section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                Trusted by industry leaders worldwide
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Testimonial 1 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500 hover:scale-105">
-                <div class="flex items-center mb-4">
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                <blockquote class="text-gray-600 mb-6 leading-relaxed">
-                    "Given my past experiences with other logistics companies, I can say without exception that the services provided by {{$settings->site_name}} greatly exceed industry standards."
-                </blockquote>
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                        MP
-                    </div>
-                    <div>
-                        <div class="font-semibold text-gray-900">Monique Pete</div>
-                        <div class="text-sm text-gray-500">Logistics Manager, Martrax Inc.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Testimonial 2 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500 hover:scale-105">
-                <div class="flex items-center mb-4">
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                <blockquote class="text-gray-600 mb-6 leading-relaxed">
-                    "More than once, {{$settings->site_name}} has 'saved the day', delivering our cargo on time with short notice. They have won my gratitude and loyalty with their 'can do' approach."
-                </blockquote>
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                        SA
-                    </div>
-                    <div>
-                        <div class="font-semibold text-gray-900">Steve Anderson</div>
-                        <div class="text-sm text-gray-500">President/Owner, Duplication Factory</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Testimonial 3 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500 hover:scale-105">
-                <div class="flex items-center mb-4">
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                <blockquote class="text-gray-600 mb-6 leading-relaxed">
-                    "I am very pleased with the service provided by {{$settings->site_name}}. They find good carriers and use them regularly so we get a high level of service. Their communication is outstanding."
-                </blockquote>
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                        CB
-                    </div>
-                    <div>
-                        <div class="font-semibold text-gray-900">Cathy Beckman</div>
-                        <div class="text-sm text-gray-500">Logistics Team, Oxea Chemicals</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Partners Section -->
-<section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Trusted Partners</h2>
-            <p class="text-gray-600">Working with industry leaders worldwide</p>
-        </div>
-        
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-01.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-02.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-03.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-04.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-            <div class="flex justify-center">
-                <img src="{{ asset('temp/custom/images/content/partner-05.png') }}" alt="Partner Logo" class="h-12 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Call to Action Section -->
-<section class="py-20 bg-gradient-to-r from-accent-600 to-accent-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="max-w-3xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                Ready to Experience Excellence?
-            </h2>
-            <p class="text-xl text-accent-100 mb-8 leading-relaxed">
-                Join thousands of satisfied customers who trust us with their logistics needs. Get started with {{$settings->site_name}} today.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ url('/contact') }}" class="bg-white text-accent-700 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
-                    Get Free Quote
-                </a>
-                <a href="{{ url('/services') }}" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-accent-700 transition-all duration-300 font-semibold text-lg">
-                    Our Services
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
+<x-cta-panel />
 
 @endsection

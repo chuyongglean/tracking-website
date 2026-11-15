@@ -17,7 +17,7 @@
      cropped away the sky and the top of the container; the reference hero
      measured 1420x756 at a 1440 viewport, i.e. the image aspect exactly.
      Bounded top and bottom so ultra-wide screens don't get a 1300px hero. --}}
-<section class="relative min-h-[78vh] lg:min-h-[600px] lg:h-[53vw] lg:max-h-[880px] flex flex-col overflow-hidden rounded-[24px] bg-primary-900">
+<section class="relative min-h-[78vh] lg:min-h-[600px] lg:h-[53vw] lg:max-h-[880px] flex flex-col overflow-hidden rounded-[3px] bg-primary-900">
 
     <!-- Full bleed backdrop -->
     <div class="absolute inset-0 z-0">
@@ -38,127 +38,69 @@
             @endforeach
             <img src="{{ $hero['src'] }}"
                  alt="{{ $hero['alt'] }}"
-                 class="hero-photo w-full h-full object-cover"
+                 class="hero-photo hero-settle w-full h-full object-cover"
                  @if ($hero['focus'] !== '') style="--hero-focus: {{ $hero['focus'] }}" @endif
                  fetchpriority="high" decoding="async">
         </picture>
 
-        {{-- Legibility wash, weighted to the bottom left where the copy sits.
-             Neutral black, not primary-900: the navy tints the red container
-             purple and the reference keeps its photography vivid. Kept shallow
-             for the same reason - just enough to hold white text. --}}
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
-        {{-- Below lg the headline sits over the middle of the photo, on top of
-             the container lettering, which the two directional washes above
-             never reach. A flat scrim there keeps the white copy readable on
-             a phone; desktop keeps the vivid photo of the reference. --}}
-        <div class="absolute inset-0 bg-black/45 lg:hidden"></div>
+        {{-- Legibility wash. The copy sits centred over the middle of the photo,
+             so an even scrim with a deeper fade at the foot. Neutral black rather
+             than primary-900, which would tint the photograph. --}}
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25"></div>
     </div>
 
     @include('includes.nav', ['overlay' => true])
 
-    <!-- Hero body, anchored to the bottom like the reference -->
-    <div class="relative z-10 flex-1 flex items-end">
-        {{-- Full width inside the hero card, not a centred max-w-7xl column.
-             The reference insets its hero content 24px from the card edge on
-             every side - measured as the headline's left gap and the glass
-             card's bottom gap, and the same figure as the 24px corner radius.
-             So the content sits close to the bottom border, not floating well
-             above it. Trimmed to 16px below sm where 24px eats the viewport. --}}
-        <div class="w-full px-4 sm:px-6 pb-4 sm:pb-6 pt-16">
-            <div class="grid lg:grid-cols-12 gap-10 items-end">
+    <!-- Hero body: headline, tracking form and ticks in one centred column -->
+    <div class="relative z-10 flex-1 flex items-center justify-center">
+        <div class="w-full max-w-[1000px] px-4 sm:px-6 py-16 text-center text-white">
+            {{-- Reference measures 76px / weight 300 / -4.5px tracking; -0.06em
+                 holds that ratio as the size steps down. Leading is repeated per
+                 breakpoint because the responsive text-* sizes carry their own. --}}
+            <h1 data-reveal="100" class="font-heading text-[44px] sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.06] sm:leading-[1.1] lg:leading-[1.1] xl:leading-[1.1] tracking-[-0.06em] mb-8 [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
+                {!! $hp->lines('hero.heading') !!}
+                <span class="text-accent-400 whitespace-nowrap">{{ $hp->text('hero.heading_highlight') }}</span>
+            </h1>
 
-                <div class="lg:col-span-7 text-white">
-                    {{-- Reference measures 76px / weight 300 / -4.5px tracking.
-                         -4.5px at 76px is -0.059em, so tracking-[-0.06em] holds
-                         that ratio as the size steps down on smaller screens. --}}
-                    {{-- Leading repeated per breakpoint for the same reason as the
-                         h2 below: lg:text-6xl carries line-height:1 in a media
-                         query that would otherwise win over a bare leading-*. --}}
-                    <h1 class="font-heading text-[44px] sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.06] sm:leading-[1.1] lg:leading-[1.1] xl:leading-[1.1] tracking-[-0.06em] mb-8 [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
-                        {!! $hp->lines('hero.heading') !!}
-                        <span class="text-accent-400 whitespace-nowrap">{{ $hp->text('hero.heading_highlight') }}</span>
-                    </h1>
+            <!-- Primary action -->
+            <form method="POST" action="{{ route('trackingresult') }}" class="mx-auto max-w-xl" data-animate style="--d: 450ms">
+                @csrf
+                @if (Session::has('error'))
+                    <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-red-500/90 px-4 py-1.5 text-sm font-medium text-white" role="alert">
+                        <i class="fas fa-exclamation-circle" aria-hidden="true"></i> That tracking number was not found
+                    </p>
+                @endif
 
-                    <!-- Primary action -->
-                    <form method="POST" action="{{ route('trackingresult') }}" class="max-w-xl">
-                        @csrf
-                        @if (Session::has('error'))
-                            <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-red-500/90 px-4 py-1.5 text-sm font-medium text-white">
-                                <i class="fas fa-exclamation-circle"></i> That tracking number was not found
-                            </p>
-                        @endif
-
-                        {{-- Radii follow the reference's scale rather than a pill:
-                             panels 12px (the glass card), buttons 8px (its CTAs
-                             measured 121x42 / 112x42, both 8px). --}}
-                        <div class="flex flex-col sm:flex-row items-stretch gap-2 rounded-xl bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/25 p-2">
-                            <div class="relative flex-1">
-                                <i class="fas fa-box absolute left-5 top-1/2 -translate-y-1/2 text-white/50 text-sm"></i>
-                                <input type="text"
-                                       name="trackingnumber"
-                                       placeholder="{{ $hp->text('hero.placeholder') }}"
-                                       aria-label="Tracking number"
-                                       class="w-full bg-transparent pl-12 pr-4 py-3 text-base text-white placeholder-white/60 border-0 focus:ring-0 focus:outline-none"
-                                       required>
-                            </div>
-                            <button type="submit"
-                                    class="group inline-flex items-center justify-center gap-3 rounded-lg bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition whitespace-nowrap">
-                                {{ $hp->text('hero.button') }}
-                                <span class="flex h-8 w-8 items-center justify-center rounded-md bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
-                                    <i class="fas fa-arrow-right text-xs"></i>
-                                </span>
-                            </button>
-                        </div>
-                    </form>
-
-                    <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px] sm:text-sm text-white/85 sm:text-white/70">
-                        @foreach (['hero.bullet_1', 'hero.bullet_2', 'hero.bullet_3'] as $tick)
-                            {{-- An empty tick is how an admin drops one of the three --}}
-                            @if ($hp->text($tick) !== '')
-                                <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400"></i> {{ $hp->text($tick) }}</span>
-                            @endif
-                        @endforeach
+                {{-- Radii follow the reference's scale rather than a pill:
+                     panels 12px, buttons 8px. --}}
+                <div class="flex flex-col sm:flex-row items-stretch gap-2 rounded-xl bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/25 p-2 text-left">
+                    <div class="relative flex-1">
+                        <i class="fas fa-box absolute left-5 top-1/2 -translate-y-1/2 text-white/50 text-sm" aria-hidden="true"></i>
+                        <input type="text"
+                               name="trackingnumber"
+                               placeholder="{{ $hp->text('hero.placeholder') }}"
+                               aria-label="Tracking number"
+                               class="w-full bg-transparent pl-12 pr-4 py-3 text-base text-white placeholder-white/60 border-0 focus:ring-0 focus:outline-none"
+                               required>
                     </div>
+                    <button type="submit"
+                            class="group inline-flex items-center justify-center gap-3 rounded-lg bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition whitespace-nowrap">
+                        {{ $hp->text('hero.button') }}
+                        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
+                            <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </span>
+                    </button>
                 </div>
+            </form>
 
-                <!-- Floating card, mirrors the reference bottom right panel -->
-                {{-- Desktop only: on small screens the tracking form is the hero
-                     content, so this card is hidden rather than stacked below it. --}}
-                {{-- Geometry measured off the reference: card 415x180 at 12px radius,
-                     thumbnail 197x160 at 12px inset ~10px - not flush to the card edge. --}}
-                <div class="hidden lg:block lg:col-span-5 lg:justify-self-end w-full max-w-[415px]">
-                    {{-- Frosted glass: a light translucent fill over a strong backdrop
-                         blur, with a bright top edge so it catches light like glass. --}}
-                    <a href="{{ url('/services') }}"
-                       class="group block min-h-[180px] rounded-xl bg-white/10 backdrop-blur-xl ring-1 ring-inset ring-white/25 shadow-2xl p-2.5 transition duration-300 hover:bg-white/15 hover:ring-white/40">
-                        <div class="flex items-stretch gap-4 h-full min-h-[160px]">
-                            <div class="flex-1 min-w-0 pl-3 py-2 flex flex-col justify-between">
-                                {{-- The reference shows a slide counter here because its hero
-                                     rotates through three stills. This hero is a single image,
-                                     so a counter would be decoration pretending to be state. --}}
-                                <p class="font-heading text-2xl font-medium text-white leading-snug">{{ $hp->text('hero.card_title') }}</p>
-
-                                <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-400">
-                                    {{ $hp->text('hero.card_link') }}
-                                    <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
-                                </span>
-                            </div>
-
-                            <span class="relative shrink-0 w-[197px] rounded-xl overflow-hidden ring-1 ring-white/25">
-                                <span class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                                      style="background-image: url('{{ $hp->image('hero.card_image')['src'] }}');"></span>
-                                <span class="absolute inset-0 bg-primary-900/25"></span>
-                                <span class="absolute inset-0 flex items-center justify-center">
-                                    <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 backdrop-blur text-primary-900 shadow-lg transition group-hover:scale-110 group-hover:bg-white">
-                                        <i class="fas fa-play text-sm ml-0.5"></i>
-                                    </span>
-                                </span>
-                            </span>
-                        </div>
-                    </a>
-                </div>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[15px] sm:text-sm text-white/85" data-animate style="--d: 600ms">
+                @foreach (['hero.bullet_1', 'hero.bullet_2', 'hero.bullet_3'] as $tick)
+                    {{-- An empty tick is how an admin drops one of the three --}}
+                    @if ($hp->text($tick) !== '')
+                        <span class="inline-flex items-center gap-2"><i class="fas fa-check text-accent-400" aria-hidden="true"></i> {{ $hp->text($tick) }}</span>
+                    @endif
+                @endforeach
             </div>
         </div>
     </div>
@@ -197,7 +139,7 @@
             {{-- Rail across the four columns, drawn between the outer icon centres --}}
             <div class="hidden md:block absolute top-0 left-[12.5%] right-[12.5%] border-t border-gray-200"></div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-14">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-14" data-animate-group="110">
                 @php
                     // Editable at Settings > Home page. The decimal places are read
                     // off the number itself, so 2.8 counts up to one place and 32 to
@@ -219,7 +161,7 @@
                     }
                 @endphp
                 @foreach ($stats as $stat)
-                    <div class="relative flex flex-col items-center text-center">
+                    <div class="relative flex flex-col items-center text-center" data-animate>
                         {{-- Drop line from the rail to the badge --}}
                         <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
 
@@ -283,7 +225,7 @@
                     -mx-4 px-4 pb-3 scroll-px-4
                     sm:-mx-6 sm:px-6 sm:scroll-px-6
                     lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible"
-             x-data="{ active: 0 }">
+             x-data="{ active: 0 }" data-animate-group="120">
 
             @php
                 // Picture, heading and text of each card are editable at
@@ -302,7 +244,7 @@
                      hover-only control is invisible to keyboard users. --}}
                 {{-- Carousel slide below lg (fixed basis, snaps), accordion panel
                      at lg (zero basis so flex-grow drives the width). --}}
-                <article tabindex="0"
+                <article tabindex="0" data-animate
                          class="group relative isolate overflow-hidden rounded-[30px] min-h-[440px] lg:min-h-[500px]
                                 shrink-0 basis-[86%] snap-center sm:basis-[62%]
                                 lg:shrink lg:basis-0
@@ -443,7 +385,7 @@
              the timeline at some viewport or other, and every fix drifted at the
              next breakpoint. A grid makes the two share the row by construction,
              and the art overflows its own column instead of the text's. --}}
-        <div class="relative mx-auto mt-14 max-w-[1240px] rounded-[24px] bg-[#f4bf4f] px-6 py-8 sm:p-10 lg:mb-20
+        <div data-animate="zoom" class="relative mx-auto mt-14 max-w-[1240px] rounded-[24px] bg-[#f4bf4f] px-6 py-8 sm:p-10 lg:mb-20
                     lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start">
 
             <div class="relative z-10 max-w-full">
@@ -691,9 +633,9 @@
         <div class="mt-12 lg:mt-[60px] flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar
                     -mx-4 px-4 pb-3 scroll-px-4
                     sm:-mx-6 sm:px-6 sm:scroll-px-6
-                    lg:grid lg:grid-cols-3 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible">
+                    lg:grid lg:grid-cols-3 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible" data-animate-group="120">
             @foreach ($specialist as $card)
-                <article class="relative flex shrink-0 basis-[86%] snap-center flex-col rounded-[30px] bg-[#f5f5f5] p-2 sm:basis-[62%] lg:basis-auto">
+                <article data-animate class="relative flex shrink-0 basis-[86%] snap-center flex-col rounded-[30px] bg-[#f5f5f5] p-2 sm:basis-[62%] lg:basis-auto">
                     <picture class="block aspect-[4/3] overflow-hidden rounded-[24px] bg-gray-200">
                         @foreach ($card['image']['sources'] as $type => $url)
                             <source srcset="{{ $url }}" type="{{ $type }}">
@@ -947,47 +889,7 @@
             </div>
         </div>
 
-        {{-- Partner strip --}}
-        <div class="mt-16 text-center">
-            <p class="font-heading text-xl text-gray-900">{{ $hp->text('partners.heading') }}</p>
-
-            {{-- Slow leftward marquee. Masked at both edges so logos fade in and
-                 out rather than being chopped off at the container border. --}}
-            @php
-                // Each logo is a slot at Settings > Home page; the company name
-                // is that slot's description, which is also its alt text. A slot
-                // with no artwork is skipped rather than left as a gap in the
-                // strip, so a site with three partners shows three.
-                $partners = [];
-                foreach (range(1, 5) as $n) {
-                    $logo = $hp->image("partners.$n.image");
-                    if ($logo['exists']) {
-                        $partners[] = $logo;
-                    }
-                }
-            @endphp
-
-            <div class="partner-marquee mt-8 overflow-hidden"
-                 style="-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-                                mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);">
-
-                {{-- w-max keeps the track on one line so it can slide; the set is
-                     rendered twice and the animation travels exactly -50%, which
-                     is the duplicate's start, so the wrap is invisible. --}}
-                <div class="partner-track flex w-max items-center gap-x-14 sm:gap-x-20">
-                    @foreach ([false, true] as $isDuplicate)
-                        @foreach ($partners as $partner)
-                            {{-- Greyed back so the strip reads as one row rather
-                                 than five competing brand colours. --}}
-                            <img src="{{ $partner['src'] }}"
-                                 @if ($isDuplicate) alt="" aria-hidden="true" @else alt="{{ $partner['alt'] }}" @endif
-                                 class="h-9 w-auto shrink-0 opacity-60 grayscale transition duration-300 hover:opacity-90 sm:h-11"
-                                 loading="lazy" decoding="async">
-                        @endforeach
-                    @endforeach
-                </div>
-            </div>
-        </div>
+        <x-partner-strip class="mt-16" />
     </div>
 </section>
 @endif
@@ -1039,54 +941,6 @@
 @endif
 
 <!-- Call to Action -->
-{{-- Dark textured panel matching the services section, with the client's own
-     branded container art. Headline keeps the site's existing CTA copy rather
-     than repeating a heading already used elsewhere on this page. --}}
-<div class="p-2">
-<section class="panel-dark relative overflow-hidden rounded-[24px]">
-    <div class="relative z-10 max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div class="max-w-[620px]">
-            <h2 data-reveal="0" class="font-heading text-4xl sm:text-5xl lg:text-[64px] font-light leading-[1.12] sm:leading-[1.12] lg:leading-[1.12] tracking-[-0.045em] text-white">
-                {!! $hp->lines('cta.heading') !!}
-            </h2>
-
-            <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-white/75">
-                {!! $hp->lines('cta.body') !!}
-            </p>
-
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-                {{-- Same two-block button as the nav: text block plus square icon
-                     block, both 8px radius, abutting. --}}
-                <a href="{{ url('/request-quote') }}"
-                   class="group inline-flex items-stretch h-[46px] text-sm font-bold text-primary-900">
-                    <span class="flex items-center rounded-lg bg-accent-400 group-hover:bg-accent-300 px-5 transition">{{ $hp->text('cta.button_primary') }}</span>
-                    <span class="flex w-[46px] shrink-0 items-center justify-center rounded-lg bg-accent-400 group-hover:bg-accent-300 transition">
-                        <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>
-                    </span>
-                </a>
-
-                <a href="{{ url('/order') }}"
-                   class="inline-flex h-[46px] items-center rounded-lg px-5 text-sm font-bold text-white ring-1 ring-inset ring-white/30 transition hover:bg-white/10">
-                    {{ $hp->text('cta.button_secondary') }}
-                </a>
-            </div>
-        </div>
-    </div>
-
-    {{-- Container art bleeding off the panel's right edge, as in the reference.
-         Anchored to the top, not the bottom: the art's hoist cables have to read
-         as coming straight off the panel's top border, the same treatment as the
-         shipment card. Hidden below lg where it would sit behind the copy. Alpha
-         survives via the PNG fallback. --}}
-    @php $ctaArt = $hp->image('cta.image'); @endphp
-    <picture class="pointer-events-none absolute -right-24 top-0 hidden w-[720px] select-none lg:block xl:w-[820px]" aria-hidden="true">
-        @foreach ($ctaArt['sources'] as $type => $url)
-            <source srcset="{{ $url }}" type="{{ $type }}">
-        @endforeach
-        <img src="{{ $ctaArt['src'] }}" alt=""
-             class="h-auto w-full" loading="lazy" decoding="async">
-    </picture>
-</section>
-</div>
+<x-cta-panel />
 
 @endsection

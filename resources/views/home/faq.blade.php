@@ -2,82 +2,51 @@
 
 @section('title', 'Frequently asked questions')
 
+{{-- The hero renders the nav inside itself. --}}
+@section('own_header', 'hero')
+
 @section('content')
 
-<!-- Header -->
-<section class="bg-primary-900 pt-16 pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-block rounded-full bg-accent-400 px-4 py-1.5 text-sm font-bold text-primary-900">Support</span>
+<x-page-hero image="faq" size="sm" crumb="FAQ" eyebrow="FAQ"
+             title="Questions," highlight="answered"
+             :intro="'Everything about booking, tracking and delivering a shipment with ' . $settings->site_name . '.'" />
 
-        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.1] tracking-tight text-white">
-            Questions, answered
-        </h1>
-
-        <p class="mt-5 mx-auto max-w-2xl text-lg text-primary-100">
-            Everything about booking, tracking and delivering a shipment with {{ $settings->site_name }}
-        </p>
-    </div>
-</section>
-
-<!-- Questions -->
-<section class="bg-white pb-20 lg:pb-28">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="-mt-12 rounded-2xl bg-white border border-gray-200 shadow-xl p-2 sm:p-3">
-
-            {{-- Every entry comes from the database, so each one can be edited or
-                 removed from Admin, Front page management. --}}
-            <div x-data="{ open: 0 }" class="divide-y divide-gray-100">
-                @forelse ($faqs as $index => $item)
-                    <div>
-                        <button type="button"
-                                @click="open === {{ $index }} ? open = null : open = {{ $index }}"
-                                class="w-full flex items-start justify-between gap-6 text-left px-4 sm:px-6 py-5 rounded-xl hover:bg-gray-50 transition"
-                                :aria-expanded="open === {{ $index }}">
-                            <span class="text-base sm:text-lg font-semibold text-gray-900">{{ $item->question }}</span>
-
-                            <span class="mt-0.5 shrink-0 flex h-8 w-8 items-center justify-center rounded-full transition"
-                                  :class="open === {{ $index }} ? 'bg-accent-400 text-primary-900 rotate-180' : 'bg-gray-100 text-gray-500'">
-                                <i class="fas fa-chevron-down text-xs"></i>
-                            </span>
-                        </button>
-
-                        <div x-show="open === {{ $index }}" x-collapse x-cloak>
-                            <p class="px-4 sm:px-6 pb-6 -mt-1 text-gray-600 leading-relaxed">
-                                {{ $item->answer }}
-                            </p>
+{{-- The admin-managed FAQs (Settings > Front Page Content), numbered rows like
+     the home page so every answer is readable without a click. --}}
+<section class="py-20 lg:py-[120px] bg-white">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+        @if (($faqs ?? collect())->isNotEmpty())
+            <ol data-steps>
+                @foreach ($faqs->values() as $i => $faq)
+                    <li class="grid gap-3 py-8 lg:grid-cols-2 lg:gap-16 {{ $loop->last ? '' : 'border-b border-gray-200' }}" style="transition-delay: {{ min($i, 8) * 80 }}ms">
+                        <div class="flex items-start gap-5">
+                            <span data-step-marker class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">{{ $i + 1 }}</span>
+                            <h2 class="pt-1.5 font-heading text-lg sm:text-xl font-semibold text-gray-900">{{ $faq->question }}</h2>
                         </div>
-                    </div>
-                @empty
-                    <p class="px-6 py-10 text-center text-gray-500">
-                        No questions have been published yet
-                    </p>
-                @endforelse
-            </div>
+                        <p class="pl-[60px] text-base leading-relaxed text-gray-700 lg:pl-0 lg:pt-1.5">{{ $faq->answer }}</p>
+                    </li>
+                @endforeach
+            </ol>
+        @else
+            <p data-animate class="text-center text-gray-600">No questions have been added yet. <a href="{{ url('/contact') }}" class="font-medium text-accent-700 hover:text-accent-800">Ask us directly</a>.</p>
+        @endif
+    </div>
+</section>
+
+{{-- Still stuck --}}
+<div class="p-2">
+<section class="panel-dark relative overflow-hidden rounded-[24px]">
+    <div class="relative z-10 max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid items-center gap-8 lg:grid-cols-2">
+        <div>
+            <h2 data-reveal="0" class="font-heading text-4xl sm:text-5xl font-light leading-[1.12] sm:leading-[1.12] tracking-[-0.045em] text-white">Still need a hand?</h2>
+            <p data-animate class="mt-4 max-w-[46ch] text-base leading-relaxed text-white/75" style="--d: 150ms">Send us your question and the team will get back to you, or look up a shipment yourself.</p>
         </div>
-
-        <!-- Still stuck -->
-        <div class="mt-12 rounded-2xl bg-primary-900 px-8 py-10 text-center">
-            <h2 class="text-2xl font-semibold text-white">Still need a hand?</h2>
-            <p class="mt-3 text-primary-100">
-                Our team answers shipping questions around the clock
-            </p>
-
-            <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="{{ url('/contact') }}"
-                   class="group inline-flex items-center justify-center gap-3 rounded-full bg-accent-400 hover:bg-accent-300 pl-6 pr-2 py-2.5 font-bold text-primary-900 transition">
-                    Contact support
-                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
-                        <i class="fas fa-arrow-right text-xs"></i>
-                    </span>
-                </a>
-
-                <a href="{{ url('/order') }}"
-                   class="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3 font-semibold text-white hover:bg-white/10 transition">
-                    Track a shipment
-                </a>
-            </div>
+        <div data-animate class="flex flex-wrap gap-3 lg:justify-end" style="--d: 250ms">
+            <x-button href="{{ url('/contact') }}">Contact us</x-button>
+            <x-button href="{{ url('/order') }}" variant="ghost-dark">Track a shipment</x-button>
         </div>
     </div>
 </section>
+</div>
 
 @endsection

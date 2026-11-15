@@ -16,7 +16,6 @@ photo page link is the authoritative record of source and license.
 | File | Shows | Source | Photographer |
 | --- | --- | --- | --- |
 | `temp/custom/images/hero/motion-2.jpg` (+ .webp, .avif) | Container ship being loaded under cranes at night, from above | [pexels.com/photo/16229885](https://www.pexels.com/photo/16229885/) | fatih-turan |
-| `temp/custom/images/slider/trucks.jpg` | Three semi trucks on a forested highway | [pexels.com/photo/2199293](https://www.pexels.com/photo/2199293/) | quintingellar |
 | `temp/custom/images/feature/freight-sea.jpg` (+ .webp, .avif) | Drone view of a container ship at sea | [pexels.com/photo/12530455](https://www.pexels.com/photo/12530455/) | kelly |
 | `temp/custom/images/feature/freight-road.jpg` (+ .webp, .avif) | Two freight trucks on a highway | [pexels.com/photo/40226285](https://www.pexels.com/photo/40226285/) | r9media |
 | `temp/custom/images/feature/freight-team.jpg` (+ .webp, .avif) | Courier with boxes beside a delivery van | [pexels.com/photo/4391625](https://www.pexels.com/photo/4391625/) | norma-mortenson |
@@ -25,7 +24,6 @@ photo page link is the authoritative record of source and license.
 | `temp/custom/images/services/container.jpg` (+ .webp, .avif) | Container yard with cranes | [pexels.com/photo/36652841](https://www.pexels.com/photo/36652841/) | rrodriguesim |
 | `temp/custom/images/services/rail.jpg` (+ .webp, .avif) | Container freight train in the hills | [pexels.com/photo/30793053](https://www.pexels.com/photo/30793053/) | Bill Silveira |
 | `temp/custom/images/services/lastmile.jpg` (+ .webp, .avif) | Courier handing a parcel over at the door | [pexels.com/photo/6168999](https://www.pexels.com/photo/6168999/) | tima-miroshnichenko |
-| `temp/custom/images/about-page-bg.jpg` | Port crane skyline reflected at dusk | [pexels.com/photo/16208362](https://www.pexels.com/photo/16208362/) | nascimento-vieira |
 | `temp/custom/images/about_our_mission.jpg` | Two smiling staff working with parcels | [pexels.com/photo/6170092](https://www.pexels.com/photo/6170092/) | tima-miroshnichenko |
 | `temp/custom/images/about_our_vision.jpg` | Night aerial of a container port | [pexels.com/photo/3075996](https://www.pexels.com/photo/3075996/) | tomfisk |
 | `temp/custom/images/about_core_values.jpg` | Two workers loading parcels into a van | [pexels.com/photo/4487484](https://www.pexels.com/photo/4487484/) | tiger-lily |
@@ -42,6 +40,13 @@ photo page link is the authoritative record of source and license.
 | `temp/custom/images/specialist/vehicles.jpg` (+ .webp, .avif) | Car transporter truck parked in the evening sun | [pexels.com/photo/32212376](https://www.pexels.com/photo/32212376/) | leo-asher |
 | `temp/custom/images/specialist/fragile.jpg` (+ .webp, .avif) | An item being wrapped in kraft paper before it is boxed | [pexels.com/photo/4246183](https://www.pexels.com/photo/4246183/) | ketut-subiyanto |
 | `temp/custom/images/specialist/pets.jpg` (+ .webp, .avif) | Small dog travelling in a carrier bag | [pexels.com/photo/8473661](https://www.pexels.com/photo/8473661/) | cup-of-couple |
+| `temp/custom/images/heroes/about.jpg` (+ .webp, .avif) | Port crane skyline reflected in the water at dusk (inner page hero) | [pexels.com/photo/16208362](https://www.pexels.com/photo/16208362/) | nascimento-vieira |
+| `temp/custom/images/heroes/services.jpg` (+ .webp, .avif) | Container ship deck from the air at sunset (inner page hero) | [pexels.com/photo/11825324](https://www.pexels.com/photo/11825324/) | pankaj-mishra |
+| `temp/custom/images/heroes/track.jpg` (+ .webp, .avif) | Freight trucks on a foggy highway at sunrise (inner page hero) | [pexels.com/photo/8360517](https://www.pexels.com/photo/8360517/) | idzzzed |
+| `temp/custom/images/heroes/contact.jpg` (+ .webp, .avif) | Warehouse aisle with staff moving a parcel (inner page hero) | [pexels.com/photo/4487383](https://www.pexels.com/photo/4487383/) | tiger-lily |
+| `temp/custom/images/heroes/faq.jpg` (+ .webp, .avif) | Cranes and cargo ships at an industrial port at night (inner page hero) | [pexels.com/photo/39621571](https://www.pexels.com/photo/39621571/) | oleksiy |
+| `temp/custom/images/heroes/quote.jpg` (+ .webp, .avif) | Forklift unloading goods at a warehouse loading dock (inner page hero) | [pexels.com/photo/1267327](https://www.pexels.com/photo/1267327/) | elevate |
+| `temp/custom/images/heroes/legal.jpg` (+ .webp, .avif) | Large cargo ship on a calm sea (inner page hero) | [pexels.com/photo/9806482](https://www.pexels.com/photo/9806482/) | william-liu |
 
 ## Not from Pexels
 

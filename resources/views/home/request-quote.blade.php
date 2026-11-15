@@ -2,159 +2,119 @@
 
 @section('title', 'Request a quote')
 
+{{-- The hero renders the nav inside itself. --}}
+@section('own_header', 'hero')
+
 @section('content')
+@php
+    $field = 'w-full rounded-lg border-0 bg-white px-4 py-3 text-[15px] text-gray-900 ring-1 ring-inset ring-gray-200 placeholder-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent-500';
+    $label = 'mb-1.5 block text-sm font-medium text-gray-700';
+@endphp
 
-<!-- Header -->
-<section class="bg-primary-900 pt-16 pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-block rounded-full bg-accent-400 px-4 py-1.5 text-sm font-bold text-primary-900">Quote</span>
+<x-page-hero image="quote" size="sm" crumb="Get a quote" eyebrow="Get a quote"
+             title="Tell us what" highlight="you are shipping"
+             intro="Send the details and we will come back to you with a price and the best way to send it." />
 
-        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.1] tracking-tight text-white">
-            Tell us what you are shipping
-        </h1>
+<section class="py-20 lg:py-[120px] bg-white">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-12 lg:gap-16">
 
-        <p class="mt-5 mx-auto max-w-2xl text-lg text-accent-100">
-            Send the details and we will come back with a price, usually the same business day
-        </p>
-    </div>
-</section>
+        {{-- Form: field names, validation and messages are the controller's
+             (HomePageController::sendquote), unchanged. --}}
+        <div class="lg:col-span-7" data-animate="left">
+            <div class="rounded-[30px] bg-[#f5f5f5] p-6 sm:p-10">
+                <h2 class="font-heading text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-gray-900">Shipment details</h2>
 
-<!-- Form -->
-<section class="bg-white pb-20 lg:pb-28">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="-mt-12 rounded-2xl bg-white border border-gray-200 shadow-xl p-6 sm:p-10">
-
-            @if (session('success'))
-                <div class="mb-8 flex items-start gap-3 rounded-xl bg-green-50 border-l-4 border-green-500 p-4">
-                    <i class="fas fa-check-circle text-green-600 mt-0.5"></i>
-                    <p class="text-green-800">{{ session('success') }}</p>
-                </div>
-            @endif
-
-            @if (session('error'))
-                <div class="mb-8 flex items-start gap-3 rounded-xl bg-red-50 border-l-4 border-red-500 p-4">
-                    <i class="fas fa-exclamation-triangle text-red-600 mt-0.5"></i>
-                    <p class="text-red-800">{{ session('error') }}</p>
-                </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="mb-8 rounded-xl bg-red-50 border-l-4 border-red-500 p-4">
-                    <p class="font-semibold text-red-800 mb-1">Please check the form</p>
-                    <ul class="list-disc list-inside text-sm text-red-700">
+                @if (session('success'))
+                    <p class="mt-5 flex items-start gap-3 rounded-xl bg-green-50 p-4 text-green-800 ring-1 ring-inset ring-green-200" role="status">
+                        <i class="fas fa-circle-check mt-0.5" aria-hidden="true"></i>{{ session('success') }}
+                    </p>
+                @endif
+                @if (session('error'))
+                    <p class="mt-5 flex items-start gap-3 rounded-xl bg-red-50 p-4 text-red-800 ring-1 ring-inset ring-red-200" role="alert">
+                        <i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i>{{ session('error') }}
+                    </p>
+                @endif
+                @if ($errors->any())
+                    <ul class="mt-5 space-y-1 rounded-xl bg-red-50 p-4 text-sm text-red-800 ring-1 ring-inset ring-red-200" role="alert">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
-                </div>
-            @endif
+                @endif
 
-            <form method="POST" action="{{ route('sendquote') }}" class="space-y-6">
-                @csrf
-
-                <div class="grid sm:grid-cols-2 gap-6">
+                <form method="POST" action="{{ route('sendquote') }}" class="mt-6 grid gap-5 sm:grid-cols-2">
+                    @csrf
                     <div>
-                        <label for="name" class="block text-sm font-semibold text-gray-900 mb-2">Your name <span class="text-red-500">*</span></label>
-                        <input type="text" id="name" name="name" value="{{ old('name') }}" required
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="name" class="{{ $label }}">Your name</label>
+                        <input type="text" id="name" name="name" value="{{ old('name') }}" required autocomplete="name" class="{{ $field }}">
                     </div>
-
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-900 mb-2">Email <span class="text-red-500">*</span></label>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}" required
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="email" class="{{ $label }}">Email</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email" class="{{ $field }}">
                     </div>
-
                     <div>
-                        <label for="phone" class="block text-sm font-semibold text-gray-900 mb-2">Phone</label>
-                        <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="phone" class="{{ $label }}">Phone <span class="font-normal text-gray-400">(optional)</span></label>
+                        <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel" class="{{ $field }}">
                     </div>
-
                     <div>
-                        <label for="freight_type" class="block text-sm font-semibold text-gray-900 mb-2">Freight type <span class="text-red-500">*</span></label>
-                        <select id="freight_type" name="freight_type" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition bg-white">
+                        <label for="freight_type" class="{{ $label }}">Freight type</label>
+                        <select id="freight_type" name="freight_type" required class="{{ $field }}">
                             @foreach (['Air Freight', 'Ocean Freight', 'Road Freight', 'Warehousing', 'Packaging and Storage'] as $type)
-                                <option value="{{ $type }}" {{ old('freight_type') === $type ? 'selected' : '' }}>{{ $type }}</option>
+                                <option value="{{ $type }}" @selected(old('freight_type') === $type)>{{ $type }}</option>
                             @endforeach
                         </select>
                     </div>
-
                     <div>
-                        <label for="departure_country" class="block text-sm font-semibold text-gray-900 mb-2">Collecting from <span class="text-red-500">*</span></label>
-                        <input type="text" id="departure_country" name="departure_country" value="{{ old('departure_country') }}" required
-                               placeholder="City and country"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="departure_country" class="{{ $label }}">Collecting from</label>
+                        <input type="text" id="departure_country" name="departure_country" value="{{ old('departure_country') }}" required placeholder="City and country" class="{{ $field }}">
                     </div>
-
                     <div>
-                        <label for="recipient_country" class="block text-sm font-semibold text-gray-900 mb-2">Delivering to <span class="text-red-500">*</span></label>
-                        <input type="text" id="recipient_country" name="recipient_country" value="{{ old('recipient_country') }}" required
-                               placeholder="City and country"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="recipient_country" class="{{ $label }}">Delivering to</label>
+                        <input type="text" id="recipient_country" name="recipient_country" value="{{ old('recipient_country') }}" required placeholder="City and country" class="{{ $field }}">
                     </div>
-
                     <div>
-                        <label for="weight" class="block text-sm font-semibold text-gray-900 mb-2">Total weight <span class="text-red-500">*</span></label>
-                        <input type="text" id="weight" name="weight" value="{{ old('weight') }}"
-                               placeholder="e.g. 40 kg or 2 pallets" required
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="weight" class="{{ $label }}">Total weight</label>
+                        <input type="text" id="weight" name="weight" value="{{ old('weight') }}" required placeholder="e.g. 450 kg or 3 pallets" class="{{ $field }}">
                     </div>
-
                     <div>
-                        <label for="expected_delivery_date" class="block text-sm font-semibold text-gray-900 mb-2">Needed by</label>
-                        <input type="date" id="expected_delivery_date" name="expected_delivery_date" value="{{ old('expected_delivery_date') }}"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">
+                        <label for="expected_delivery_date" class="{{ $label }}">Needed by <span class="font-normal text-gray-400">(optional)</span></label>
+                        <input type="date" id="expected_delivery_date" name="expected_delivery_date" value="{{ old('expected_delivery_date') }}" class="{{ $field }}">
                     </div>
-                </div>
-
-                <div>
-                    <label for="details" class="block text-sm font-semibold text-gray-900 mb-2">What are you shipping?</label>
-                    <textarea id="details" name="details" rows="4"
-                              placeholder="Contents, dimensions, anything fragile or time sensitive"
-                              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent-600 focus:border-transparent transition">{{ old('details') }}</textarea>
-                </div>
-
-                <div class="pt-2">
-                    <button type="submit"
-                            class="group inline-flex items-center gap-3 rounded-full bg-accent-400 hover:bg-accent-300 pl-7 pr-2 py-3 font-bold text-primary-900 transition">
-                        Send request
-                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-900 text-accent-400 group-hover:translate-x-0.5 transition">
-                            <i class="fas fa-arrow-right text-xs"></i>
-                        </span>
-                    </button>
-                </div>
-            </form>
+                    <div class="sm:col-span-2">
+                        <label for="details" class="{{ $label }}">What are you shipping? <span class="font-normal text-gray-400">(optional)</span></label>
+                        <textarea id="details" name="details" rows="4" maxlength="2000" placeholder="Contents, dimensions, anything fragile or time sensitive" class="{{ $field }}">{{ old('details') }}</textarea>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <x-button icon="fa-paper-plane">Send request</x-button>
+                    </div>
+                </form>
+            </div>
         </div>
 
-        <!-- Alternatives -->
-        <div class="mt-10 grid sm:grid-cols-3 gap-4">
-            <a href="mailto:{{ $settings->contact_email }}" class="rounded-2xl border border-gray-200 p-6 text-center hover:border-accent-300 hover:shadow-lg transition">
-                <span class="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-accent-50 text-accent-700 mb-3">
-                    <i class="fas fa-envelope"></i>
-                </span>
-                <p class="font-semibold text-gray-900">Email us</p>
-                <p class="text-sm text-gray-500 break-all">{{ $settings->contact_email }}</p>
-            </a>
+        {{-- What happens next --}}
+        <div class="lg:col-span-5">
+            <x-section-heading align="left" eyebrow="What happens next" title="A price, then you decide" />
 
-            @if ($settings->whatsapp)
-                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings->whatsapp) }}" class="rounded-2xl border border-gray-200 p-6 text-center hover:border-accent-300 hover:shadow-lg transition">
-                    <span class="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-accent-50 text-accent-700 mb-3">
-                        <i class="fas fa-phone"></i>
-                    </span>
-                    <p class="font-semibold text-gray-900">Call us</p>
-                    <p class="text-sm text-gray-500">{{ $settings->whatsapp }}</p>
-                </a>
-            @endif
+            <ol class="mt-8 space-y-4" data-animate-group="110">
+                @foreach ([
+                    ['We review the details', 'We check the route, the freight type and what you need, and ask if anything is missing.'],
+                    ['You get a quote', 'A price and the best way to send it, with how long each option takes.'],
+                    ['We book and collect', 'Say yes and we arrange collection; your tracking number comes with the booking.'],
+                ] as $i => [$title, $body])
+                    <li data-animate class="flex gap-4 rounded-2xl bg-[#f5f5f5] p-5">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-heading font-semibold text-primary-900">{{ $i + 1 }}</span>
+                        <div>
+                            <h3 class="font-heading text-lg font-medium text-gray-900">{{ $title }}</h3>
+                            <p class="mt-1 text-[15px] leading-relaxed text-gray-600">{{ $body }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
 
-            <a href="{{ url('/order') }}" class="rounded-2xl border border-gray-200 p-6 text-center hover:border-accent-300 hover:shadow-lg transition">
-                <span class="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-accent-50 text-accent-700 mb-3">
-                    <i class="fas fa-map-marker-alt"></i>
-                </span>
-                <p class="font-semibold text-gray-900">Track a shipment</p>
-                <p class="text-sm text-gray-500">Already shipped with us</p>
-            </a>
+            <p data-animate class="mt-6 text-[15px] text-gray-600">
+                Prefer email? Write to
+                <a href="mailto:{{ $settings->contact_email }}" class="font-medium text-accent-700 hover:text-accent-800">{{ $settings->contact_email }}</a>.
+            </p>
         </div>
     </div>
 </section>

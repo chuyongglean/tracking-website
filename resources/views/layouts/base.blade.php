@@ -107,6 +107,37 @@
                 steps.forEach((el) => stepIo.observe(el));
             }
         });
+
+        // Block reveal for [data-animate]. Groups stagger their children by the
+        // group's value in ms (default 90) unless a child sets its own --d.
+        // With reduced motion asked for, everything is marked in at once and the
+        // CSS above drops the animation.
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-animate-group]').forEach((group) => {
+                const step = parseInt(group.dataset.animateGroup, 10) || 90;
+                [...group.querySelectorAll(':scope > [data-animate]')].forEach((el, i) => {
+                    if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (i * step) + 'ms');
+                });
+            });
+
+            const blocks = document.querySelectorAll('[data-animate]');
+            if (!blocks.length) return;
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+                blocks.forEach((el) => el.classList.add('is-in'));
+                return;
+            }
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-in');
+                    io.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+            blocks.forEach((el) => io.observe(el));
+        });
     </script>
 
     <script>
@@ -488,9 +519,16 @@
             background: #94a3b8;
         }
 
-        /* Smooth transitions */
-        * {
-            transition: all 0.3s ease;
+        /* Smooth transitions, only for visitors who have not asked their system
+           to reduce motion. */
+        @media (prefers-reduced-motion: no-preference) {
+            * {
+                transition: all 0.3s ease;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
         }
 
         /* Language switcher: appearance only.
@@ -759,6 +797,81 @@
             }
         }
 
+        /* Block reveal. [data-animate] fades a block up as it scrolls into view
+           ("fade", "zoom", "left" and "right" vary the entrance); a parent with
+           [data-animate-group] staggers its children, and --d on an element sets
+           its own delay. Keyframes with fill-mode backwards rather than a
+           transition: the element's own transitions (hover lifts, the expanding
+           gallery) stay untouched, and once the entrance has run the element is
+           back on its normal styles. Gated on .js so a no-script render never
+           hides anything. */
+        .js [data-animate]:not(.is-in) {
+            opacity: 0;
+        }
+
+        .js [data-animate].is-in {
+            animation: rv-up .8s cubic-bezier(.22, .61, .36, 1) var(--d, 0ms) backwards;
+        }
+
+        .js [data-animate="fade"].is-in  { animation-name: rv-fade; }
+        .js [data-animate="zoom"].is-in  { animation-name: rv-zoom; }
+        .js [data-animate="left"].is-in  { animation-name: rv-left; }
+        .js [data-animate="right"].is-in { animation-name: rv-right; }
+
+        @keyframes rv-up    { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+        @keyframes rv-fade  { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes rv-zoom  { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+        @keyframes rv-left  { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+        @keyframes rv-right { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+
+        /* Hero photos settle from a slight zoom as the page opens. */
+        .hero-settle {
+            animation: hero-settle 1.8s cubic-bezier(.22, .61, .36, 1) both;
+        }
+
+        @keyframes hero-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+
+        /* Legal documents (terms, privacy). Styles the built-in text and
+           whatever the admin writes in the rich text editor alike. */
+        .legal-prose { color: #374151; font-size: 1rem; line-height: 1.75; }
+        .legal-prose > * + * { margin-top: 1rem; }
+        .legal-prose h1, .legal-prose h2, .legal-prose h3, .legal-prose h4 {
+            font-family: 'Outfit', Inter, sans-serif;
+            color: #111827;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-top: 2rem;
+        }
+        .legal-prose h1, .legal-prose h2 { font-size: 1.5rem; }
+        .legal-prose h3, .legal-prose h4 { font-size: 1.2rem; }
+        .legal-prose > :first-child { margin-top: 0; }
+        .legal-prose strong { color: #111827; }
+        .legal-prose ul, .legal-prose ol { padding-left: 1.4rem; }
+        .legal-prose ul { list-style: disc; }
+        .legal-prose ol { list-style: decimal; }
+        .legal-prose li + li { margin-top: .5rem; }
+        .legal-prose li::marker { color: #a16207; }
+        .legal-prose a { color: #854d0e; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+        .legal-prose a:hover { color: #713f12; }
+
+        /* Reduced motion: everything arrives in place. Covers the block reveal
+           and hero settle above, and as a catch-all cuts any remaining
+           transition or animation (Alpine transitions, spinners, hovers) to a
+           single instant step. */
+        @media (prefers-reduced-motion: reduce) {
+            .js [data-animate]:not(.is-in) { opacity: 1; }
+            .js [data-animate].is-in,
+            .hero-settle { animation: none; }
+
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
         /* Preloader: three rolling dots. Plain CSS rather than a Tailwind
            keyframe so it paints before the CDN script has parsed its config. */
         .rtlm-dots {
@@ -842,17 +955,20 @@
         @yield('content')
 
         <!-- Footer -->
-        {{-- Dark footer (primary navy) following the reference's shape: link
-             columns, then a logo and copyright row beside a contact prompt, then
-             a slim bottom bar. Text is gray-300 / gray-400 on navy (10:1 and
-             6:1), links brighten to accent-300, and the rules are white at 10%. Every link points at a route that actually exists on this app;
+        {{-- Dark footer following the reference's shape: link columns, then a
+             logo and copyright row beside a contact prompt, then a slim bottom
+             bar. Near-black #0c0b0d, the base colour of the .panel-dark panels
+             (the services carousel and the call to action just above), so the
+             foot of every page reads as one dark block. Text is gray-300 /
+             gray-400 on it (13:1 and 7:1), links brighten to accent-300, and the
+             rules are white at 10%. Every link points at a route that actually exists on this app;
              there are no social columns in settings, so no social icons rather
              than dead placeholder links. Lives in the base layout, so this is
              the footer for every public page. --}}
         {{-- pb clears the fixed language switcher, which floats 26px off the
              bottom-left at 42px tall and otherwise sits on top of the "Terms of
              use" link, on every page. --}}
-        <footer class="bg-primary-900 text-gray-300 pt-20 pb-24 lg:pt-[115px]">
+        <footer class="bg-[#0c0b0d] text-gray-300 pt-20 pb-24 lg:pt-[115px]">
             <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
                 <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
@@ -907,7 +1023,7 @@
 
                         {{-- Same two-block button as the nav and CTA --}}
                         <a href="{{ url('/contact') }}"
-                           class="group mt-5 inline-flex items-stretch h-[42px] text-sm font-bold text-primary-900">
+                           class="group mt-5 inline-flex items-stretch gap-1.5 h-[42px] text-sm font-bold text-primary-900">
                             <span class="flex items-center rounded-lg bg-accent-400 px-4 transition group-hover:bg-accent-300">Contact us</span>
                             <span class="flex w-[42px] shrink-0 items-center justify-center rounded-lg bg-accent-400 transition group-hover:bg-accent-300">
                                 <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>

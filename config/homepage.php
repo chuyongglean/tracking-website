@@ -89,26 +89,6 @@ return [
                     'label'   => 'Tick 3',
                     'default' => 'Email updates at every step',
                 ],
-                'hero.card_title' => [
-                    'type'    => 'text',
-                    'label'   => 'Glass card heading',
-                    'hint'    => 'The panel at the bottom right of the hero. Desktop only.',
-                    'default' => 'See how we move it',
-                ],
-                'hero.card_link' => [
-                    'type'    => 'text',
-                    'label'   => 'Glass card link',
-                    'default' => 'Our services',
-                ],
-                'hero.card_image' => [
-                    'type'    => 'image',
-                    'label'   => 'Glass card thumbnail',
-                    'hint'    => 'Roughly square. Shown at 197x160 behind the play button.',
-                    'default' => 'temp/custom/images/slider/trucks',
-                    'sources' => [],
-                    'ext'     => 'jpg',
-                    'alt'     => '',
-                ],
             ],
         ],
 
