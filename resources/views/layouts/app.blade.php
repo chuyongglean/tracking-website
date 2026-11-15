@@ -12,7 +12,10 @@
     <link rel="icon" href="{{ $settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png') }}" type="image/png" />
 
     @section('styles')
-        <script src="unpkg.com/metaapi.cloud-sdk/index.js"></script>
+        {{-- Removed: <script src="unpkg.com/metaapi.cloud-sdk/index.js"> - a
+             MetaTrader forex SDK left over from the original script, with no
+             protocol, so it resolved against this host and 404'd on every admin
+             page load. Nothing here uses it. --}}
         <!-- Fonts and icons -->
         <script src="{{ asset('dash/js/plugin/webfont/webfont.min.js') }}"></script>
         <!-- Sweet Alert -->
@@ -25,6 +28,15 @@
             // Without a fallback the href renders as "dash/css/" and the admin loads unstyled.
             $theme = $settings->website_theme ?: 'blue.css';
             $theme = $theme === 'blue.css' ? 'atlantis.min.css' : $theme;
+            // website_theme names a file in TWO different directories: the admin
+            // skins here in dash/css/, and the front-end ones in
+            // themes/purposeTheme/assets/css/. A value that exists only in the
+            // latter used to 404 here and leave the whole panel unstyled, so fall
+            // back to the stock skin instead. base_path, not public_path: this app
+            // serves from the project root and public/ holds only the storage link.
+            if (!is_file(base_path('dash/css/' . $theme))) {
+                $theme = 'atlantis.min.css';
+            }
         @endphp
         <link rel="stylesheet" href="{{ asset('dash/css/' . $theme) }}">
         <link rel="stylesheet" href="{{ asset('dash/css/customs.css') }}">
@@ -103,8 +115,9 @@
             src="https://cdn.datatables.net/v/bs4/dt-1.10.21/af-2.3.5/b-1.6.3/b-flash-1.6.3/b-html5-1.6.3/b-print-1.6.3/r-2.2.5/datatables.min.js">
         </script>
 
+        {{-- atlantis.js is the unminified copy of atlantis.min.js; loading both
+             double-binds the sidebar togglers so every click instantly reverts. --}}
         <script src="{{ asset('dash/js/atlantis.min.js') }}"></script>
-        <script src="{{ asset('dash/js/atlantis.js') }}"></script>
         <script src="{{ asset('js/datatable-init.js') }}"></script>
 
         <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">

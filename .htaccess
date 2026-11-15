@@ -1,9 +1,56 @@
+<IfModule mod_headers.c>
+    # --- Security headers ------------------------------------------------------
+    # HSTS. The host already 301s HTTP to HTTPS, but that first plaintext request
+    # is interceptable; this stops the browser making it again. Deliberately six
+    # months, no includeSubDomains and no preload: the cert is managed from the
+    # Spaceship panel, and those two options are painful to walk back if a
+    # subdomain or a renewal ever goes wrong. Raise it once it has been stable.
+    Header always set Strict-Transport-Security "max-age=15768000"
+
+    # The admin login is otherwise framable, which makes clickjacking a way in.
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+
+    # Do not advertise the exact PHP build to anyone scanning for known CVEs.
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+
+    # No Content-Security-Policy on purpose. The public pages load Tailwind from
+    # a CDN and configure it in an inline script, and Chatway injects its own
+    # markup, so any policy that did not include unsafe-inline would break the
+    # site, and one that did include it would block almost nothing. Doing this
+    # properly means self-hosting the Tailwind build first.
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # --- Deny direct access to application internals -------------------------
+    # This app serves from the project root rather than a public/ docroot, so
+    # every file that exists on disk is otherwise fetchable. The front-controller
+    # rule at the bottom only catches paths that do NOT exist, so it does not
+    # protect any of this. Keep these rules first.
+    #
+    # Deliberately still public: index.php, robots.txt, favicon.ico, temp/,
+    # themes/, dash/, error/ and storage/app/public/ (uploaded media).
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|tools|update|vendor)/ - [F,L]
+    RewriteRule ^storage/(logs|framework)/ - [F,L]
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|webpack\.mix\.js|mix-manifest\.json)$ - [F,L]
+    RewriteRule ^(artisan|phpunit\.xml|server\.php|router_local\.php|web\.config|php)$ - [F,L]
+    RewriteRule ^(README\.md|DEPLOY-SPACESHIP\.md|documentation\.txt|error_log|\.editorconfig|\.styleci\.yml)$ - [F,L]
+    # create_local_accounts.php bootstraps Laravel and seeds an admin, so being
+    # fetchable means being runnable by anyone. It should be deleted from the
+    # server after use; this denies it in case it is still lying around.
+    RewriteRule ^create_local_accounts\.php$ - [F,L]
+    # .env is covered by the host's dotfile rule, but .env.spaceship and any
+    # .env.backup style copy are not.
+    RewriteRule ^\.env - [F,L]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

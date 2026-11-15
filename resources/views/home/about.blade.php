@@ -106,7 +106,7 @@
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Mission</h3>
                     <p class="text-gray-600 leading-relaxed">
-                        Connecting people, businesses and communities to a better future – through logistics.
+                        Connecting people, businesses and communities to a better future - through logistics.
                     </p>
                 </div>
             </div>
@@ -120,7 +120,7 @@
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Vision</h3>
                     <p class="text-gray-600 leading-relaxed">
-                        To become the world's preferred supply chain logistics company – applying insights, service quality and innovation to create sustainable growth for business and society.
+                        To become the world's preferred supply chain logistics company - applying insights, service quality and innovation to create sustainable growth for business and society.
                     </p>
                 </div>
             </div>
@@ -134,7 +134,7 @@
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Core Values</h3>
                     <p class="text-gray-600 leading-relaxed">
-                        Value Creation – Openness – Integrity – Commitment – Excellence – Mutual Respect – Customer Orientation
+                        Value Creation - Openness - Integrity - Commitment - Excellence - Mutual Respect - Customer Orientation
                     </p>
                 </div>
             </div>

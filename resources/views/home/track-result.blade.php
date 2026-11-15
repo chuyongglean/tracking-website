@@ -605,7 +605,7 @@
 
             const stops = [
                 { label: 'Origin',          address: originAddress,      color: '#3B82F6' },
-                { label: 'Current Location', address: currentAddress,    color: '#FFD700' },
+                { label: 'Current Location', address: currentAddress,    color: '#F97316' },
                 { label: 'Destination',     address: destinationAddress, color: '#10B981' }
             ];
 
@@ -631,7 +631,7 @@
                 }
 
                 if (points.length >= 2) {
-                    L.polyline(points, { color: '#FFD700', weight: 5, opacity: 0.8 }).addTo(map);
+                    L.polyline(points, { color: '#F97316', weight: 5, opacity: 0.8 }).addTo(map);
                     const bounds = L.latLngBounds(points);
                     map.fitBounds(bounds, { padding: [50, 50], animate: false, maxZoom: 10 });
                     if (distanceEl) distanceEl.textContent = "Route plotted";

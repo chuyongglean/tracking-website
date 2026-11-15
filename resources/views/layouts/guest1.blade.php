@@ -17,6 +17,9 @@
             theme: {
                 extend: {
                     colors: {
+                        // Brand green. This layout calls its interactive colour
+                        // "primary" (unlike layouts/base.blade.php, where primary
+                        // is the blue and the green is called "accent").
                         primary: {
                             50: '#ecfdf5',
                             100: '#d1fae5',

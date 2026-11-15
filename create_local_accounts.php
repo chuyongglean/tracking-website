@@ -17,6 +17,12 @@ $adminCols = [
     'lastName'   => 'Admin',
     'password'   => Hash::make('password'),
     'status'     => 'active',
+    // The admin sidebar hides every management page unless type is
+    // 'Admin'/'Super Admin' (resources/views/admin/sidebar.blade.php).
+    'type'       => 'Super Admin',
+    // Admin views style against 'light'/'dark'; NULL leaves the theme
+    // half-applied with unreadable text.
+    'dashboard_style' => 'light',
     'updated_at' => $now,
 ];
 if (Schema::hasColumn('admins', 'enable_2fa')) {

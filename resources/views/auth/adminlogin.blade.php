@@ -72,9 +72,13 @@
         <!-- Login Card -->
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all hover:shadow-2xl">
             <!-- Card Header with Logo -->
-            <div class="p-6 sm:p-8 bg-gradient-to-r from-primary-500 to-primary-600 text-center">
+            {{-- Navy header, not primary/orange: the default wordmark colours
+                 "Time" in the brand orange, which would vanish on an orange
+                 panel. Navy also matches the public site's nav. --}}
+            <div class="p-6 sm:p-8 bg-gradient-to-r from-[#1e3a8a] to-[#172554] text-center">
                 <a href="/" class="inline-block mb-4">
-                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('temp/custom/images/logo.svg')) }}" alt="Logo" class="h-16 mx-auto">
+                    {{-- logo-light.svg is the variant drawn for dark surfaces. --}}
+                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('temp/custom/images/logo-light.svg')) }}" alt="Logo" class="h-16 mx-auto">
                 </a>
                 <h1 class="text-2xl font-bold text-white mb-1">Admin Dashboard</h1>
                 <p class="text-primary-100">Access your administrative controls</p>

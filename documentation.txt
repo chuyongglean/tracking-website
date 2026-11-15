@@ -47,7 +47,7 @@ DB_PASSWORD=your_db_password
 
 Site will be up after configuration.
 Admin login details:
-yoururl/adminlogin/roddylogin
+yoururl/adminlogin/motioncodes
 admin@admin.com
 admin123
 

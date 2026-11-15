@@ -2,17 +2,6 @@
 <div class="sidebar sidebar-style-2" data-background-color="{{ Auth('admin')->User()->dashboard_style }}">
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
         <div class="sidebar-content">
-            <div class="user">
-                <div class="info">
-                    <a data-toggle="collapse" href="#collapseExample" aria-expanded="true">
-                        <span>
-                            {{ Auth('admin')->User()->firstName }} {{ Auth('admin')->User()->lastName }}
-                            <span class="user-level"> Admin</span>
-                        </span>
-                    </a>
-                </div>
-            </div>
-
             <ul class="nav nav-primary">
                 <li class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <a href="{{ url('/admin/dashboard') }}">
@@ -72,7 +61,7 @@
                     </li>
 
                     <li
-                        class="nav-item {{ request()->routeIs('appsettingshow') ? 'active' : '' }} {{ request()->routeIs('termspolicy') ? 'active' : '' }} {{ request()->routeIs('paymentview') ? 'active' : '' }} {{ request()->routeIs('frontpage') ? 'active' : '' }} {{ request()->routeIs('editpaymethod') ? 'active' : '' }}">
+                        class="nav-item {{ request()->routeIs('appsettingshow') ? 'active' : '' }} {{ request()->routeIs('termspolicy') ? 'active' : '' }} {{ request()->routeIs('paymentview') ? 'active' : '' }} {{ request()->routeIs('frontpage') ? 'active' : '' }} {{ request()->routeIs('homepagecontent') ? 'active' : '' }} {{ request()->routeIs('editpaymethod') ? 'active' : '' }}">
                         <a data-toggle="collapse" href="#settings">
                             <i class="fa fa-cog"></i>
                             <p>Settings</p>
@@ -93,6 +82,11 @@
                                 <li>
                                     <a href="{{ route('frontpage') }}">
                                         <span class="sub-item">Front Page Content</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('homepagecontent') }}">
+                                        <span class="sub-item">Home Page</span>
                                     </a>
                                 </li>
                                 <li>
