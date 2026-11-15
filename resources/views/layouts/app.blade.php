@@ -55,16 +55,11 @@
         <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.1/dist/alpine.min.js" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js@3.2.1/dist/chart.min.js"></script>
         {{-- <script src="{{ asset('js/app.js') }}"></script> --}}
-        <!--PayPal-->
-        <script>
-            // Add your client ID and secret
-            var PAYPAL_CLIENT = '{{ $settings->pp_ci }}';
-            var PAYPAL_SECRET = '{{ $settings->pp_cs }}';
-
-            // Point your server to the PayPal API
-            var PAYPAL_ORDER_API = 'https://api.paypal.com/v2/checkout/orders/';
-        </script>
-        <script src="https://www.paypal.com/sdk/js?client-id={{ $settings->pp_ci }}"></script>
+        {{-- A PayPal block used to sit here, left over from the investment
+             script this app was built from. Nothing in the admin uses PayPal,
+             so all it did was request the SDK with an empty client id (a 400
+             on every admin page) and stand ready to print the PayPal secret
+             into the page source if one was ever saved. --}}
     @show
     @livewireStyles
 </head>
@@ -118,7 +113,13 @@
         {{-- atlantis.js is the unminified copy of atlantis.min.js; loading both
              double-binds the sidebar togglers so every click instantly reverts. --}}
         <script src="{{ asset('dash/js/atlantis.min.js') }}"></script>
-        <script src="{{ asset('js/datatable-init.js') }}"></script>
+        {{-- A tag for js/datatable-init.js used to sit here. The file is in
+             public/js and this app serves from the project root, so it was a
+             404 on every deploy and has never run anywhere. It is removed, not
+             repointed, on purpose: had it loaded, it would initialise the
+             shipments table first with searching, paging and the export
+             buttons all switched off, and the setup in dash/js/customs.js that
+             admins actually use today would be skipped. --}}
 
         <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
         </script>

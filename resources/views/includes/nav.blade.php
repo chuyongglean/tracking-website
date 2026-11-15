@@ -20,7 +20,7 @@
             <a href="{{ url('/') }}" class="shrink-0">
                 <img src="{{ $settings->logo
                         ? asset('storage/app/public/'.$settings->logo)
-                        : asset($overlay ? 'temp/custom/images/logo-light.svg' : 'temp/custom/images/logo.svg') }}"
+                        : $hp->logo($overlay ? 'logo-light.svg' : 'logo.svg') }}"
                      alt="{{ $settings->site_name }}"
                      {{-- Sized to the nav capsule's own height (~57px) so the bar
                           reads as one row rather than a small mark beside it. --}}
@@ -136,7 +136,7 @@
                     <div class="flex items-center justify-between px-4 sm:px-6 pt-3">
                         <img src="{{ $settings->logo
                                 ? asset('storage/app/public/'.$settings->logo)
-                                : asset('temp/custom/images/logo-light.svg') }}"
+                                : $hp->logo('logo-light.svg') }}"
                              alt="{{ $settings->site_name }}" class="h-12 w-auto object-contain">
 
                         <button type="button" @click="open = false"

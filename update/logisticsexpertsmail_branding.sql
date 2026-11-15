@@ -2,22 +2,17 @@
 -- Run AFTER `php artisan migrate` + setup_local.sql (or on an existing
 -- database) to point the site identity at the client's brand.
 --
--- Mail from-address/name come from .env (MAIL_FROM_*); they can also be set
--- later in Admin > Settings > Email Settings.
+-- Mail from-address/name come from .env (MAIL_FROM_*). Admin > Settings >
+-- Email Settings does nothing on this schema (the settings table has no
+-- smtp_* columns), so .env is the only place outgoing mail is configured.
 
--- website_theme names a file in two directories, and gold.css exists in both:
---
---   dash/css/gold.css                        the admin skin (layouts/app.blade.php,
---                                            app1.blade.php), built from
---                                            atlantis.min.css with the accent
---                                            mapped to gold
---   themes/purposeTheme/assets/css/gold.css  the purposeTheme skin
---                                            (layouts/dash.blade.php), built
---                                            from blue.css the same way
---
--- The admin gold sits one shade deeper than the public site's accent: its main
--- colour is #a16207 (Tailwind yellow-700), so white button text clears 4.5:1.
--- The public pages use the bright #facc15 with navy text instead.
+-- website_theme names a file in TWO directories: dash/css/ (the admin panel)
+-- and themes/purposeTheme/assets/css/ (the front-end dash layout). gold.css
+-- exists in both, built by `python tools/build_admin_skin.py gold` from the
+-- stock emerald skins. Its main colour is #a16207, the public site's
+-- accent-600, which keeps white button text at 4.9:1. Do not pick blue.css or
+-- green.css here: on this repo blue.css resolves to the emerald skin and
+-- dash/css/green.css is an unrelated teal one, applied to only half the panel.
 UPDATE settings SET
   website_theme = 'gold.css',
   site_name     = 'Logistics Experts Mail',

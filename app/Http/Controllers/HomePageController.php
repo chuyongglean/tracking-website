@@ -30,9 +30,10 @@ class HomePageController extends Controller
         // by Database\Seeders\SampleShipmentSeeder. Read by tracking number
         // rather than by id so it survives a reseed.
         //
-        // Both may legitimately be null: the seeder is optional and will not have
-        // run on a fresh deploy. The section falls back to static sample text in
-        // that case rather than rendering an empty card.
+        // Both may legitimately be null or empty: the seeder is optional, the
+        // deploy script does not run it, and an admin may delete the shipment.
+        // The section then shows a generic journey with no tracking number
+        // rather than an empty card.
         $sampleShipment = User::where('trackingnumber', 'LO-SAMPLE-88729534')->first();
 
         // Oldest first: the section numbers these 1..n and reveals them top down,
@@ -92,9 +93,9 @@ class HomePageController extends Controller
         ));
     }
 
-    public function printnow($id){
+    public function printnow($trackingnumber){
 
-        $user = User::where('id', $id)->first();
+        $user = User::where('trackingnumber', $trackingnumber)->firstOrFail();
 
         return view('home.printinvoice', [
             'title' => 'Print Invoice',

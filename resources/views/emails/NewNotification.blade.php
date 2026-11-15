@@ -22,7 +22,7 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
         .email-header {
-            background-color: #0369a1;
+            background-color: #854d0e;
             color: white;
             padding: 20px;
             text-align: center;
@@ -67,7 +67,7 @@
         }
         .company-name {
             font-weight: 600;
-            color: #0369a1;
+            color: #854d0e;
         }
     </style>
 </head>

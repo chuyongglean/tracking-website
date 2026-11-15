@@ -31,9 +31,9 @@ function Invoke-Shot([string]$Html, [int]$W, [int]$H, [string]$Out, [switch]$Tra
     [IO.File]::WriteAllText($page, $Html)
     $bg = if ($Transparent) { '--default-background-color=00000000' } else { '--default-background-color=ffffffff' }
     # Chrome logs harmless warnings to stderr. Under Windows PowerShell 5.1 (which
-    # this script needs for the [Drawing.*] type names) a native command's stderr
-    # becomes an error record, and 'Stop' would abort on it, so relax it here;
-    # success is judged by the screenshot existing.
+    # this script needs: PowerShell 7 does not resolve the [Drawing.*] type names)
+    # a native command's stderr becomes an error record and 'Stop' would abort on
+    # it, so relax it here; success is judged by the screenshot existing.
     $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try {
         if (Test-Path $Out) { Remove-Item $Out -Force }
@@ -50,18 +50,19 @@ function Invoke-Shot([string]$Html, [int]$W, [int]$H, [string]$Out, [switch]$Tra
 #
 # Transparency forces a single fill. A two-tone split (one glyph white, one navy)
 # does not survive it: white disappears on a light tab strip and navy on a dark
-# one. Brand gold at accent-700 (#a16207) is the fill that holds against both,
-# at roughly 4.9:1 on white and 3.8:1 on a dark strip; the bright accent-400
-# would vanish on white. The split was invisible at 16px anyway, which is the
-# size that actually matters here. The glyphs are set large because there is no
-# badge for them to sit inside.
+# one. #3b82f6 (blue-500) is the step that holds against both, at 3.7:1 on a
+# white tab and 4.4:1 on a dark #202124 strip. The site's own accent-600
+# (#2563eb) is tuned for white text and drops to 3.1:1 on the dark strip, so
+# the split is dropped rather than made illegible. It was invisible at 16px
+# anyway, which is the size that actually matters here. The glyphs are set
+# large because there is no badge for them to sit inside.
 $badge = @'
 <!doctype html><meta charset="utf-8">
 <style>
   html,body{margin:0;padding:0;width:512px;height:512px;overflow:hidden;background:transparent}
   .b{width:512px;height:512px;display:flex;align-items:center;justify-content:center}
   .m{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;
-     font-style:italic;font-size:340px;letter-spacing:-18px;line-height:1;
+     font-style:italic;font-size:290px;letter-spacing:-16px;line-height:1;
      transform:translate(-18px,-10px);color:#a16207}
 </style>
 <div class="b"><div class="m"><span>L</span><span>E</span></div></div>

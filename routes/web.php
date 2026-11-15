@@ -30,7 +30,7 @@ Route::get('request-quote', [HomePageController::class, 'quote_request'])->name(
 Route::post('request-quote', [HomePageController::class, 'sendquote'])->name('sendquote');
 Route::get('services', [HomePageController::class, 'services'])->name('services');
 Route::post('trackingresult', [HomePageController::class, 'trackingresult'])->name('trackingresult');
-Route::get('printnow/{id}', [HomePageController::class, 'printnow'])->name('printnow');
+Route::get('printnow/{trackingnumber}', [HomePageController::class, 'printnow'])->name('printnow');
 
 // Clearance fee payment routes (shipments held at customs)
 Route::get('deposits', [DepositController::class, 'showDepositForm'])->name('home.deposits');

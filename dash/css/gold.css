@@ -8393,7 +8393,7 @@ label.error {
 }
 .selectgroup-button {
   display: block;
-  border: 1px solid rgba(6, 78, 59, 0.12);
+  border: 1px solid rgba(66, 32, 6, 0.12);
   text-align: center;
   padding: 0.375rem 1rem;
   position: relative;
@@ -8532,7 +8532,7 @@ label.error {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 3px;
-  border: 1px solid rgba(6, 78, 59, 0.12);
+  border: 1px solid rgba(66, 32, 6, 0.12);
   color: #fff;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
@@ -8566,7 +8566,7 @@ label.error {
   opacity: 0;
 }
 .imagecheck-figure {
-  border: 1px solid rgba(6, 78, 59, 0.12);
+  border: 1px solid rgba(66, 32, 6, 0.12);
   border-radius: 3px;
   margin: 0;
   position: relative;
@@ -8576,7 +8576,7 @@ label.error {
   box-shadow: 0 0 0 2px rgba(70, 127, 207, 0.25);
 }
 .imagecheck-input:checked ~ .imagecheck-figure {
-  border-color: rgba(6, 78, 59, 0.24);
+  border-color: rgba(66, 32, 6, 0.24);
 }
 .imagecheck-figure:before {
   content: "";

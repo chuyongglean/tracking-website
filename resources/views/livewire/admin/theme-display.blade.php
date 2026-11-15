@@ -19,6 +19,36 @@
             <div class="col-md-4 p-2">
                 <div class="flex-wrap btn-group-toggle d-flex justify-content-around" data-toggle="buttons">
                     <label
+                        class="mb-2 shadow btn {{ $settings->website_theme == 'gold.css' ? 'active border border-primary' : '' }}"
+                        wire:click="setTheme('gold.css')">
+                        <img src="{{ asset('dash/images/gold.png') }}" class="img-fluid">
+                        <input type="radio" name="theme" value="gold.css" autocomplete="off">
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-4 p-2">
+                <div class="flex-wrap btn-group-toggle d-flex justify-content-around" data-toggle="buttons">
+                    <label
+                        class="mb-2 shadow btn {{ $settings->website_theme == 'violet.css' ? 'active border border-primary' : '' }}"
+                        wire:click="setTheme('violet.css')">
+                        <img src="{{ asset('dash/images/violet.png') }}" class="img-fluid">
+                        <input type="radio" name="theme" value="violet.css" autocomplete="off">
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-4 p-2">
+                <div class="flex-wrap btn-group-toggle d-flex justify-content-around" data-toggle="buttons">
+                    <label
+                        class="mb-2 shadow btn {{ $settings->website_theme == 'red.css' ? 'active border border-primary' : '' }}"
+                        wire:click="setTheme('red.css')">
+                        <img src="{{ asset('dash/images/red.png') }}" class="img-fluid">
+                        <input type="radio" name="theme" value="red.css" autocomplete="off">
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-4 p-2">
+                <div class="flex-wrap btn-group-toggle d-flex justify-content-around" data-toggle="buttons">
+                    <label
                         class="mb-2 shadow btn {{ $settings->website_theme == 'orange.css' ? 'active border border-primary' : '' }}"
                         wire:click="setTheme('orange.css')">
                         <img src="{{ asset('dash/images/orange.png') }}" class="img-fluid">

@@ -40,11 +40,15 @@ if (Auth('admin')->User()->dashboard_style != 'dark') {
                                     value="{{ Auth('admin')->User()->phone }}"> <br>
 
                                 <h5 class="">Two Factor Authentication</h5>
+                                {{-- The current state is the selected option. It used to be
+                                     a blank first option holding the raw column value, which
+                                     posted that raw value (or nothing) back on every save. --}}
+                                @php $twofaOn = Auth('admin')->User()->enable_2fa === 'enabled'; @endphp
                                 <select class="form-control  " name="token">
-                                    <option>{{ Auth('admin')->User()->enable_2fa }}</option>
-                                    <option value="enabled">Enable</option>
-                                    <option value="disabled">Disable</option>
-                                </select><br>
+                                    <option value="enabled" {{ $twofaOn ? 'selected' : '' }}>Enabled</option>
+                                    <option value="disabled" {{ $twofaOn ? '' : 'selected' }}>Disabled</option>
+                                </select>
+                                <small class="text-muted">When enabled, a login code is emailed to your admin address at every sign in. Outgoing mail must be working first.</small><br><br>
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                 <input type="submit" class="btn btn-primary" value="Update">
                             </form>

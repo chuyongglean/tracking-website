@@ -73,19 +73,34 @@ class LoginController extends Controller
             if($user->enable_2fa == "enabled"){
 
                 $token  = mt_rand(10000,99999);
+                // Expire any earlier verification too. The middleware only
+                // asks for the code once token_2fa_expiry has passed, so a
+                // second login inside the old window would skip the check.
                 Admin::where('id', $user->id)
                 ->update([
                     'token_2fa' => $token,
                     'pass_2fa' =>'false',
-                ]);      
+                    'token_2fa_expiry' => \Carbon\Carbon::now()->subSecond(),
+                ]);
                 $settings=Settings::where('id', '=', '1')->first();
                 $objDemo = new \stdClass();
                 $objDemo->message = $token;
                 $objDemo->sender = $settings->site_name;
                 $objDemo->subject = "Two Factor Code";
                 $objDemo->date = \Carbon\Carbon::Now();
-                Mail::bcc("$useremail")->send(new Twofa($objDemo));
-                
+                // If the code cannot be sent the admin has no way to finish
+                // logging in. Say so on the login form instead of a 500, and
+                // do not leave a half authenticated session behind.
+                try {
+                    Mail::bcc("$useremail")->send(new Twofa($objDemo));
+                } catch (\Throwable $e) {
+                    report($e);
+                    Auth::guard('admin')->logout();
+                    return back()->withErrors([
+                        'email' => 'Your login code could not be emailed, so you were not signed in. Please try again shortly.',
+                    ]);
+                }
+
                 return redirect()->intended('/admin/2fa');
             } 
 

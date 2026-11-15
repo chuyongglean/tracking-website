@@ -44,7 +44,7 @@
                     <div class="col-12 d-flex justify-content-start ">
                         <!-- Logo Area -->
                         <div class="logo ">
-                            <a href="/"><img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo.svg') }}" style="height:50px;" alt=""></a>
+                            <a href="/"><img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : $hp->logo('logo.svg') }}" style="height:50px;" alt=""></a>
                         </div>
                       
                         <!-- Top Contact Info -->

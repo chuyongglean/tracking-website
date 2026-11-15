@@ -80,7 +80,10 @@
                         100px.)</h5>
                     <input name="logo" class="form-control " type="file">
                     <div class="text-center border p-2 mt-2 rounded-none">
-                        <img src="{{ asset('storage/app/public/' . $settings->logo) }}" alt=""
+                        {{-- With nothing uploaded this used to request the bare
+                             storage folder (a 404). Show the file the site
+                             really falls back to instead. --}}
+                        <img src="{{ $settings->logo ? asset('storage/app/public/' . $settings->logo) : $hp->logo('logo.svg') }}" alt=""
                             class="w-25 img-fluid">
                     </div>
                 </div>
@@ -89,7 +92,7 @@
                         height 32px.)</h5>
                     <input name="favicon" class="form-control " type="file">
                     <div class="text-center border p-2 mt-2 rounded-none">
-                        <img src="{{ asset('storage/app/public/' . $settings->favicon) }}" alt=""
+                        <img src="{{ $settings->favicon ? asset('storage/app/public/' . $settings->favicon) : asset('temp/custom/images/favicon.png') }}" alt=""
                             class="w-25 img-fluid">
                     </div>
                 </div>

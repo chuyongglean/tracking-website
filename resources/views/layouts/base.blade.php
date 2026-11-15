@@ -10,6 +10,7 @@
      <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="description" content="{{$settings->site_name}} is a global logistics service provider offering premium shipping, courier, and tracking services worldwide." />
     <meta name="keywords" content="logistics, shipping, freight, courier, transport, global delivery, package tracking" />
     <meta name="author" content="{{$settings->site_name}}" />
@@ -348,14 +349,25 @@
         });
     </script>
 
-    <!-- Heroicons -->
-    <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
 
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link href="{{ $settings->favicon ? asset('storage/app/public/'.$settings->favicon) : asset('temp/custom/images/favicon.png') }}" rel="shortcut icon">
-    <title>Welcome to {{$settings->site_name}} - Premium Global Shipping Solutions</title>
+    {{-- Every view sets a `title` section, but this tag used to be hardcoded, so
+         all pages shared one title and the Site Title at Admin > Settings did
+         nothing. A section given as a string is already escaped by Blade,
+         hence the raw echo; the site name is escaped here. --}}
+    @php
+        $pageTitle = trim($__env->yieldContent('title'));
+        $siteName = e($settings->site_name);
+        if ($pageTitle === '') {
+            $pageTitle = "Welcome to {$siteName} - Premium Global Shipping Solutions";
+        } elseif (strpos($pageTitle, $siteName) === false) {
+            $pageTitle .= " | {$siteName}";
+        }
+    @endphp
+    <title>{!! $pageTitle !!}</title>
 
     <script>
         tailwind.config = {
@@ -385,9 +397,19 @@
                             800: '#1e40af',
                             900: '#172554',
                         },
-                        // Brand gold for calls to action and highlights.
-                        // Pair with dark blue text, never white: white on any
-                        // shade up to 600 is under 3:1. For text on white use 700.
+                        // Brand gold for calls to action and highlights. Pair
+                        // 300/400 with dark blue text (400 #facc15 is 11:1
+                        // under primary-900) and 600/700 with white. Stock
+                        // Tailwind yellow up to 500; from 600 it runs one step
+                        // deeper (600 is yellow-700 #a16207, 4.9:1 under white;
+                        // 700 is yellow-800 #854d0e, 7.3:1), because stock
+                        // yellow-600 is only 2.9:1 under white and the inner
+                        // pages put white text on accent-600 throughout. Text
+                        // on white or on a tinted panel uses 700.
+                        //
+                        // The previous accent (blue) shared hex values with
+                        // the primary navy above, so colours were swapped
+                        // inside this block only, never by a file-wide map.
                         accent: {
                             50: '#fefce8',
                             100: '#fef9c3',
@@ -395,10 +417,10 @@
                             300: '#fde047',
                             400: '#facc15',
                             500: '#eab308',
-                            600: '#ca8a04',
-                            700: '#a16207',
-                            800: '#854d0e',
-                            900: '#713f12',
+                            600: '#a16207',
+                            700: '#854d0e',
+                            800: '#713f12',
+                            900: '#422006',
                         },
                         secondary: {
                             50: '#f8fafc',
@@ -750,7 +772,10 @@
             width: 14px;
             height: 14px;
             border-radius: 9999px;
-            background-color: #eab308;
+            /* accent-600, the step every other accent fill uses. These dots
+               are the only thing on a white overlay, where #a16207 is 4.9:1;
+               the bright 400 would be 1.5:1 and vanish. */
+            background-color: #a16207;
             /* The universal `* { transition: all .3s }` above would otherwise
                fight the keyframe on transform/opacity. */
             transition: none;
@@ -785,6 +810,15 @@
             }
         }
 
+        /* Phones see a narrow portrait slice of the hero photo. The home view
+           sets --hero-focus from the photo's phone_focus in config/homepage.php
+           so the slice lands on the subject; wider screens stay centred. */
+        @media (max-width: 639px) {
+            .hero-photo {
+                object-position: var(--hero-focus, 50% 50%);
+            }
+        }
+
     </style>
 </head>
 
@@ -808,16 +842,17 @@
         @yield('content')
 
         <!-- Footer -->
-        {{-- Light footer following the reference's shape: link columns, then a
-             logo and copyright row beside a contact prompt, then a slim bottom
-             bar. Every link points at a route that actually exists on this app;
+        {{-- Dark footer (primary navy) following the reference's shape: link
+             columns, then a logo and copyright row beside a contact prompt, then
+             a slim bottom bar. Text is gray-300 / gray-400 on navy (10:1 and
+             6:1), links brighten to accent-300, and the rules are white at 10%. Every link points at a route that actually exists on this app;
              there are no social columns in settings, so no social icons rather
              than dead placeholder links. Lives in the base layout, so this is
              the footer for every public page. --}}
         {{-- pb clears the fixed language switcher, which floats 26px off the
              bottom-left at 42px tall and otherwise sits on top of the "Terms of
              use" link, on every page. --}}
-        <footer class="bg-white pt-20 pb-24 lg:pt-[115px]">
+        <footer class="bg-primary-900 text-gray-300 pt-20 pb-24 lg:pt-[115px]">
             <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
                 <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
@@ -843,11 +878,11 @@
                         ],
                     ] as $group => $links)
                         <div>
-                            <h4 class="font-heading text-lg font-semibold text-gray-900">{{ $group }}</h4>
+                            <h4 class="font-heading text-lg font-semibold text-white">{{ $group }}</h4>
                             <ul class="mt-5 space-y-3">
                                 @foreach ($links as [$label, $path])
                                     <li>
-                                        <a href="{{ url($path) }}" class="text-base text-gray-600 transition hover:text-accent-700">{{ $label }}</a>
+                                        <a href="{{ url($path) }}" class="text-base text-gray-300 transition hover:text-accent-300">{{ $label }}</a>
                                     </li>
                                 @endforeach
                             </ul>
@@ -855,19 +890,20 @@
                     @endforeach
                 </div>
 
-                <div class="mt-16 flex flex-col gap-10 border-t border-gray-200 pt-12 lg:mt-24 lg:flex-row lg:items-end lg:justify-between">
+                <div class="mt-16 flex flex-col gap-10 border-t border-white/10 pt-12 lg:mt-24 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        {{-- Standard wordmark: this footer sits on white, unlike the
-                             old dark one, so no inversion is needed. --}}
-                        <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo.svg') }}"
+                        {{-- Light wordmark: this footer is navy, so the standard
+                             navy-on-white mark would vanish. An uploaded logo is
+                             used as it is, the same as the mobile menu does. --}}
+                        <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : $hp->logo('logo-light.svg') }}"
                              alt="{{ $settings->site_name }}" class="h-14 w-auto" loading="lazy">
-                        <p class="mt-4 text-sm text-gray-500">
-                            Copyright &copy; <span class="font-semibold text-gray-700">{{ $settings->site_name }}</span> {{ date('Y') }} | All rights reserved
+                        <p class="mt-4 text-sm text-gray-400">
+                            Copyright &copy; <span class="font-semibold text-gray-200">{{ $settings->site_name }}</span> {{ date('Y') }} | All rights reserved
                         </p>
                     </div>
 
                     <div class="lg:text-right">
-                        <p class="font-heading text-2xl sm:text-3xl font-light tracking-[-0.03em] text-gray-900">Ready to ship smarter?</p>
+                        <p class="font-heading text-2xl sm:text-3xl font-light tracking-[-0.03em] text-white">Ready to ship smarter?</p>
 
                         {{-- Same two-block button as the nav and CTA --}}
                         <a href="{{ url('/contact') }}"
@@ -880,18 +916,18 @@
                     </div>
                 </div>
 
-                <div class="mt-12 flex flex-col items-center gap-4 border-t border-gray-200 py-7 text-sm text-gray-500 sm:flex-row sm:justify-between">
+                <div class="mt-12 flex flex-col items-center gap-4 border-t border-white/10 py-7 text-sm text-gray-400 sm:flex-row sm:justify-between">
                     <div class="flex items-center gap-6">
-                        <a href="{{ url('/terms') }}" class="transition hover:text-accent-700">Terms of use</a>
-                        <a href="{{ url('/privacy') }}" class="transition hover:text-accent-700">Privacy</a>
+                        <a href="{{ url('/terms') }}" class="transition hover:text-accent-300">Terms of use</a>
+                        <a href="{{ url('/privacy') }}" class="transition hover:text-accent-300">Privacy</a>
                     </div>
 
-                    <a href="mailto:{{ $settings->contact_email }}" class="transition hover:text-accent-700">{{ $settings->contact_email }}</a>
+                    <a href="mailto:{{ $settings->contact_email }}" class="transition hover:text-accent-300">{{ $settings->contact_email }}</a>
 
                     @if ($settings->whatsapp)
                         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp) }}"
                            target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-2 transition hover:text-accent-700">
+                           class="inline-flex items-center gap-2 transition hover:text-accent-300">
                             <i class="fab fa-whatsapp text-base"></i>{{ $settings->whatsapp }}
                         </a>
                     @else

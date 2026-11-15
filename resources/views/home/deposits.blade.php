@@ -4,7 +4,7 @@
 
 <div x-data="courierPayment()">
     <!-- Hero Header -->
-    <div class="bg-gradient-to-r from-blue-700 to-indigo-900 relative overflow-hidden">
+    <div class="bg-gradient-to-r from-accent-700 to-accent-900 relative overflow-hidden">
         <div class="absolute inset-0 bg-pattern opacity-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10">
             <div class="text-center">
@@ -17,7 +17,7 @@
                 <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">
                     Shipment Clearance Payment
                 </h1>
-                <p class="text-blue-100 text-lg max-w-2xl mx-auto">
+                <p class="text-accent-100 text-lg max-w-2xl mx-auto">
                     Complete your payment securely to clear your shipment from customs and continue delivery
                 </p>
             </div>
@@ -45,7 +45,7 @@
                 <div class="flex items-center justify-between max-w-4xl mx-auto">
                     <!-- Step 1 -->
                     <div class="flex flex-col items-center">
-                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center mb-2 shadow-lg">
+                        <div class="w-12 h-12 rounded-full bg-accent-600 text-white flex items-center justify-center mb-2 shadow-lg">
                             <span class="text-lg font-bold">1</span>
                         </div>
                         <div class="text-center">
@@ -55,11 +55,11 @@
                     </div>
                     
                     <!-- Connector -->
-                    <div class="h-1 w-24 bg-blue-600"></div>
+                    <div class="h-1 w-24 bg-accent-600"></div>
                     
                     <!-- Step 2 -->
                     <div class="flex flex-col items-center">
-                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center mb-2 shadow-lg">
+                        <div class="w-12 h-12 rounded-full bg-accent-600 text-white flex items-center justify-center mb-2 shadow-lg">
                             <span class="text-lg font-bold">2</span>
                         </div>
                         <div class="text-center">
@@ -89,10 +89,10 @@
                 <!-- Payment Form Card -->
                 <div class="lg:col-span-2">
                     <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
-                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 px-6 py-5 border-b border-gray-200 dark:border-gray-800">
+                        <div class="bg-gradient-to-r from-accent-50 to-accent-50 dark:from-accent-900/20 dark:to-accent-900/20 px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                             <div class="flex items-center justify-between">
                                 <h2 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
                                     Shipment Clearance Payment
@@ -108,10 +108,10 @@
                         
                         <div class="p-6">
                                 <!-- Payment Information -->
-                            <div class="mb-8 p-5 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
+                            <div class="mb-8 p-5 bg-accent-50 dark:bg-accent-900/20 rounded-xl border border-accent-100 dark:border-accent-800">
                                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
                                     <div>
-                                        <p class="text-sm text-blue-700 dark:text-blue-400 mb-1">Payment For</p>
+                                        <p class="text-sm text-accent-700 dark:text-accent-400 mb-1">Payment For</p>
                                         <h3 class="text-lg font-bold text-gray-900 dark:text-white">Shipment Clearance & Processing</h3>
                                         @if(isset($tracking))
                                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -145,17 +145,17 @@
                                                        class="peer absolute opacity-0" {{ $index === 0 ? 'checked' : '' }}>
                                                 <label for="method-{{ $index }}" 
                                                        class="flex items-center p-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 
-                                                              rounded-lg cursor-pointer transition-all peer-checked:border-blue-500 dark:peer-checked:border-blue-500 
-                                                              peer-checked:bg-blue-50 dark:peer-checked:bg-blue-900/20 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 peer-checked:text-blue-600 dark:peer-checked:text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                              rounded-lg cursor-pointer transition-all peer-checked:border-accent-600 dark:peer-checked:border-accent-600 
+                                                              peer-checked:bg-accent-50 dark:peer-checked:bg-accent-900/20 hover:bg-gray-50 dark:hover:bg-gray-700">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 peer-checked:text-accent-700 dark:peer-checked:text-accent-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                                                     </svg>
-                                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300 peer-checked:text-blue-700 dark:peer-checked:text-blue-400">
+                                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300 peer-checked:text-accent-700 dark:peer-checked:text-accent-400">
                                                         {{ $method->name }}
                                                     </span>
                                                 </label>
-                                                <div class="absolute top-4 right-4 w-4 h-4 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-full peer-checked:border-blue-500 dark:peer-checked:border-blue-500 peer-checked:flex peer-checked:items-center peer-checked:justify-center hidden">
-                                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                                <div class="absolute top-4 right-4 w-4 h-4 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-full peer-checked:border-accent-600 dark:peer-checked:border-accent-600 peer-checked:flex peer-checked:items-center peer-checked:justify-center hidden">
+                                                    <div class="w-2 h-2 bg-accent-600 rounded-full"></div>
                                                 </div>
                                             </div>
                                         @empty
@@ -187,7 +187,7 @@
                                                value="{{ $prefilled_amount ?? '' }}"
                                                {{ $prefilled_amount ? 'readonly' : '' }}
                                                class="block w-full pl-10 pr-4 py-3.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700
-                                                     rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors
+                                                     rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-accent-600 focus:border-accent-600 transition-colors
                                                      {{ $prefilled_amount ? 'bg-gray-50 dark:bg-gray-900' : '' }}">
                                     </div>
                                     @if(!$prefilled_amount)
@@ -237,7 +237,7 @@
                                                    required
                                                    value="{{ $name ?? '' }}"
                                                    placeholder="Enter recipient name"
-                                                   class="block w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                                   class="block w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-accent-600 focus:border-accent-600 transition-colors">
                                         </div>
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
@@ -249,7 +249,7 @@
                                                    required
                                                    value="{{ $email ?? '' }}"
                                                    placeholder="Enter recipient email address"
-                                                   class="block w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                                   class="block w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-accent-600 focus:border-accent-600 transition-colors">
                                         </div>
                                     </div>
                                 </div>
@@ -258,7 +258,7 @@
                                 <!-- Submit Button -->
                                 <div class="pt-4">
                                     <button type="submit"
-                                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center">
+                                            class="w-full bg-accent-600 hover:bg-accent-700 text-white font-medium py-3.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                                         </svg>
@@ -274,7 +274,7 @@
                 <div class="space-y-6">
                     <!-- Clearance Process Information -->
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
-                        <div class="bg-blue-600 px-6 py-4">
+                        <div class="bg-accent-600 px-6 py-4">
                             <h3 class="text-lg font-semibold text-white flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -285,8 +285,8 @@
                         <div class="p-6">
                             <div class="space-y-4">
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900 flex-shrink-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-accent-100 dark:bg-accent-900 flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                                         </svg>
                                     </div>
@@ -299,8 +299,8 @@
                                 </div>
                                 
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900 flex-shrink-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-accent-100 dark:bg-accent-900 flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                     </div>
@@ -313,8 +313,8 @@
                                 </div>
                                 
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900 flex-shrink-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-accent-100 dark:bg-accent-900 flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                                         </svg>
                                     </div>
@@ -329,7 +329,7 @@
                             
                             <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
                                 <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-3">Need Assistance?</h4>
-                                <a href="#" class="inline-flex items-center text-sm text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                                <a href="#" class="inline-flex items-center text-sm text-accent-700 hover:text-accent-600 dark:text-accent-400 dark:hover:text-accent-300">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>

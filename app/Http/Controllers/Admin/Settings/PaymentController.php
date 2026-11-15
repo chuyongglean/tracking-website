@@ -61,7 +61,9 @@ class PaymentController extends Controller
 
     public function editmethod($id)
     {
-        $paymethod = Wdmethod::where('id', $id)->first();
+        // A stale or mistyped id is a 404, not a 500 from the view reading
+        // properties off null.
+        $paymethod = Wdmethod::findOrFail($id);
 
         return view('admin.Settings.PaymentSettings.editpaymethod', [
             'title' => 'Update Payment Method',

@@ -164,7 +164,7 @@
     }
 
     .card-list a:hover .shipment-go {
-        color: #1d4ed8;
+        color: #a16207;
         transform: translateX(3px);
     }
 </style>

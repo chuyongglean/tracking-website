@@ -50,7 +50,12 @@ class HomepageContent
     {
         // Some of these breaks are wanted only above a breakpoint, where the
         // line is long enough to need one, so the caller can class the <br>.
-        $break = $breakClass === '' ? '<br>' : '<br class="' . e($breakClass) . '">';
+        // A classed break gets a real space in front of it: where the class
+        // hides the <br>, nothing else separates the last word of one line
+        // from the first of the next, so the stats heading read "yourbusiness"
+        // on a phone. Where the <br> shows, the space at the line end is
+        // collapsed and changes nothing.
+        $break = $breakClass === '' ? '<br>' : ' <br class="' . e($breakClass) . '">';
 
         $text = str_replace("\r\n", "\n", $this->text($key));
 
@@ -86,6 +91,9 @@ class HomepageContent
      *   alt     admin's alt text, else the registry's
      *   exists  false when neither an upload nor a bundled file is present,
      *           which the services rail uses to show its "Photo to come" card
+     *   focus   object-position for phones, from the registry's phone_focus,
+     *           or '' (centred). Bundled artwork only: the registry knows
+     *           where the subject sits in its own photo, not in an upload.
      *
      * An uploaded file is one format only, so 'sources' is empty for it: the
      * browser simply takes the <img>.
@@ -103,6 +111,7 @@ class HomepageContent
                 'sources' => [],
                 'alt'     => $title ?? $alt,
                 'exists'  => true,
+                'focus'   => '',
             ];
         }
 
@@ -133,6 +142,7 @@ class HomepageContent
             'sources' => $sources,
             'alt'     => $alt,
             'exists'  => is_file(base_path($file)),
+            'focus'   => (string) $this->field($key, 'phone_focus', ''),
         ];
     }
 
@@ -251,6 +261,19 @@ class HomepageContent
         } catch (\Throwable $e) {
             return [];
         }
+    }
+
+    /**
+     * URL of a bundled brand file (logo.svg, logo-light.svg) with its
+     * modification time appended. The wordmark has been redrawn under the
+     * same filename, and the host sends a week-long cache header, so a plain
+     * asset() URL left returning visitors on the old mark.
+     */
+    public function logo(string $file = 'logo.svg'): string
+    {
+        $relative = 'temp/custom/images/' . $file;
+
+        return $this->version(base_path($relative), asset($relative));
     }
 
     /**

@@ -1,5 +1,7 @@
 @extends('layouts.base')
 
+@section('title', 'Tracking result')
+
 @section('content')
 <!-- Add Leaflet CSS and JS for a free, open-source mapping solution -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -29,6 +31,55 @@
     .leaflet-pane {
         z-index: 1;
     }
+
+    /* In-flight plane. The one on the progress bar rides out to the
+       percentage reached and the one on the map flies from the origin to
+       where the shipment is now. Both are moved by the script at the foot
+       of this view, so they opt out of the layout's universal
+       `* { transition: all .3s }`, which would otherwise drag a frame
+       behind. The inner wrapper carries a small jitter so the plane always
+       reads as moving, even once it has stopped at its mark. */
+    [data-ship-progress-fill],
+    [data-ship-progress-plane],
+    .ship-map-plane-icon {
+        transition: none !important;
+    }
+    .ship-map-plane-icon {
+        background: transparent;
+        border: 0;
+    }
+    .ship-map-plane {
+        width: 36px;
+        height: 36px;
+        transition: transform .6s ease;
+        will-change: transform;
+        filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, .35));
+    }
+    .ship-map-plane .ship-plane-shake,
+    .ship-map-plane svg {
+        width: 100%;
+        height: 100%;
+    }
+    .ship-plane-shake {
+        display: block;
+        animation: ship-plane-shake .4s linear infinite;
+    }
+    @keyframes ship-plane-shake {
+        0%   { transform: translate(0, 0) rotate(0deg); }
+        20%  { transform: translate(.6px, -1.1px) rotate(-2deg); }
+        40%  { transform: translate(-.5px, .8px) rotate(1.5deg); }
+        60%  { transform: translate(.8px, .5px) rotate(-1deg); }
+        80%  { transform: translate(-.7px, -.7px) rotate(2deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .ship-plane-shake {
+            animation: none;
+        }
+        .ship-map-plane {
+            transition: none;
+        }
+    }
 </style>
 
 <div class="bg-gray-50 py-8 md:py-12">
@@ -36,7 +87,7 @@
         <div x-data="{ loading: true }" x-init="setTimeout(() => loading = false, 800)">
             <!-- Loading State -->
             <div x-show="loading" class="flex flex-col items-center justify-center p-8 bg-white rounded-xl shadow-lg">
-                <div class="w-16 h-16 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <div class="w-16 h-16 border-4 border-accent-600 border-t-transparent rounded-full animate-spin mb-4"></div>
                 <h4 class="text-lg font-medium text-gray-700">
                     Fetching Result for Tracking Number: {{ $courier->trackingnumber }}...
                 </h4>
@@ -51,11 +102,11 @@
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-6">
                     <div>
                         <div class="flex items-center space-x-2 mb-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line><circle cx="18.5" cy="15.5" r="2.5"></circle><path d="M20.27 17.27 22 19"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line><circle cx="18.5" cy="15.5" r="2.5"></circle><path d="M20.27 17.27 22 19"></path></svg>
                             <h1 class="text-2xl font-bold text-gray-800">Shipment Tracking</h1>
                         </div>
                         <div class="flex items-center space-x-2 text-sm text-gray-600">
-                            <a href="/" class="flex items-center hover:text-primary-600 transition-colors">
+                            <a href="/" class="flex items-center hover:text-accent-700 transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                                 Home
                             </a>
@@ -64,7 +115,7 @@
                         </div>
                     </div>
                     <div class="mt-4 md:mt-0">
-                        <a href="/" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all">
+                        <a href="/" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-accent-600 hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-600 transition-all">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
                             Back to Home
                         </a>
@@ -73,7 +124,7 @@
 
                 <!-- Tracking Summary Card -->
                 <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-                    <div class="px-6 py-5 border-b border-gray-200 bg-gradient-to-r from-primary-700 to-primary-600">
+                    <div class="px-6 py-5 border-b border-gray-200 bg-gradient-to-r from-accent-700 to-accent-600">
                         <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                             <div class="mb-4 md:mb-0">
                                 <div class="flex items-center">
@@ -82,7 +133,7 @@
                                 </div>
                                 <div class="mt-2 font-mono text-2xl md:text-3xl font-bold text-white opacity-90 flex items-center">
                                     {{ $courier->trackingnumber }}
-                                    <span class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-primary-800">
+                                    <span class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-accent-800">
                                         Verified
                                     </span>
                                 </div>
@@ -107,8 +158,8 @@
                     <div class="p-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                             <!-- Sender Information -->
-                            <div class="space-y-3 bg-primary-50/60 p-4 rounded-lg border border-primary-100">
-                                <div class="flex items-center text-primary-600 mb-2">
+                            <div class="space-y-3 bg-accent-50/60 p-4 rounded-lg border border-accent-100">
+                                <div class="flex items-center text-accent-700 mb-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                     <h3 class="text-base font-semibold">Sender Information</h3>
                                 </div>
@@ -129,8 +180,8 @@
                             </div>
 
                             <!-- Receiver Information -->
-                            <div class="space-y-3 bg-primary-50/60 p-4 rounded-lg border border-primary-100">
-                                <div class="flex items-center text-primary-600 mb-2">
+                            <div class="space-y-3 bg-accent-50/60 p-4 rounded-lg border border-accent-100">
+                                <div class="flex items-center text-accent-700 mb-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                     <h3 class="text-base font-semibold">Receiver Information</h3>
                                 </div>
@@ -155,8 +206,8 @@
                             </div>
 
                             <!-- Shipment Details -->
-                            <div class="space-y-3 bg-primary-50/60 p-4 rounded-lg border border-primary-100">
-                                <div class="flex items-center text-primary-600 mb-2">
+                            <div class="space-y-3 bg-accent-50/60 p-4 rounded-lg border border-accent-100">
+                                <div class="flex items-center text-accent-700 mb-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
                                     <h3 class="text-base font-semibold">Shipment Details</h3>
                                 </div>
@@ -180,8 +231,8 @@
                             </div>
 
                             <!-- Status Information -->
-                            <div class="space-y-3 bg-primary-50/60 p-4 rounded-lg border border-primary-100">
-                                <div class="flex items-center text-primary-600 mb-2">
+                            <div class="space-y-3 bg-accent-50/60 p-4 rounded-lg border border-accent-100">
+                                <div class="flex items-center text-accent-700 mb-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
                                     <h3 class="text-base font-semibold">Status Information</h3>
                                 </div>
@@ -189,7 +240,7 @@
                                     <div class="flex items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 mr-2 flex-shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
                                         <span class="text-gray-500 mr-2">Status:</span>
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $courier->status === 'Delivered' ? 'bg-green-100 text-green-800' : ($courier->status === 'Custom Hold' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $courier->status === 'Delivered' ? 'bg-green-100 text-green-800' : ($courier->status === 'Custom Hold' ? 'bg-orange-100 text-orange-800' : 'bg-accent-100 text-accent-800') }}">
                                             {{ $courier->status }}
                                         </span>
                                     </div>
@@ -211,6 +262,53 @@
                     </div>
                     <div class="p-6">
                         @php
+                            // Delivery progress as a percentage. Nothing on the shipment
+                            // stores one, so it comes from the furthest step reached, the
+                            // same reading the step tracker below gives: the current status
+                            // sets it, and an earlier leg that got further (customs cleared,
+                            // now on the final leg) keeps it from going backwards. The plane
+                            // on the bar and the one on the map both ride on this number.
+                            $progressScale = [
+                                'Order Confirmed'   => 8,
+                                'Picked by Courier' => 30,
+                                'On The Way'        => 55,
+                                'Custom Hold'       => 78,
+                                'Delivered'         => 100,
+                            ];
+                            $progressPercent = $progressScale[$courier->status] ?? 8;
+                            if ($courier->status !== 'Delivered') {
+                                foreach ($tracks as $t) {
+                                    if ($t->status !== 'Delivered' && ($progressScale[$t->status] ?? 0) > $progressPercent) {
+                                        $progressPercent = $progressScale[$t->status];
+                                    }
+                                }
+                                if ($courier->status === 'On The Way' && $tracks->contains('status', 'Custom Hold')) {
+                                    $progressPercent = 90; // cleared customs, on the final leg
+                                }
+                            }
+                            // green-500 once delivered, orange-500 in customs, accent-600 otherwise:
+                            // the same colours the step tracker paints those states in
+                            $progressColor = $courier->status === 'Delivered' ? '#22c55e'
+                                : ($courier->status === 'Custom Hold' ? '#f97316' : '#a16207');
+                        @endphp
+
+                        <!-- Delivery progress: the plane rides out to the percentage reached and stops there -->
+                        <div class="mb-10" data-ship-progress data-percent="{{ $progressPercent }}">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-medium text-gray-700">Delivery progress</span>
+                                <span class="text-sm font-semibold text-gray-900"><span data-ship-progress-value>0</span>%</span>
+                            </div>
+                            <div class="relative h-3 rounded-full bg-gray-200" role="progressbar" aria-label="Delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $progressPercent }}">
+                                <div class="absolute inset-y-0 left-0 rounded-full" data-ship-progress-fill style="width: 0%; background-color: {{ $progressColor }};"></div>
+                                <span class="absolute top-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-gray-900/10" data-ship-progress-plane style="left: 0%; color: {{ $progressColor }};">
+                                    <span class="ship-plane-shake">
+                                        <svg data-ship-plane-svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M62 32c0-3-4-5-8-5H40L22 6h-7l9 21H12L6 20H2l3 12-3 12h4l6-7h12l-9 21h7l18-21h14c4 0 8-2 8-5z"/></svg>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+
+                        @php
                             // Check if any track has a specific status
                             $hasPickedByCourier = $tracks->contains('status', 'Picked by Courier');
                             $hasOnTheWay = $tracks->contains('status', 'On The Way');
@@ -222,13 +320,13 @@
                             <!-- Progress Lines -->
                             <div class="hidden md:flex absolute top-1/2 left-0 w-full h-1 transform -translate-y-1/2 z-0">
                                 <!-- Line 1: Order Confirmed to Picked -->
-                                <div class="h-full flex-1 {{ $hasPickedByCourier ? 'bg-primary-600' : 'bg-gray-200' }}"></div>
+                                <div class="h-full flex-1 {{ $hasPickedByCourier ? 'bg-accent-600' : 'bg-gray-200' }}"></div>
 
                                 <!-- Line 2: Picked to On The Way -->
-                                <div class="h-full flex-1 {{ $hasOnTheWay ? 'bg-primary-600' : 'bg-gray-200' }}"></div>
+                                <div class="h-full flex-1 {{ $hasOnTheWay ? 'bg-accent-600' : 'bg-gray-200' }}"></div>
 
                                 <!-- Line 3: On The Way to Custom Hold -->
-                                <div class="h-full flex-1 {{ $hasCustomHold ? 'bg-amber-500' : 'bg-gray-200' }}"></div>
+                                <div class="h-full flex-1 {{ $hasCustomHold ? 'bg-orange-500' : 'bg-gray-200' }}"></div>
 
                                 <!-- Line 4: Custom Hold to Delivered -->
                                 <div class="h-full flex-1 {{ $hasDelivered ? 'bg-green-500' : 'bg-gray-200' }}"></div>
@@ -237,13 +335,13 @@
                             <!-- Mobile Progress Line with Colored Segments -->
                             <div class="md:hidden absolute top-0 left-8 h-full z-0 flex flex-col">
                                 <!-- Line 1: To Picked -->
-                                <div class="w-1 flex-1 {{ $hasPickedByCourier ? 'bg-primary-600' : 'bg-gray-200' }}"></div>
+                                <div class="w-1 flex-1 {{ $hasPickedByCourier ? 'bg-accent-600' : 'bg-gray-200' }}"></div>
 
                                 <!-- Line 2: To On The Way -->
-                                <div class="w-1 flex-1 {{ $hasOnTheWay ? 'bg-primary-600' : 'bg-gray-200' }}"></div>
+                                <div class="w-1 flex-1 {{ $hasOnTheWay ? 'bg-accent-600' : 'bg-gray-200' }}"></div>
 
                                 <!-- Line 3: To Custom Hold -->
-                                <div class="w-1 flex-1 {{ $hasCustomHold ? 'bg-amber-500' : 'bg-gray-200' }}"></div>
+                                <div class="w-1 flex-1 {{ $hasCustomHold ? 'bg-orange-500' : 'bg-gray-200' }}"></div>
 
                                 <!-- Line 4: To Delivered -->
                                 <div class="w-1 flex-1 {{ $hasDelivered ? 'bg-green-500' : 'bg-gray-200' }}"></div>
@@ -253,7 +351,7 @@
                             <div class="flex flex-col md:flex-row justify-between relative z-10">
                                 <!-- Step 1: Order Confirmed -->
                                 <div class="flex md:block md:text-center mb-8 md:mb-0">
-                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full bg-primary-600 text-white shadow-lg border-4 border-white">
+                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full bg-accent-600 text-white shadow-lg border-4 border-white">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                                     </div>
                                     <div class="ml-4 md:ml-0 md:mt-3">
@@ -264,7 +362,7 @@
 
                                 <!-- Step 2: Picked by Courier -->
                                 <div class="flex md:block md:text-center mb-8 md:mb-0">
-                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full {{ $hasPickedByCourier ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-400' }} shadow-lg border-4 border-white">
+                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full {{ $hasPickedByCourier ? 'bg-accent-600 text-white' : 'bg-gray-200 text-gray-400' }} shadow-lg border-4 border-white">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path><path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"></path><path d="M5 11V9"></path><path d="M19 11V9"></path></svg>
                                     </div>
                                     <div class="ml-4 md:ml-0 md:mt-3">
@@ -280,7 +378,7 @@
 
                                 <!-- Step 3: On The Way -->
                                 <div class="flex md:block md:text-center mb-8 md:mb-0">
-                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full {{ $hasOnTheWay ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-400' }} shadow-lg border-4 border-white">
+                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full {{ $hasOnTheWay ? 'bg-accent-600 text-white' : 'bg-gray-200 text-gray-400' }} shadow-lg border-4 border-white">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"></path><path d="M20 17V9l-4-4H2"></path><path d="M13 5v4h7"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
                                     </div>
                                     <div class="ml-4 md:ml-0 md:mt-3">
@@ -296,7 +394,7 @@
 
                                 <!-- Step 4: Custom Hold -->
                                 <div class="flex md:block md:text-center mb-8 md:mb-0">
-                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full {{ $hasCustomHold ? 'bg-amber-500 text-white' : 'bg-gray-200 text-gray-400' }} shadow-lg border-4 border-white">
+                                    <div class="flex-shrink-0 flex items-center justify-center w-16 h-16 md:mx-auto rounded-full {{ $hasCustomHold ? 'bg-orange-500 text-white' : 'bg-gray-200 text-gray-400' }} shadow-lg border-4 border-white">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>
                                     </div>
                                     <div class="ml-4 md:ml-0 md:mt-3">
@@ -336,7 +434,7 @@
                     <div class="lg:order-1 bg-white rounded-xl shadow-lg overflow-hidden">
                         <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
                             <div class="flex items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                 <h3 class="text-lg font-bold text-gray-800">Shipment History</h3>
                             </div>
                         </div>
@@ -350,7 +448,7 @@
                                     <div class="space-y-6">
                                         @foreach($tracks as $track)
                                             <div class="relative z-10 flex items-start">
-                                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full {{ $track->status === 'Delivered' ? 'bg-green-500' : ($track->status === 'Custom Hold' ? 'bg-amber-500' : 'bg-primary-600') }} text-white shadow-md border-2 border-white">
+                                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full {{ $track->status === 'Delivered' ? 'bg-green-500' : ($track->status === 'Custom Hold' ? 'bg-orange-500' : 'bg-accent-600') }} text-white shadow-md border-2 border-white">
                                                     @if($track->status === 'Delivered')
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                                                     @elseif($track->status === 'Custom Hold')
@@ -364,7 +462,7 @@
                                                         <span class="text-xs font-medium text-gray-500">{{ \Carbon\Carbon::parse($track->created_at)->format('M d, Y - h:i A') }}</span>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <span class="px-2 py-1 text-xs font-semibold rounded-full {{ $track->status === 'Delivered' ? 'bg-green-100 text-green-800' : ($track->status === 'Custom Hold' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                        <span class="px-2 py-1 text-xs font-semibold rounded-full {{ $track->status === 'Delivered' ? 'bg-green-100 text-green-800' : ($track->status === 'Custom Hold' ? 'bg-orange-100 text-orange-800' : 'bg-accent-100 text-accent-800') }}">
                                                             {{ $track->status }}
                                                         </span>
                                                     </div>
@@ -389,7 +487,7 @@
                     <!-- Center/Right Column: Live Tracking Map (spans 2 columns on larger screens) -->
                     <div class="lg:order-2 lg:col-span-2 bg-white rounded-xl shadow-lg overflow-hidden">
                         <div class="flex items-center px-6 py-4 bg-gray-50 border-b border-gray-200">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                             <h3 class="text-lg font-bold text-gray-800">Complete Shipment Route</h3>
                             <span class="ml-auto text-xs text-gray-500">(Fixed Map View)</span>
                         </div>
@@ -404,7 +502,7 @@
 
                                     <div class="space-y-3">
                                         <div class="flex items-start">
-                                            <div class="flex-shrink-0 h-5 w-5 rounded-full bg-blue-500 border-2 border-white shadow-sm flex items-center justify-center mt-0.5">
+                                            <div class="flex-shrink-0 h-5 w-5 rounded-full bg-accent-600 border-2 border-white shadow-sm flex items-center justify-center mt-0.5">
                                                 <span class="text-white text-xs font-bold">A</span>
                                             </div>
                                             <div class="ml-2">
@@ -414,7 +512,7 @@
                                         </div>
 
                                         <div class="flex items-start">
-                                            <div class="flex-shrink-0 h-5 w-5 rounded-full bg-amber-500 border-2 border-white shadow-sm flex items-center justify-center mt-0.5">
+                                            <div class="flex-shrink-0 h-5 w-5 rounded-full bg-orange-500 border-2 border-white shadow-sm flex items-center justify-center mt-0.5">
                                                 <span class="text-white text-xs font-bold">B</span>
                                             </div>
                                             <div class="ml-2">
@@ -445,10 +543,10 @@
                                     <div class="mt-3 pt-3 border-t border-gray-200">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-600 mr-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-accent-700 mr-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                                                 <span class="text-xs font-medium">Estimated Distance:</span>
                                             </div>
-                                            <span id="route_distance" class="text-xs font-semibold text-primary-700">Calculating...</span>
+                                            <span id="route_distance" class="text-xs font-semibold text-accent-700">Calculating...</span>
                                         </div>
                                     </div>
                                 </div>
@@ -461,7 +559,7 @@
                 <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
                     <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
                         <div class="flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6v6h-6z"></path><path d="M2 16h6v6H2z"></path><path d="M9 16h6v6H9z"></path><path d="M2 9h6v6H2z"></path><path d="M9 9h6v6H9z"></path><path d="M16 9h6v6h-6z"></path><path d="M16 2h6v6h-6z"></path><path d="M2 2h6v6H2z"></path><path d="M9 2h6v6H9z"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6v6h-6z"></path><path d="M2 16h6v6H2z"></path><path d="M9 16h6v6H9z"></path><path d="M2 9h6v6H2z"></path><path d="M9 9h6v6H9z"></path><path d="M16 9h6v6h-6z"></path><path d="M16 2h6v6h-6z"></path><path d="M2 2h6v6H2z"></path><path d="M9 2h6v6H9z"></path></svg>
                             <h3 class="text-lg font-bold text-gray-800">Parcel Information</h3>
                         </div>
                     </div>
@@ -481,7 +579,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <div class="bg-gray-50 p-4 rounded-lg">
                                         <div class="flex items-center mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>
                                             <h4 class="text-sm font-semibold text-gray-800">Duty Fees</h4>
                                         </div>
                                         <p class="text-green-600 font-semibold">{{ $courier->plan }}</p>
@@ -489,7 +587,7 @@
 
                                     <div class="bg-gray-50 p-4 rounded-lg">
                                         <div class="flex items-center mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2v-4h2"></path><circle cx="17" cy="8" r="2"></circle><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2v-4h2"></path><circle cx="17" cy="8" r="2"></circle><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
                                             <h4 class="text-sm font-semibold text-gray-800">Weight</h4>
                                         </div>
                                         <p class="text-gray-700">{{ $courier->weight }} kg</p>
@@ -497,7 +595,7 @@
 
                                     <div class="bg-gray-50 p-4 rounded-lg">
                                         <div class="flex items-center mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                             <h4 class="text-sm font-semibold text-gray-800">Pickup Date</h4>
                                         </div>
                                         <p class="text-gray-700">{{ \Carbon\Carbon::parse($courier->date_shipped)->format('M d, Y - h:i A') }}</p>
@@ -505,7 +603,7 @@
 
                                     <div class="bg-gray-50 p-4 rounded-lg">
                                         <div class="flex items-center mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
                                             <h4 class="text-sm font-semibold text-gray-800">Expected Delivery</h4>
                                         </div>
                                         <p class="text-gray-700">{{ \Carbon\Carbon::parse($courier->expected_delivery)->format('M d, Y - h:i A') }}</p>
@@ -513,7 +611,7 @@
 
                                     <div class="bg-gray-50 p-4 rounded-lg">
                                         <div class="flex items-center mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
                                             <h4 class="text-sm font-semibold text-gray-800">Delivery Mode</h4>
                                         </div>
                                         <p class="text-gray-700">{{ $courier->freight_type }}</p>
@@ -521,17 +619,17 @@
 
                                     <div class="bg-gray-50 p-4 rounded-lg">
                                         <div class="flex items-center mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-600 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-700 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
                                             <h4 class="text-sm font-semibold text-gray-800">Tracking Status</h4>
                                         </div>
-                                        <p class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $courier->status === 'Delivered' ? 'bg-green-100 text-green-800' : ($courier->status === 'Custom Hold' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                        <p class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $courier->status === 'Delivered' ? 'bg-green-100 text-green-800' : ($courier->status === 'Custom Hold' ? 'bg-orange-100 text-orange-800' : 'bg-accent-100 text-accent-800') }}">
                                             {{ $courier->status }}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div class="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
-                                    <a href="{{ route('printnow', $courier->id) }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all">
+                                    <a href="{{ route('printnow', $courier->trackingnumber) }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-accent-600 hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-600 transition-all">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                                         Print Reciept
                                     </a>
@@ -558,12 +656,49 @@
         const originAddress = @json($courier->saddress ?? '');
         const currentAddress = @json($courier->location ?? '');
         const destinationAddress = @json($courier->address ?? '');
+        const shipmentStatus = @json($courier->status ?? '');
+        const progressPercent = {{ (int) $progressPercent }};
+        const progressColor = @json($progressColor);
+        const planeSvgEl = document.querySelector('[data-ship-plane-svg]');
+        const planeSvg = planeSvgEl ? planeSvgEl.outerHTML : '';
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        // Progress bar: the fill and the plane ride out to the percentage
+        // reached and stop there. It runs on every visit, so each tracking
+        // shows the trip so far, and the figure counts up alongside.
+        function initShipProgress() {
+            const box = document.querySelector('[data-ship-progress]');
+            if (!box || box.dataset.initialized === '1') return;
+            if (box.offsetWidth === 0) {
+                // Still behind the loading state: try again shortly
+                setTimeout(initShipProgress, 150);
+                return;
+            }
+            box.dataset.initialized = '1';
+            const target = Math.max(0, Math.min(100, parseInt(box.dataset.percent, 10) || 0));
+            const fill = box.querySelector('[data-ship-progress-fill]');
+            const plane = box.querySelector('[data-ship-progress-plane]');
+            const value = box.querySelector('[data-ship-progress-value]');
+            const duration = reduceMotion ? 0 : 2400;
+            const start = performance.now();
+            function frame(now) {
+                const t = duration ? Math.min(1, (now - start) / duration) : 1;
+                const pct = target * easeInOut(t);
+                if (fill) fill.style.width = pct + '%';
+                if (plane) plane.style.left = pct + '%';
+                if (value) value.textContent = Math.round(pct);
+                if (t < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+        initShipProgress();
 
         function initShipmentMap() {
             const mapElement = document.getElementById("shipment_map");
             if (!mapElement || mapElement.dataset.initialized === "1") return;
             if (mapElement.offsetWidth === 0 || mapElement.offsetHeight === 0) {
-                // Container still hidden  try again shortly
+                // Container still hidden: try again shortly
                 setTimeout(initShipmentMap, 200);
                 return;
             }
@@ -592,15 +727,50 @@
 
             const distanceEl = document.getElementById("route_distance");
 
-            function geocode(address) {
-                if (!address) return Promise.resolve(null);
-                const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(address)}&accept-language=en`;
+            // Nominatim's free-form search often returns nothing for a full street
+            // address, so each address is retried with its leading parts dropped
+            // (building and street, then district, then just the last part) until
+            // something is found. Requests go out one at a time about a second
+            // apart, which is the service's usage limit, and results are kept for
+            // the session so tracking the same number again plots at once.
+            let nextSlot = 0;
+            function slot() {
+                const now = Date.now();
+                const at = Math.max(now, nextSlot);
+                nextSlot = at + 1100;
+                return new Promise(resolve => setTimeout(resolve, at - now));
+            }
+            function lookup(query) {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}&accept-language=en`;
                 return fetch(url, { headers: { 'Accept': 'application/json' } })
                     .then(r => r.ok ? r.json() : [])
                     .then(data => (data && data.length > 0)
                         ? [parseFloat(data[0].lat), parseFloat(data[0].lon)]
                         : null)
                     .catch(() => null);
+            }
+            function geocode(address) {
+                if (!address) return Promise.resolve(null);
+                const key = 'geocode:' + address;
+                try {
+                    const kept = sessionStorage.getItem(key);
+                    if (kept) return Promise.resolve(JSON.parse(kept));
+                } catch (e) {}
+                const parts = address.split(',').map(p => p.trim()).filter(Boolean);
+                const attempts = [];
+                for (let i = 0; i < parts.length; i++) {
+                    const q = parts.slice(i).join(', ');
+                    if (!attempts.includes(q)) attempts.push(q);
+                }
+                if (attempts.length === 0) attempts.push(address.trim());
+                const tries = attempts.length <= 4 ? attempts : attempts.slice(0, 3).concat(attempts[attempts.length - 1]);
+                return tries.reduce(
+                    (chain, q) => chain.then(found => found || slot().then(() => lookup(q))),
+                    Promise.resolve(null)
+                ).then(found => {
+                    try { sessionStorage.setItem(key, JSON.stringify(found)); } catch (e) {}
+                    return found;
+                });
             }
 
             const stops = [
@@ -610,6 +780,22 @@
             ];
 
             Promise.all(stops.map(s => geocode(s.address))).then(coords => {
+                // Take the short way round: shift each located stop by a whole
+                // turn of longitude where that brings it within half a world of
+                // the stop before, so a Pacific crossing is drawn across the
+                // Pacific rather than the long way round. Leaflet repeats the
+                // tiles, so a longitude past 180 still lands on the map.
+                let prevLng = null;
+                coords = coords.map(latlng => {
+                    if (!latlng) return null;
+                    let lng = latlng[1];
+                    if (prevLng !== null) {
+                        while (lng - prevLng > 180) lng -= 360;
+                        while (prevLng - lng > 180) lng += 360;
+                    }
+                    prevLng = lng;
+                    return [latlng[0], lng];
+                });
                 const points = [];
                 coords.forEach((latlng, i) => {
                     if (!latlng) return;
@@ -637,7 +823,65 @@
                     if (distanceEl) distanceEl.textContent = "Route plotted";
                 } else {
                     map.setView(points[0], 8);
-                    if (distanceEl) distanceEl.textContent = "Partial route  some addresses not located";
+                    if (distanceEl) distanceEl.textContent = "Partial route: some addresses not located";
+                }
+
+                // The plane, shown once the shipment has been picked up. It flies in
+                // from the origin to where the shipment is now (the destination once
+                // delivered), turns to face the destination and keeps jittering
+                // there. If the current stop could not be located it rests on the
+                // line between the two ends at the percentage the bar shows.
+                if (shipmentStatus && shipmentStatus !== 'Order Confirmed' && planeSvg) {
+                    const [origin, current, destination] = coords;
+                    const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+                    const same = (a, b) => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+                    let rest;
+                    if (shipmentStatus === 'Delivered') {
+                        rest = destination || current || origin;
+                    } else if (current) {
+                        rest = current;
+                    } else if (origin && destination) {
+                        rest = lerp(origin, destination, progressPercent / 100);
+                    } else {
+                        rest = origin || destination;
+                    }
+                    const from = origin || rest;
+                    // Point along the line as drawn on the map (the svg points
+                    // east, which is zero rotation), not the great-circle bearing
+                    const headingTo = (a, b) => {
+                        if (same(a, b)) return null;
+                        const p = map.latLngToLayerPoint(L.latLng(a)), q = map.latLngToLayerPoint(L.latLng(b));
+                        return Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+                    };
+                    const flightHeading = headingTo(from, rest);
+                    let finalHeading = destination ? headingTo(rest, destination) : null;
+                    if (finalHeading === null) finalHeading = flightHeading === null ? 0 : flightHeading;
+                    const startHeading = flightHeading === null ? finalHeading : flightHeading;
+
+                    const planeIcon = L.divIcon({
+                        html: `<div class="ship-map-plane" data-ship-map-plane style="color: ${progressColor}; transform: rotate(${startHeading}deg);"><span class="ship-plane-shake">${planeSvg}</span></div>`,
+                        className: 'ship-map-plane-icon',
+                        iconSize: [36, 36],
+                        iconAnchor: [18, 18]
+                    });
+                    const plane = L.marker(from, { icon: planeIcon, zIndexOffset: 1000, keyboard: false }).addTo(map);
+                    plane.bindTooltip(shipmentStatus === 'Delivered' ? 'Delivered' : 'In transit: ' + shipmentStatus, { direction: 'top', offset: [0, -14] });
+                    const settle = () => {
+                        plane.setLatLng(rest);
+                        const el = plane.getElement() ? plane.getElement().querySelector('[data-ship-map-plane]') : null;
+                        if (el) el.style.transform = `rotate(${finalHeading}deg)`;
+                    };
+                    if (reduceMotion || same(from, rest)) {
+                        settle();
+                    } else {
+                        const duration = 2600, start = performance.now();
+                        const fly = now => {
+                            const t = Math.min(1, (now - start) / duration);
+                            plane.setLatLng(lerp(from, rest, easeInOut(t)));
+                            if (t < 1) requestAnimationFrame(fly); else settle();
+                        };
+                        requestAnimationFrame(fly);
+                    }
                 }
             });
 
@@ -645,7 +889,7 @@
             routeLink.className = 'absolute bottom-4 right-4 bg-white p-2 rounded shadow-md z-[1000]';
             routeLink.innerHTML = `
                 <a href="https://www.google.com/maps/dir/${encodeURIComponent(originAddress)}/${encodeURIComponent(currentAddress)}/${encodeURIComponent(destinationAddress)}"
-                   class="text-xs text-primary-600 hover:text-primary-800 font-medium"
+                   class="text-xs text-accent-700 hover:text-accent-800 font-medium"
                    target="_blank">
                    Open in Google Maps
                 </a>

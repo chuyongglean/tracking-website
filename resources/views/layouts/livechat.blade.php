@@ -25,9 +25,13 @@
 {{-- Paste Your  Live chart code  From Down Here --}}
 
 {{-- Chatway live chat. Off until this site has its own widget: create one at
-     chatway.app, put its ID below and remove the surrounding comment markers.
-     Never reuse another site's ID, or this site's conversations land in that
-     site's inbox.
+     chatway.app, put its ID in the tag below and remove the comment markers
+     around it. Never reuse another site's ID; its conversations would land in
+     that site's inbox.
+
+     To change it: swap the ID in the tag below, redeploy this file and run
+     `php artisan view:clear` on the server, or the compiled view keeps
+     serving the old markup.
 
      base.blade.php includes this file, and the admin panel extends a different
      layout, so the widget renders on the public pages only.

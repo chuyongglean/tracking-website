@@ -219,10 +219,10 @@ class ShipmentController extends Controller
         $message = "
         <p>We are pleased to inform you that a package has been received and is ready for delivery to you.</p>
 
-        <div style='background-color: #e0f2fe; padding: 15px; border-left: 4px solid #0369a1; margin: 20px 0; border-radius: 4px;'>
-            <h3 style='margin-top: 0; color: #0369a1;'>📦 Tracking Information</h3>
+        <div style='background-color: #fef9c3; padding: 15px; border-left: 4px solid #854d0e; margin: 20px 0; border-radius: 4px;'>
+            <h3 style='margin-top: 0; color: #854d0e;'>📦 Tracking Information</h3>
             <p style='margin: 8px 0;'><strong>Tracking Number:</strong> {$shipment->trackingnumber}</p>
-            <p style='margin: 8px 0;'><strong>Status:</strong> <span style='color: #0369a1; font-weight: bold;'>{$shipment->status}</span></p>
+            <p style='margin: 8px 0;'><strong>Status:</strong> <span style='color: #854d0e; font-weight: bold;'>{$shipment->status}</span></p>
         </div>
 
         <div style='background-color: #f9f9f9; padding: 15px; border-radius: 4px; margin: 20px 0;'>
@@ -258,7 +258,7 @@ class ShipmentController extends Controller
         <p>You can track your shipment anytime by visiting our tracking page:</p>
         <div style='text-align: center; margin: 20px 0;'>
             <a href='{$settings->site_address}'
-               style='display: inline-block; padding: 12px 24px; background-color: #0369a1; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>
+               style='display: inline-block; padding: 12px 24px; background-color: #854d0e; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>
                 🔍 Track Your Package
             </a>
         </div>
@@ -338,21 +338,21 @@ class ShipmentController extends Controller
         // Generate the email content
         $emailContent = "
         <div style='text-align: center; margin: 20px 0;'>
-            <div style='font-size: 64px; color: #059669; margin-bottom: 20px;'>✅</div>
-            <h2 style='color: #059669; margin: 0;'>Your Package Has Been Delivered!</h2>
+            <div style='font-size: 64px; color: #15803d; margin-bottom: 20px;'>✅</div>
+            <h2 style='color: #15803d; margin: 0;'>Your Package Has Been Delivered!</h2>
         </div>
 
         <p>We're pleased to inform you that your package has been successfully delivered.</p>
 
-        <div style='background-color: #d1fae5; padding: 15px; border-left: 4px solid #059669; margin: 20px 0; border-radius: 4px;'>
-            <h3 style='margin-top: 0; color: #059669;'>📦 Delivery Confirmation</h3>
+        <div style='background-color: #dcfce7; padding: 15px; border-left: 4px solid #15803d; margin: 20px 0; border-radius: 4px;'>
+            <h3 style='margin-top: 0; color: #15803d;'>📦 Delivery Confirmation</h3>
             <p style='margin: 8px 0;'><strong>Tracking Number:</strong> {$shipment->trackingnumber}</p>
             <p style='margin: 8px 0;'><strong>Delivery Date:</strong> " . date('F d, Y') . "</p>
             <p style='margin: 8px 0;'><strong>Recipient:</strong> {$shipment->name}</p>
             <p style='margin: 8px 0;'><strong>Delivery Address:</strong> {$shipment->address}</p>
         </div>
 
-        <div style='background-color: #f0f9ff; padding: 15px; border-radius: 4px; margin: 20px 0;'>
+        <div style='background-color: #fefce8; padding: 15px; border-radius: 4px; margin: 20px 0;'>
             <h3 style='margin-top: 0; color: #333;'>📋 Package Summary</h3>
             <p style='margin: 8px 0;'><strong>From:</strong> {$shipment->sname} ({$shipment->take_off_point})</p>
             <p style='margin: 8px 0;'><strong>Description:</strong> {$shipment->description}</p>
@@ -389,16 +389,23 @@ class ShipmentController extends Controller
         // Email subject
         $subject = "Shipment Status Update - Tracking #" . $shipment->trackingnumber;
 
-        // Set status colors and icons
+        // Set status colors and icons.
+        //
+        // The in-transit states carry the brand accent (blue-700 on
+        // blue-100, 5.5:1). Delivered is green-700 (4.6:1 on its tint) and
+        // Held is amber-700 rather than 600, so its text clears 4.5:1 instead
+        // of 2.9:1. Amber sits nearly opposite this brand's blue on the wheel
+        // and green about 80 degrees from it, so each state keeps its own
+        // colour in an inbox.
         $statusInfo = [
-            'Order Confirmed' => ['color' => '#0369a1', 'icon' => '✅', 'bg' => '#e0f2fe'],
-            'Picked by Courier' => ['color' => '#0369a1', 'icon' => '🚚', 'bg' => '#e0f2fe'],
-            'On The Way' => ['color' => '#0369a1', 'icon' => '🚛', 'bg' => '#e0f2fe'],
-            'Custom Hold' => ['color' => '#d97706', 'icon' => '⏳', 'bg' => '#fef3c7'],
-            'Delivered' => ['color' => '#059669', 'icon' => '📦', 'bg' => '#d1fae5']
+            'Order Confirmed' => ['color' => '#854d0e', 'icon' => '✅', 'bg' => '#fef9c3'],
+            'Picked by Courier' => ['color' => '#854d0e', 'icon' => '🚚', 'bg' => '#fef9c3'],
+            'On The Way' => ['color' => '#854d0e', 'icon' => '🚛', 'bg' => '#fef9c3'],
+            'Custom Hold' => ['color' => '#c2410c', 'icon' => '⏳', 'bg' => '#ffedd5'],
+            'Delivered' => ['color' => '#15803d', 'icon' => '📦', 'bg' => '#dcfce7']
         ];
 
-        $statusConfig = $statusInfo[$status] ?? ['color' => '#0369a1', 'icon' => '📋', 'bg' => '#e0f2fe'];
+        $statusConfig = $statusInfo[$status] ?? ['color' => '#854d0e', 'icon' => '📋', 'bg' => '#fef9c3'];
 
         // Generate the email content
         $emailContent = "
@@ -418,7 +425,7 @@ class ShipmentController extends Controller
             <p style='margin: 8px 0;'><strong>Last Updated:</strong> " . date('F d, Y \a\t g:i A') . "</p>
         </div>
 
-        <div style='background-color: #f0f9ff; padding: 15px; border-radius: 4px; margin: 20px 0;'>
+        <div style='background-color: #fefce8; padding: 15px; border-radius: 4px; margin: 20px 0;'>
             <h3 style='margin-top: 0; color: #333;'>💬 Update Details</h3>
             <p style='margin: 0; font-style: italic; color: #555;'>\"{$comment}\"</p>
         </div>

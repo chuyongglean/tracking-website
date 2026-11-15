@@ -17,6 +17,7 @@ if (Auth('admin')->User()->dashboard_style != 'dark') {
                 </div>
                 <x-danger-alert />
                 <x-success-alert />
+                <x-error-alert />
                 <div class="mb-5 row">
                     <div class="col-lg-8 offset-lg-2 card p-4  shadow">
                         <form method="post" action="{{ route('adminupdatepass') }}">
@@ -34,8 +35,6 @@ if (Auth('admin')->User()->dashboard_style != 'dark') {
                             </div> <br>
                             <input type="submit" class="btn btn-primary" value="Submit">
 
-                            <input type="hidden" name="id" value="{{ Auth('admin')->User()->id }}">
-                            <input type="hidden" name="current_password" value="{{ Auth('admin')->User()->password }}">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}"><br />
                         </form>
                     </div>

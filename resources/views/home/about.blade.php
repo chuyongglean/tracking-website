@@ -9,12 +9,12 @@
 <!-- Hero Section -->
 <section class="relative h-96 flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about-page-bg.jpg') }}');"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-primary-900/80 to-primary-700/60"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-900/80 to-accent-700/60"></div>
     
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
         <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade-in">About Us</h1>
         <nav class="flex justify-center" aria-label="Breadcrumb">
-            <ol class="flex items-center space-x-2 text-primary-200">
+            <ol class="flex items-center space-x-2 text-accent-200">
                 <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
                 <li><i class="fas fa-chevron-right text-xs"></i></li>
                 <li class="text-white">About Us</li>
@@ -31,7 +31,7 @@
             <div class="space-y-6">
                 <div>
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Company Profile</h2>
-                    <h3 class="text-xl font-semibold text-primary-600 mb-6">
+                    <h3 class="text-xl font-semibold text-accent-700 mb-6">
                         {{$settings->site_name}} is a privately owned, premier international freight forwarder, delivery and logistics service provider.
                     </h3>
                 </div>
@@ -51,11 +51,11 @@
                 </div>
                 
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="{{ url('/contact') }}" class="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors font-medium inline-flex items-center justify-center">
+                    <a href="{{ url('/contact') }}" class="bg-accent-600 text-white px-6 py-3 rounded-lg hover:bg-accent-700 transition-colors font-medium inline-flex items-center justify-center">
                         Get In Touch
                         <i class="fas fa-arrow-right ml-2"></i>
                     </a>
-                    <a href="{{ url('/services') }}" class="border border-primary-600 text-primary-600 px-6 py-3 rounded-lg hover:bg-primary-50 transition-colors font-medium inline-flex items-center justify-center">
+                    <a href="{{ url('/services') }}" class="border border-accent-600 text-accent-700 px-6 py-3 rounded-lg hover:bg-accent-50 transition-colors font-medium inline-flex items-center justify-center">
                         Our Services
                     </a>
                 </div>
@@ -101,7 +101,7 @@
             <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
                 <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_our_mission.jpg') }}');"></div>
                 <div class="p-8">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center mb-4">
                         <i class="fas fa-bullseye text-white text-xl"></i>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Mission</h3>
@@ -115,7 +115,7 @@
             <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
                 <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_our_vision.jpg') }}');"></div>
                 <div class="p-8">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center mb-4">
                         <i class="fas fa-eye text-white text-xl"></i>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Vision</h3>
@@ -129,7 +129,7 @@
             <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
                 <div class="h-64 bg-cover bg-center" style="background-image: url('{{ asset('temp/custom/images/about_core_values.jpg') }}');"></div>
                 <div class="p-8">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center mb-4">
                         <i class="fas fa-heart text-white text-xl"></i>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Core Values</h3>
@@ -179,7 +179,7 @@
             <!-- Security -->
             <div class="space-y-6">
                 <div class="flex items-center space-x-4 mb-6">
-                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-accent-600 to-accent-600 rounded-full flex items-center justify-center">
                         <i class="fas fa-lock text-white text-2xl"></i>
                     </div>
                     <h2 class="text-3xl font-bold text-gray-900">Advanced Security</h2>
@@ -195,12 +195,12 @@
                 </div>
                 
                 <div class="grid grid-cols-2 gap-4 pt-4">
-                    <div class="text-center p-4 bg-blue-50 rounded-lg">
-                        <div class="text-2xl font-bold text-blue-600">256-bit</div>
+                    <div class="text-center p-4 bg-accent-50 rounded-lg">
+                        <div class="text-2xl font-bold text-accent-700">256-bit</div>
                         <div class="text-sm text-gray-600">Encryption</div>
                     </div>
-                    <div class="text-center p-4 bg-blue-50 rounded-lg">
-                        <div class="text-2xl font-bold text-blue-600">ISO</div>
+                    <div class="text-center p-4 bg-accent-50 rounded-lg">
+                        <div class="text-2xl font-bold text-accent-700">ISO</div>
                         <div class="text-sm text-gray-600">Certified</div>
                     </div>
                 </div>
@@ -210,11 +210,11 @@
 </section>
 
 <!-- Stats Section -->
-<section class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
+<section class="py-20 bg-gradient-to-br from-accent-600 to-accent-800 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
             <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Achievements</h2>
-            <p class="text-xl text-primary-200">Numbers that speak for our excellence</p>
+            <p class="text-xl text-accent-200">Numbers that speak for our excellence</p>
         </div>
         
         <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
@@ -222,7 +222,7 @@
                 <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 200ms;">
                     101,273+
                 </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
+                <div class="text-accent-200 text-sm md:text-base font-medium">
                     Delivered Packages
                 </div>
             </div>
@@ -231,7 +231,7 @@
                 <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 400ms;">
                     673,754+
                 </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
+                <div class="text-accent-200 text-sm md:text-base font-medium">
                     KM Per Year
                 </div>
             </div>
@@ -240,7 +240,7 @@
                 <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 600ms;">
                     11+
                 </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
+                <div class="text-accent-200 text-sm md:text-base font-medium">
                     Years Experience
                 </div>
             </div>
@@ -249,7 +249,7 @@
                 <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 800ms;">
                     16,714+
                 </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
+                <div class="text-accent-200 text-sm md:text-base font-medium">
                     Happy Clients
                 </div>
             </div>
@@ -258,7 +258,7 @@
                 <div class="stat-number text-3xl md:text-4xl font-bold mb-2 transform translate-y-4 opacity-0 transition-all duration-700" style="transition-delay: 1000ms;">
                     8+
                 </div>
-                <div class="text-primary-200 text-sm md:text-base font-medium">
+                <div class="text-accent-200 text-sm md:text-base font-medium">
                     Industry Awards
                 </div>
             </div>
@@ -315,7 +315,7 @@
                     "Given my past experiences with other logistics companies, I can say without exception that the services provided by {{$settings->site_name}} greatly exceed industry standards."
                 </blockquote>
                 <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
                         MP
                     </div>
                     <div>
@@ -340,7 +340,7 @@
                     "More than once, {{$settings->site_name}} has 'saved the day', delivering our cargo on time with short notice. They have won my gratitude and loyalty with their 'can do' approach."
                 </blockquote>
                 <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
                         SA
                     </div>
                     <div>
@@ -365,7 +365,7 @@
                     "I am very pleased with the service provided by {{$settings->site_name}}. They find good carriers and use them regularly so we get a high level of service. Their communication is outstanding."
                 </blockquote>
                 <div class="flex items-center">
-                    <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                    <div class="w-12 h-12 bg-accent-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
                         CB
                     </div>
                     <div>
@@ -407,20 +407,20 @@
 </section>
 
 <!-- Call to Action Section -->
-<section class="py-20 bg-gradient-to-r from-primary-600 to-primary-800">
+<section class="py-20 bg-gradient-to-r from-accent-600 to-accent-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div class="max-w-3xl mx-auto">
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
                 Ready to Experience Excellence?
             </h2>
-            <p class="text-xl text-primary-100 mb-8 leading-relaxed">
+            <p class="text-xl text-accent-100 mb-8 leading-relaxed">
                 Join thousands of satisfied customers who trust us with their logistics needs. Get started with {{$settings->site_name}} today.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ url('/contact') }}" class="bg-white text-primary-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
+                <a href="{{ url('/contact') }}" class="bg-white text-accent-700 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold text-lg shadow-lg">
                     Get Free Quote
                 </a>
-                <a href="{{ url('/services') }}" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-primary-600 transition-all duration-300 font-semibold text-lg">
+                <a href="{{ url('/services') }}" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-accent-700 transition-all duration-300 font-semibold text-lg">
                     Our Services
                 </a>
             </div>

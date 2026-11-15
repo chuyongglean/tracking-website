@@ -39,6 +39,9 @@ photo page link is the authoritative record of source and license.
 | `temp/custom/images/services/service5.jpg` | Warehouse aisle with staff | [pexels.com/photo/4487365](https://www.pexels.com/photo/4487365/) | tiger-lily |
 | `temp/custom/images/services/service6.jpg` | Sealing a parcel with a tape gun | [pexels.com/photo/6169036](https://www.pexels.com/photo/6169036/) | tima-miroshnichenko |
 | `temp/custom/images/tracking.jpg` | Hands holding a box with barcode labels | [pexels.com/photo/7857539](https://www.pexels.com/photo/7857539/) | kampus |
+| `temp/custom/images/specialist/vehicles.jpg` (+ .webp, .avif) | Car transporter truck parked in the evening sun | [pexels.com/photo/32212376](https://www.pexels.com/photo/32212376/) | leo-asher |
+| `temp/custom/images/specialist/fragile.jpg` (+ .webp, .avif) | An item being wrapped in kraft paper before it is boxed | [pexels.com/photo/4246183](https://www.pexels.com/photo/4246183/) | ketut-subiyanto |
+| `temp/custom/images/specialist/pets.jpg` (+ .webp, .avif) | Small dog travelling in a carrier bag | [pexels.com/photo/8473661](https://www.pexels.com/photo/8473661/) | cup-of-couple |
 
 ## Not from Pexels
 

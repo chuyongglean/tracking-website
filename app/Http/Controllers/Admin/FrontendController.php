@@ -166,7 +166,9 @@ class FrontendController extends Controller
         $terms = TermsPrivacy::find(1);
 
         $terms->description = $request->termsprivacy;
-        $terms->useterms = $request->terms;
+        // useterms is NOT NULL. A browser sends nothing for a radio group with
+        // no choice made, which used to land here as null and a 500.
+        $terms->useterms = $request->terms === 'no' ? 'no' : 'yes';
         $terms->save();
         return redirect()->back()
         ->with('success', 'Terms and Privacy Policy Updated Successfully!');

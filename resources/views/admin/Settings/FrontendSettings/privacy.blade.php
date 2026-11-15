@@ -31,12 +31,12 @@ if (Auth('admin')->User()->dashboard_style != 'dark') {
                                             <div class="selectgroup">
                                                 <label class="selectgroup-item">
                                                     <input type="radio" name="terms" id="termsyes" value="yes"
-                                                        class="selectgroup-input" checked="">
+                                                        class="selectgroup-input" {{ $terms->useterms == 'no' ? '' : 'checked' }}>
                                                     <span class="selectgroup-button">Yes</span>
                                                 </label>
                                                 <label class="selectgroup-item">
                                                     <input type="radio" name="terms" id="termsno" value="no"
-                                                        class="selectgroup-input">
+                                                        class="selectgroup-input" {{ $terms->useterms == 'no' ? 'checked' : '' }}>
                                                     <span class="selectgroup-button">No</span>
                                                 </label>
                                             </div>

@@ -1,7 +1,7 @@
 # Logistics Experts Mail
 
 Laravel-based shipment tracking site branded for **Logistics Experts Mail**
-(domain `logisticsexpertsmail.com`). Visitors track shipments by tracking number;
+(domain `logisticsexpertsmail.com`, not deployed yet). Visitors track shipments by tracking number;
 admins manage shipments, statuses and site content from the admin panel.
 
 ## Stack
@@ -33,22 +33,31 @@ Admin > Settings). Logos and favicons live in `temp/custom/images/`
 [update/logisticsexpertsmail_branding.sql](update/logisticsexpertsmail_branding.sql).
 
 The favicons and `logo.png` are rasterised from the two SVGs - regenerate them
-with `powershell -File tools/build_brand_images.ps1` (Windows PowerShell 5.1:
-PowerShell 7 does not resolve the script's `[Drawing.*]` type names) after
-editing either wordmark.
+with `powershell -File tools/build_brand_images.ps1` after editing either
+wordmark (Windows PowerShell 5.1: PowerShell 7 does not resolve the script's
+`[Drawing.*]` type names).
 
-Brand colours: navy (`primary`) for structure and gold (`accent`, Tailwind
-yellow) for calls to action. On the public site gold buttons carry navy text,
-and gold text on white uses `accent-700` (#a16207); white text on any lighter
-gold is unreadable. The admin skin is `gold.css` (see the branding SQL), one
-shade deeper so its white button text stays readable.
-
-Tracking codes start with the first two letters of the site name, so new
-shipments get the `LO` prefix; the home page's sample shipment is
-`LO-SAMPLE-88729534`.
-
-Live chat (Chatway) is off until this site has its own widget ID; see
+Brand colours: navy (`primary`) for structure and gold (`accent`) for calls to
+action. Gold is Tailwind yellow up to 500 and one step deeper from 600
+(`#a16207`) so white text on `accent-600` stays readable; gold buttons and
+pills carry navy text. The admin skin is `gold.css` (see the branding SQL).
+In-transit statuses are gold and Custom Hold is orange, so the two never look
+alike. Tracking codes start with the first two letters of the site name
+(`LO`). Live chat (Chatway) is off until this site has its own widget ID; see
 `resources/views/layouts/livechat.blade.php`.
+
+Photos: every photograph on the site is free Pexels stock with no brand
+painted on it; [IMAGE-SOURCES.md](IMAGE-SOURCES.md) lists each file and its
+source. **Do not run `tools/relettering/letter.py --write` on this site**: it
+paints a name onto the template's own hero, container and truck plates and
+saves them over `hero/motion-2`, `feature/container-hoist` and
+`feature/freight-road`, replacing this site's photos.
+
+For the next client of this repo, three more scripts do the rest of a rebrand:
+`python tools/build_admin_skin.py <colour>` writes the admin colour skin into
+both theme directories, `python tools/relettering/letter.py --write` repaints
+the brand name that sits in the pixels of three photos, and
+`tools/server_deploy.sh` is the tested server-side install.
 
 ## Home page content
 

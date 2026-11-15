@@ -38,7 +38,8 @@
             @endforeach
             <img src="{{ $hero['src'] }}"
                  alt="{{ $hero['alt'] }}"
-                 class="w-full h-full object-cover"
+                 class="hero-photo w-full h-full object-cover"
+                 @if ($hero['focus'] !== '') style="--hero-focus: {{ $hero['focus'] }}" @endif
                  fetchpriority="high" decoding="async">
         </picture>
 
@@ -48,6 +49,11 @@
              for the same reason - just enough to hold white text. --}}
         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
+        {{-- Below lg the headline sits over the middle of the photo, on top of
+             the container lettering, which the two directional washes above
+             never reach. A flat scrim there keeps the white copy readable on
+             a phone; desktop keeps the vivid photo of the reference. --}}
+        <div class="absolute inset-0 bg-black/45 lg:hidden"></div>
     </div>
 
     @include('includes.nav', ['overlay' => true])
@@ -70,9 +76,9 @@
                     {{-- Leading repeated per breakpoint for the same reason as the
                          h2 below: lg:text-6xl carries line-height:1 in a media
                          query that would otherwise win over a bare leading-*. --}}
-                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.1] sm:leading-[1.1] lg:leading-[1.1] xl:leading-[1.1] tracking-[-0.06em] mb-8">
+                    <h1 class="font-heading text-[44px] sm:text-5xl lg:text-6xl xl:text-[76px] font-light leading-[1.06] sm:leading-[1.1] lg:leading-[1.1] xl:leading-[1.1] tracking-[-0.06em] mb-8 [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
                         {!! $hp->lines('hero.heading') !!}
-                        <span class="text-accent-400">{{ $hp->text('hero.heading_highlight') }}</span>
+                        <span class="text-accent-400 whitespace-nowrap">{{ $hp->text('hero.heading_highlight') }}</span>
                     </h1>
 
                     <!-- Primary action -->
@@ -107,7 +113,7 @@
                         </div>
                     </form>
 
-                    <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-white/70">
+                    <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px] sm:text-sm text-white/85 sm:text-white/70">
                         @foreach (['hero.bullet_1', 'hero.bullet_2', 'hero.bullet_3'] as $tick)
                             {{-- An empty tick is how an admin drops one of the three --}}
                             @if ($hp->text($tick) !== '')
@@ -168,10 +174,10 @@
     <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center">
-            {{-- Pill: 14px, full radius, 8px 12px padding, navy on gold. White
-                 text fails on every gold up to accent-600 (about 2.9:1), so the
-                 pill takes the bright accent-400 with primary-900 text, the same
-                 pairing as the buttons, which clears AA comfortably. --}}
+            {{-- Pill: 14px, full radius, 8px 12px padding, navy on gold. The
+                 bright accent-400 with primary-900 text (11:1) is the same
+                 pairing as the buttons; white on the deep accent-600 would also
+                 pass (4.9:1) but reads brown at pill size. --}}
             <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('stats.eyebrow') }}</span>
 
             {{-- Reference h2: 48px / weight 400 / -2px tracking. -2px at 48px is
@@ -217,7 +223,7 @@
                         {{-- Drop line from the rail to the badge --}}
                         <span class="hidden md:block absolute top-0 h-12 w-px bg-gray-200"></span>
 
-                        {{-- 80x80 circle, 30px glyph, navy on gold - same
+                        {{-- 80x80 circle, 30px glyph, white on orange - same
                              contrast reasoning as the pill above. --}}
                         <div class="md:mt-12 flex h-20 w-20 items-center justify-center rounded-full bg-accent-400 text-primary-900">
                             <i class="fas {{ $stat['icon'] }} text-[30px]"></i>
@@ -301,7 +307,7 @@
                                 shrink-0 basis-[86%] snap-center sm:basis-[62%]
                                 lg:shrink lg:basis-0
                                 outline-none transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none
-                                focus-visible:ring-2 focus-visible:ring-accent-700 focus-visible:ring-offset-2"
+                                focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
                          :style="'flex-grow:' + (active === {{ $i }} ? 574 : 383)"
                          @mouseenter="active = {{ $i }}"
                          @focusin="active = {{ $i }}">
@@ -339,21 +345,25 @@
 </div>
 
 <!-- Transportation -->
-{{-- Reads the demo consignment seeded by SampleShipmentSeeder rather than
-     hardcoded copy, so the numbers on the page are a real row that can be looked
-     up through the site's own tracking form.
+{{-- The worked example card. While the demo consignment seeded by
+     SampleShipmentSeeder exists and has steps, the card is headed with its real
+     tracking number and shows its real steps, so a visitor can look it up
+     through the tracking form.
 
-     $sampleShipment is legitimately null when the seeder has not been run, so
-     everything below falls back to static text rather than rendering an empty
-     card. --}}
+     Delete that shipment in Admin > Manage Shipments (or never seed it, which
+     is how the deploy script leaves a new site) and the card keeps its layout
+     but shows a generic journey under the editable transport.card_title
+     heading. No tracking number appears on the page then: there is
+     deliberately no hardcoded fallback number, because one kept the deleted
+     sample's number on the home page forever. --}}
 @php
     $legs = ($sampleLegs ?? collect())->values();
+    $hasSample = $sampleShipment && $legs->isNotEmpty();
 
-    $routeFrom = $sampleShipment->take_off_point    ?? 'Hong Kong';
-    $routeTo   = $sampleShipment->final_destination ?? $hp->text('transport.to_value');
-    $routeRef  = $sampleShipment->trackingnumber    ?? 'LO-SAMPLE-88729534';
+    $routeTo   = ($hasSample ? $sampleShipment->final_destination : null) ?: $hp->text('transport.to_value');
+    $cardTitle = $hasSample ? 'Shipment No '.$sampleShipment->trackingnumber : $hp->text('transport.card_title');
 
-    if ($legs->isEmpty()) {
+    if (! $hasSample) {
         $legs = collect([
             (object) ['status' => 'Picked Up',  'address' => 'Harbour Building, 38 Pier Road', 'city' => 'Tsim Sha Tsui', 'country' => 'Hong Kong', 'comment' => 'Collected from shipper and sealed', 'created_at' => null],
             (object) ['status' => 'On The Way', 'address' => 'Port Jebel Ali',                 'city' => 'Dubai',         'country' => 'United Arab Emirates', 'comment' => 'Transhipment and customs clearance completed', 'created_at' => null],
@@ -397,13 +407,13 @@
 
                 {{-- The plane travels the same curve, driven by scroll in
                      base.blade.php. Deliberately a smaller white marker rather than
-                     another gold disc: it passes straight over the badge at the
-                     apex, and two identical gold circles would read as a glitch
+                     another orange disc: it passes straight over the badge at the
+                     apex, and two identical orange circles would read as a glitch
                      at that moment. Sits above the badge so it stays legible.
                      Starts at the "From Us" end, so with JS off it reads as a
                      departure marker rather than parked mid-arc. --}}
                 <span data-route-plane
-                      class="absolute left-[5.7%] top-[90%] z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-accent-700 shadow-lg ring-1 ring-gray-900/10">
+                      class="absolute left-[5.7%] top-[90%] z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-accent-600 shadow-lg ring-1 ring-gray-900/10">
                     <i data-route-plane-icon class="fas fa-plane text-sm"></i>
                 </span>
             </div>
@@ -437,7 +447,7 @@
                     lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start">
 
             <div class="relative z-10 max-w-full">
-                <h3 class="font-heading text-xl sm:text-2xl font-semibold text-gray-900">Shipment No {{ $routeRef }}</h3>
+                <h3 class="font-heading text-xl sm:text-2xl font-semibold text-gray-900">{{ $cardTitle }}</h3>
 
                 {{-- Steps drop in top down, first leg to last, so the eye follows the
                      journey in the order it happened. --}}
@@ -458,7 +468,12 @@
                                 <p class="text-base text-gray-900">
                                     {{ $leg->status }} <span class="font-semibold">{{ $leg->address }}</span>
                                 </p>
-                                <p class="mt-0.5 text-sm text-gray-900/75">{{ $leg->city }}, {{ $leg->country }}</p>
+                                {{-- Admin-entered steps can leave city or country blank;
+                                     do not print a stray comma for them. --}}
+                                @php $place = collect([$leg->city, $leg->country])->filter()->implode(', '); @endphp
+                                @if ($place !== '')
+                                    <p class="mt-0.5 text-sm text-gray-900/75">{{ $place }}</p>
+                                @endif
                                 <p class="text-sm text-gray-900/75">
                                     {{ $leg->comment }}@if ($leg->created_at)
                                         <span class="whitespace-nowrap">&middot; {{ \Carbon\Carbon::parse($leg->created_at)->format('j M Y') }}</span>
@@ -622,6 +637,102 @@
     </div>
 </section>
 </div>
+
+<!-- Specialist shipments -->
+{{-- Three kinds of cargo that need more than a standard label. Every word and
+     photograph is editable at Settings > Home page, and emptying a card's
+     heading drops that card, so the client can run with two. Same heading
+     treatment as the other sections; the word by word reveal stays on the pill
+     and heading only, since it splits whatever it is put on into spans.
+
+     Below lg the cards are a snap carousel like the "why" gallery, so three
+     tall cards do not become a long scroll on a phone. At lg they are a three
+     column grid, and the link sits at the foot of each card so the three line
+     up whatever the length of the copy above them.
+
+     Each card is relative so the sr-only label inside its link has a
+     containing block inside the carousel. Without it the absolutely
+     positioned label escapes the carousel's clipping and the whole page
+     scrolls sideways on a phone. --}}
+@php
+    $specialist = [];
+    foreach (range(1, 3) as $n) {
+        $title = trim($hp->text("specialist.$n.title"));
+        if ($title === '') {
+            continue;
+        }
+        $points = preg_split('/\R/', $hp->text("specialist.$n.points"));
+        $specialist[] = [
+            'image'  => $hp->image("specialist.$n.image"),
+            'title'  => $title,
+            'body'   => $hp->text("specialist.$n.body"),
+            'points' => array_values(array_filter(array_map('trim', $points), 'strlen')),
+        ];
+    }
+    $specialistIntro = trim($hp->text('specialist.intro'));
+@endphp
+
+@if ($specialist)
+<section class="bg-white pt-20 lg:pt-[120px]" aria-labelledby="specialist-heading">
+    <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+            <span data-reveal="0" class="inline-block rounded-full bg-accent-400 px-3 py-2 text-sm font-normal leading-[21px] text-primary-900">{{ $hp->text('specialist.eyebrow') }}</span>
+
+            <h2 id="specialist-heading" data-reveal="120" class="mt-2 mx-auto max-w-[640px] font-heading text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.16] sm:leading-[1.16] lg:leading-[1.16] tracking-[-0.042em] text-gray-900">
+                {!! $hp->lines('specialist.heading', 'hidden sm:block') !!}
+            </h2>
+
+            @if ($specialistIntro !== '')
+                <p class="mt-5 mx-auto max-w-[620px] text-base sm:text-lg leading-relaxed text-gray-600">{{ $specialistIntro }}</p>
+            @endif
+        </div>
+
+        <div class="mt-12 lg:mt-[60px] flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar
+                    -mx-4 px-4 pb-3 scroll-px-4
+                    sm:-mx-6 sm:px-6 sm:scroll-px-6
+                    lg:grid lg:grid-cols-3 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible">
+            @foreach ($specialist as $card)
+                <article class="relative flex shrink-0 basis-[86%] snap-center flex-col rounded-[30px] bg-[#f5f5f5] p-2 sm:basis-[62%] lg:basis-auto">
+                    <picture class="block aspect-[4/3] overflow-hidden rounded-[24px] bg-gray-200">
+                        @foreach ($card['image']['sources'] as $type => $url)
+                            <source srcset="{{ $url }}" type="{{ $type }}">
+                        @endforeach
+                        <img src="{{ $card['image']['src'] }}"
+                             alt="{{ $card['image']['alt'] }}"
+                             width="960" height="720"
+                             class="h-full w-full object-cover" loading="lazy" decoding="async">
+                    </picture>
+
+                    <div class="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-5">
+                        <h3 class="font-heading text-2xl font-semibold tracking-[-0.02em] text-gray-900">{{ $card['title'] }}</h3>
+                        <p class="mt-3 text-base leading-relaxed text-gray-600">{{ $card['body'] }}</p>
+
+                        @if ($card['points'])
+                            <ul class="mt-5 space-y-2.5">
+                                @foreach ($card['points'] as $point)
+                                    <li class="flex items-start gap-3 text-[15px] leading-6 text-gray-800">
+                                        <i class="fas fa-check mt-[5px] text-sm text-accent-600" aria-hidden="true"></i>
+                                        <span>{{ $point }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+
+                        <div class="mt-auto pt-6">
+                            <a href="{{ route('request-quote') }}"
+                               class="group inline-flex items-center gap-2 rounded font-medium text-accent-700 hover:text-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f5f5f5]">
+                                {{ $hp->text('specialist.cta') }}<span class="sr-only">: {{ $card['title'] }}</span>
+                                <i class="fas fa-arrow-right text-sm transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <!-- Testimonials -->
 {{-- Reads the admin-managed testimonies table, so real entries added in the
@@ -905,7 +1016,7 @@
         </div>
 
         {{-- data-steps: the same scroll walker as the shipment timeline lights
-             one number at a time in the brand gold as the reader moves down,
+             one number at a time in the brand orange as the reader moves down,
              so the count reads 1 through 5 with scroll. Rows drop in with a
              per-item stagger via the shared [data-steps] > li reveal. --}}
         <ol class="mt-12 lg:mt-16" data-steps>

@@ -17,16 +17,17 @@
             theme: {
                 extend: {
                     colors: {
-                        // Brand green. This layout calls its interactive colour
+                        // Brand gold. This layout calls its interactive colour
                         // "primary" (unlike layouts/base.blade.php, where primary
-                        // is the blue and the green is called "accent").
+                        // is the navy and the gold is called "accent"). Same
+                        // scale as there: 600 #a16207 is 4.9:1 under white.
                         primary: {
                             50: '#fefce8',
                             100: '#fef9c3',
                             200: '#fef08a',
                             300: '#fde047',
-                            400: '#eab308',
-                            500: '#ca8a04',
+                            400: '#facc15',
+                            500: '#eab308',
                             600: '#a16207',
                             700: '#854d0e',
                             800: '#713f12',

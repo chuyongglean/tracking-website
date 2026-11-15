@@ -17,7 +17,7 @@
             @endif
             <div class="text-center">
                 <a href="/">
-                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('temp/custom/images/logo.svg')) }}" alt="Logo" class="w-50">
+                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : $hp->logo('logo.svg')) }}" alt="Logo" class="w-50">
                 </a>
             </div>
             <!-- Title -->

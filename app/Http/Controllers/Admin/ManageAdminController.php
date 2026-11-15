@@ -77,17 +77,24 @@ class ManageAdminController extends Controller
 
        //Update Password
     public function adminupdatepass(Request $request){
-        if(!password_verify($request['old_password'],$request['current_password']))
+        // Check against the signed in admin's stored hash and change only
+        // that admin. This used to compare with a `current_password` hash the
+        // form posted back and update whichever `id` the form named, so any
+        // signed in manager could set any other admin's password, and the page
+        // printed the bcrypt hash into its own HTML. The message key was also
+        // one the page never renders; it is `error` now.
+        $admin = Auth('admin')->User();
+        if(!Hash::check((string) $request['old_password'], $admin->password))
         {
           return redirect()->back()
-          ->with('message', 'Incorrect Old Password');
+          ->with('error', 'Incorrect Old Password');
         }
         $this->validate($request, [
+            'password' => 'required|string|min:8',
             'password_confirmation' => 'same:password',
-            'password' => 'min:8',
         ]);
 
-        Admin::where('id', $request['id'])
+        Admin::where('id', $admin->id)
         ->update([
             'password' => Hash::make($request['password']),
         ]);
@@ -137,13 +144,46 @@ class ManageAdminController extends Controller
     }
 
     public function updateadminprofile(Request $request){
-        Admin::where('id', Auth('admin')->User()->id)
+        $admin = Auth('admin')->User();
+
+        // The select's first option is the current value with no value
+        // attribute, so anything other than the two real choices means
+        // "leave it as it is".
+        $twofa = in_array($request->token, ['enabled', 'disabled'], true)
+            ? $request->token
+            : ($admin->enable_2fa ?: 'disabled');
+
+        // Two factor emails a code at every login. Turning it on while mail
+        // is not working would lock this admin out at the next login, so
+        // prove a message can be sent before the switch is allowed.
+        $refused = false;
+        if ($twofa === 'enabled' && $admin->enable_2fa !== 'enabled') {
+            try {
+                Mail::to($admin->email)->send(new NewNotification(
+                    'Two factor authentication is now on for your admin account. A code will be emailed to this address each time you log in.',
+                    'Two factor authentication enabled',
+                    $admin->email
+                ));
+            } catch (\Throwable $e) {
+                report($e);
+                $twofa = 'disabled';
+                $refused = true;
+            }
+        }
+
+        Admin::where('id', $admin->id)
         ->update([
           'firstName' => $request->name,
           'lastName' => $request->lname,
           'phone' => $request->phone,
-          'enable_2fa' => $request->token,
+          'enable_2fa' => $twofa,
         ]);
+
+        if ($refused) {
+            return redirect()->back()
+            ->with('error', 'Profile saved, but two factor authentication was left off: the confirmation email could not be sent, so login codes would not reach you either. Fix the outgoing mail settings first.');
+        }
+
         return redirect()->back()
         ->with('success', "Action successful!.");
     }

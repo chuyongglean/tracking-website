@@ -6,7 +6,7 @@
 <!-- Main Payment Container -->
 <div class="min-h-screen bg-white dark:bg-gray-900" x-data="paymentHandler()">
     <!-- Hero Banner -->
-    <div class="relative bg-gradient-to-r from-blue-700 to-indigo-800 dark:from-blue-800 dark:to-indigo-900">
+    <div class="relative bg-gradient-to-r from-accent-700 to-accent-800 dark:from-accent-800 dark:to-accent-900">
         <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10">
             <div class="text-center">
@@ -19,7 +19,7 @@
                 <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">
                     Complete Your Shipment Payment
                 </h1>
-                <p class="text-blue-100 text-lg max-w-2xl mx-auto">
+                <p class="text-accent-100 text-lg max-w-2xl mx-auto">
                     Pay securely via <span class="font-semibold">{{ $payment_mode->name }}</span> to clear your shipment from customs and continue delivery
                 </p>
             </div>
@@ -112,7 +112,7 @@
                 <div class="flex items-center justify-between">
                     <!-- Step 1: Complete -->
                     <div class="flex flex-col items-center">
-                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center mb-2 shadow-lg">
+                        <div class="w-12 h-12 rounded-full bg-accent-600 text-white flex items-center justify-center mb-2 shadow-lg">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                             </svg>
@@ -124,11 +124,11 @@
                     </div>
                     
                     <!-- Connector -->
-                    <div class="h-1 w-24 bg-blue-600"></div>
+                    <div class="h-1 w-24 bg-accent-600"></div>
                     
                     <!-- Step 2: Current -->
                     <div class="flex flex-col items-center">
-                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center mb-2 shadow-lg">
+                        <div class="w-12 h-12 rounded-full bg-accent-600 text-white flex items-center justify-center mb-2 shadow-lg">
                             <span class="text-lg font-bold">2</span>
                         </div>
                         <div class="text-center">
@@ -171,7 +171,7 @@
                 <div class="bg-white dark:bg-gray-800 rounded-xl p-6 max-w-md w-full mx-4 shadow-xl">
                     <div class="flex flex-col items-center">
                         <div class="w-16 h-16 mb-4">
-                            <svg class="animate-spin w-full h-full text-blue-600 dark:text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <svg class="animate-spin w-full h-full text-accent-700 dark:text-accent-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
@@ -190,10 +190,10 @@
                 <div class="lg:col-span-2">
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
                         <!-- Card Header -->
-                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 px-6 py-5 border-b border-gray-200 dark:border-gray-800">
+                        <div class="bg-gradient-to-r from-accent-50 to-accent-50 dark:from-accent-900/20 dark:to-accent-900/20 px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                             <div class="flex items-center justify-between">
                                 <h2 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
                                     Shipment Payment Details
@@ -210,10 +210,10 @@
                         <!-- Card Content -->
                         <div class="p-6 space-y-6">
                             <!-- Shipment Summary -->
-                            <div class="p-5 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
+                            <div class="p-5 bg-accent-50 dark:bg-accent-900/20 rounded-xl border border-accent-100 dark:border-accent-800">
                                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
                                     <div>
-                                        <p class="text-sm text-blue-700 dark:text-blue-400 mb-1">Payment For</p>
+                                        <p class="text-sm text-accent-700 dark:text-accent-400 mb-1">Payment For</p>
                                         <h3 class="text-lg font-bold text-gray-900 dark:text-white">Shipment Clearance & Fees</h3>
                                         @if(session()->has('tracking'))
                                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -232,7 +232,7 @@
                             <!-- Payment Method Details -->
                             <div class="space-y-4">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                                     </svg>
                                     Payment Method
@@ -240,7 +240,7 @@
                                 
                                 <div class="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
                                     <div class="flex-shrink-0 h-12 w-12 flex items-center justify-center bg-white dark:bg-gray-700 rounded-lg shadow">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                                         </svg>
                                     </div>
@@ -254,7 +254,7 @@
                             <!-- Payment Instructions -->
                             <div class="p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2 mb-4">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
                                     Payment Instructions
@@ -262,8 +262,8 @@
                                 
                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     <div class="flex items-start space-x-3">
-                                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center">
-                                            <span class="text-blue-600 dark:text-blue-400 font-semibold">1</span>
+                                        <div class="flex-shrink-0 w-8 h-8 bg-accent-100 dark:bg-accent-900/40 rounded-full flex items-center justify-center">
+                                            <span class="text-accent-700 dark:text-accent-400 font-semibold">1</span>
                                         </div>
                                         <div>
                                             <h4 class="font-medium text-gray-900 dark:text-white text-sm">Transfer Payment</h4>
@@ -272,8 +272,8 @@
                                     </div>
                                     
                                     <div class="flex items-start space-x-3">
-                                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center">
-                                            <span class="text-blue-600 dark:text-blue-400 font-semibold">2</span>
+                                        <div class="flex-shrink-0 w-8 h-8 bg-accent-100 dark:bg-accent-900/40 rounded-full flex items-center justify-center">
+                                            <span class="text-accent-700 dark:text-accent-400 font-semibold">2</span>
                                         </div>
                                         <div>
                                             <h4 class="font-medium text-gray-900 dark:text-white text-sm">Capture Proof</h4>
@@ -282,8 +282,8 @@
                                     </div>
                                     
                                     <div class="flex items-start space-x-3">
-                                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center">
-                                            <span class="text-blue-600 dark:text-blue-400 font-semibold">3</span>
+                                        <div class="flex-shrink-0 w-8 h-8 bg-accent-100 dark:bg-accent-900/40 rounded-full flex items-center justify-center">
+                                            <span class="text-accent-700 dark:text-accent-400 font-semibold">3</span>
                                         </div>
                                         <div>
                                             <h4 class="font-medium text-gray-900 dark:text-white text-sm">Submit & Wait</h4>
@@ -296,7 +296,7 @@
                             <!-- Account Details Section -->
                             <div class="space-y-4">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
                                     Account Details
@@ -329,11 +329,11 @@
                                         <div class="flex">
                                             <input type="text"
                                                    value="{{ $payment_mode->wallet_address }}"
-                                                   class="flex-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-l-lg px-4 py-3 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                   class="flex-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-l-lg px-4 py-3 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-accent-600 focus:border-accent-600 transition-colors"
                                                    readonly>
                                             <button type="button"
                                                     @click="copyToClipboard('{{ $payment_mode->wallet_address }}')"
-                                                    class="px-4 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 border border-blue-600 dark:border-blue-700 rounded-r-lg text-white transition-all duration-200 flex items-center gap-2">
+                                                    class="px-4 py-3 bg-accent-600 hover:bg-accent-700 dark:bg-accent-700 dark:hover:bg-accent-600 border border-accent-600 dark:border-accent-700 rounded-r-lg text-white transition-all duration-200 flex items-center gap-2">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                                 </svg>
@@ -354,7 +354,7 @@
                             <!-- File Upload Section -->
                             <div class="space-y-4">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                                     </svg>
                                     Upload Payment Proof
@@ -370,15 +370,15 @@
                                            @change="handleFileUpload($event)">
 
                                     <label for="proof"
-                                           class="relative block w-full border-2 border-dashed border-gray-300 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 rounded-lg p-6 text-center cursor-pointer transition-all duration-200 group"
-                                           :class="{ 'border-blue-500 bg-blue-50 dark:bg-blue-900/20': isDragOver }"
+                                           class="relative block w-full border-2 border-dashed border-gray-300 dark:border-gray-700 hover:border-accent-600 dark:hover:border-accent-600 rounded-lg p-6 text-center cursor-pointer transition-all duration-200 group"
+                                           :class="{ 'border-accent-600 bg-accent-50 dark:bg-accent-900/20': isDragOver }"
                                            @dragover.prevent="isDragOver = true"
                                            @dragleave.prevent="isDragOver = false"
                                            @drop.prevent="handleFileDrop($event)">
 
                                         <div class="space-y-4">
-                                            <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center mx-auto group-hover:bg-blue-200 dark:group-hover:bg-blue-900/60 transition-colors duration-200">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <div class="w-14 h-14 bg-accent-100 dark:bg-accent-900/40 rounded-full flex items-center justify-center mx-auto group-hover:bg-accent-200 dark:group-hover:bg-accent-900/60 transition-colors duration-200">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                                                 </svg>
                                             </div>
@@ -423,7 +423,7 @@
                             <div class="pt-4">
                                 <button type="submit"
                                         :disabled="!fileName"
-                                        class="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-medium py-3.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center"
+                                        class="w-full bg-accent-600 hover:bg-accent-700 dark:bg-accent-700 dark:hover:bg-accent-600 text-white font-medium py-3.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center"
                                         :class="!fileName ? 'opacity-50 cursor-not-allowed' : ''">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -440,7 +440,7 @@
                     <!-- QR Code Section: only meaningful for wallet-based methods -->
                     @if ($payment_mode->wallet_address)
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
-                        <div class="bg-blue-600 px-6 py-4">
+                        <div class="bg-accent-600 px-6 py-4">
                             <h3 class="text-lg font-semibold text-white flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
@@ -471,9 +471,9 @@
 
                     <!-- Shipment Information -->
                     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
-                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 px-6 py-4 border-b border-gray-200 dark:border-gray-800">
+                        <div class="bg-gradient-to-r from-accent-50 to-accent-50 dark:from-accent-900/20 dark:to-accent-900/20 px-6 py-4 border-b border-gray-200 dark:border-gray-800">
                             <h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
                                 </svg>
@@ -483,8 +483,8 @@
                         <div class="p-6">
                             <div class="space-y-4">
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/40 flex-shrink-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-accent-100 dark:bg-accent-900/40 flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                                         </svg>
                                     </div>
@@ -497,8 +497,8 @@
                                 </div>
                                 
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/40 flex-shrink-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-accent-100 dark:bg-accent-900/40 flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                     </div>
@@ -511,8 +511,8 @@
                                 </div>
                                 
                                 <div class="flex items-start gap-3">
-                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/40 flex-shrink-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-accent-100 dark:bg-accent-900/40 flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                                         </svg>
                                     </div>
@@ -527,7 +527,7 @@
                             
                             <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
                                 <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-3">Need Assistance?</h4>
-                                <a href="#" class="inline-flex items-center text-sm text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                                <a href="#" class="inline-flex items-center text-sm text-accent-700 hover:text-accent-600 dark:text-accent-400 dark:hover:text-accent-300">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -543,8 +543,8 @@
         <!-- Trust and Security Section -->
         <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 shadow-lg text-center">
-                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <div class="w-12 h-12 bg-accent-100 dark:bg-accent-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                 </div>
@@ -567,8 +567,8 @@
             </div>
 
             <div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 shadow-lg text-center">
-                <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <div class="w-12 h-12 bg-accent-100 dark:bg-accent-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent-700 dark:text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </div>

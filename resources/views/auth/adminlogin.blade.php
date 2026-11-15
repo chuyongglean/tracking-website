@@ -78,7 +78,7 @@
             <div class="p-6 sm:p-8 bg-gradient-to-r from-[#1e3a8a] to-[#172554] text-center">
                 <a href="/" class="inline-block mb-4">
                     {{-- logo-light.svg is the variant drawn for dark surfaces. --}}
-                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : asset('temp/custom/images/logo-light.svg')) }}" alt="Logo" class="h-16 mx-auto">
+                    <img src="{{ ($settings->logo ? asset('storage/app/public/' . $settings->logo) : $hp->logo('logo-light.svg')) }}" alt="Logo" class="h-16 mx-auto">
                 </a>
                 <h1 class="text-2xl font-bold text-white mb-1">Admin Dashboard</h1>
                 <p class="text-primary-100">Access your administrative controls</p>

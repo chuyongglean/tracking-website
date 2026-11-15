@@ -49,7 +49,7 @@ class SettingsServiceProvider extends ServiceProvider
             }
 
             // Set configuration values at run time. Anything the admin has not
-            // filled in yet is dropped below so the config/env default stands —
+            // filled in yet is dropped below so the config/env default stands:
             // a blank settings row must not null out mail.default, app.name, etc.
             $overrides = [
                 'captcha.secret' => $settings->capt_secret,

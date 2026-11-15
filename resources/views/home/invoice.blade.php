@@ -19,7 +19,7 @@
         <div class="row"  >
           <div class="col-xs-12">
             <h2 class="page-header">
-			  <span><img src="{{ ($settings->logo ? asset('storage/app/public/'.$settings->logo) : asset('temp/custom/images/logo.svg'))}}"  height="45" width='130' > 
+			  <span><img src="{{ ($settings->logo ? asset('storage/app/public/'.$settings->logo) : $hp->logo('logo.svg'))}}"  height="45" width='130' > 
 			  
 			  <img class="pull-right"  src="{{ asset('temp/custom/banner.png') }}" alt=""  height="185"/> 
 			  

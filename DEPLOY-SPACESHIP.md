@@ -4,12 +4,37 @@ Guide for deploying this site to a Spaceship (spaceship.com) shared hosting
 plan. Spaceship's web hosting uses a cPanel-style panel with File Manager,
 MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
-> **Not deployed yet.** The notes in each step are what actually bit on
-> earlier Spaceship deploys of this template.
+> **Not deployed yet.** The path below is the tested one from earlier
+> deploys of this template:
 >
-> If SSL is already issued when the files go up, HTTP 301s to HTTPS and
-> `curl` without `-L` returns 0 bytes, which reads as "the site is down". It
-> is not: use `-L` or check `%{http_code}`.
+> **Quick path, from the panel's Terminal or over SSH:** upload
+> `dist/logisticsexpertsmail-deploy.zip` and `tools/server_deploy.sh` to the
+> home directory, then run `bash ~/server_deploy.sh`. It finds the docroot by
+> probe, checks PHP, unpacks, creates the database and user (`<account>_lem`,
+> password generated), writes `.env`, migrates, applies the branding, seeds
+> the sample FAQs and testimonials (not the sample shipment, so no demo
+> tracking number shows on the home page), creates the admin
+> `hello@logisticsexpertsmail.com`, then checks every page. It is the tested
+> form of the manual recipe below and is safe to re-run.
+>
+> **Check the database tag on every rebrand.** `DB_NAME` in the script is a
+> short abbreviation (`_lem` here), not the domain, so the rebrand's slug
+> replacement never catches it. On an account that hosts several of these
+> sites, the parent's tag names a live client's database.
+>
+> Pass the client's admin password for the one run, in single quotes:
+> `ADMIN_PASS='...' bash ~/server_deploy.sh`, or read it from stdin first
+> (`read -r ADMIN_PASS; export ADMIN_PASS; bash ~/server_deploy.sh`) so it is
+> in no file and no command line. Without `ADMIN_PASS` the script generates a
+> password and prints it once.
+>
+> Before launch: set `MAIL_PASSWORD` in the server `.env` and
+> `php artisan config:clear`, issue SSL from the Spaceship panel if it is not
+> already there, put the client's Chatway widget ID into
+> `resources/views/layouts/livechat.blade.php`, and replace the placeholder
+> testimonials and FAQs in the admin. Follow-up changes go up as a
+> `git archive --format=tar HEAD <files>` piped to `tar -xf -
+> --no-overwrite-dir` in the docroot, then `config:clear` and `view:clear`.
 
 ## 0. Prerequisites
 
@@ -131,8 +156,8 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
   and nothing issues on its own. Spaceship then provisions a Let's Encrypt cert
   and adds the HTTP→HTTPS redirect. Once that redirect exists, `curl` without
   `-L` returns 0 bytes, which looks like an outage but is not.
-  On an earlier deploy of this template the cert was already in place when
-  the files went up, so check before assuming otherwise.
+  On every sibling deploy the cert was already in place when the files went
+  up, so this needed no action; check before assuming otherwise.
 - **Test forms over HTTPS, not HTTP.** The session and XSRF cookies are set
   `secure`, so a plain-HTTP request never sends them back and every POST comes
   back **419 page expired**. That is not a broken CSRF setup, it is the wrong
@@ -145,11 +170,18 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
   ```bash
   php artisan db:seed --class=SampleFaqSeeder --force
   php artisan db:seed --class=SampleTestimonialSeeder --force
-  php artisan db:seed --class=SampleShipmentSeeder --force
   ```
 
   The testimonials are **placeholders with invented names** - replace them
   with real quotes before the client's launch.
+
+  **Do not seed `SampleShipmentSeeder` on a live site.** It creates the demo
+  consignment `FS-SAMPLE-88729534`, and while that row exists the home page's
+  example card is headed with its tracking number. Without it the card shows
+  a generic journey under the heading set at Admin > Settings > Home Page >
+  Transportation, with no tracking number anywhere. If it was seeded,
+  deleting it in Manage Shipments puts the card back to that generic state;
+  nothing on the page breaks either way.
 - Visit the site: home page shows the Logistics Experts Mail branding.
 - Log in to the admin panel, then in **Settings**:
   - upload the logo/favicon if the client wants panel-managed images,
@@ -161,7 +193,7 @@ php artisan config:clear && php artisan view:clear && php artisan cache:clear
 ## Building the package (done on the dev machine)
 
 ```powershell
-git checkout master
+git checkout logisticsexpertsmail
 composer install --no-dev --optimize-autoloader   # in a clean export, not your dev copy
 # zip everything except: .git, node_modules, tests, .env*, dist
 ```
