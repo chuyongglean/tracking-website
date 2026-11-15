@@ -17,7 +17,7 @@
      cropped away the sky and the top of the container; the reference hero
      measured 1420x756 at a 1440 viewport, i.e. the image aspect exactly.
      Bounded top and bottom so ultra-wide screens don't get a 1300px hero. --}}
-<section class="relative min-h-[78vh] lg:min-h-[600px] lg:h-[53vw] lg:max-h-[880px] flex flex-col overflow-hidden rounded-[3px] bg-primary-900">
+<section class="relative min-h-[78vh] lg:min-h-[600px] lg:h-[53vw] lg:max-h-[880px] flex flex-col overflow-hidden rounded-[5px] bg-primary-900">
 
     <!-- Full bleed backdrop -->
     <div class="absolute inset-0 z-0">

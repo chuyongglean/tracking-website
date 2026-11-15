@@ -1,6 +1,6 @@
 {{-- Inner-page hero, built like the home hero: a full-bleed photo in a panel
      with the overlay nav inside it and the copy anchored bottom left. Corners
-     are 3px on every hero, the home page's included.
+     are 3px here; the home hero (home/index.blade.php) uses 5px.
 
      image: a stem under temp/custom/images/heroes/ with .jpg, .webp and .avif
      siblings (1920x960, IMAGE-SOURCES.md). Pages using this must declare
