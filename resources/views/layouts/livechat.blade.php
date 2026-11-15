@@ -24,8 +24,10 @@
 
 {{-- Paste Your  Live chart code  From Down Here --}}
 
-{{-- Chatway live chat --}}
-<script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=rFqwu1WTztY6"></script>
+{{-- Chatway live chat: create a widget for this site at chatway.app and put
+     its ID below, then remove the surrounding comment markers. Never reuse
+     another site's ID: its chats would land in that site's inbox. --}}
+{{-- <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=WIDGET-ID-HERE"></script> --}}
 
 {{-- End livechat code  --}}
 
