@@ -43,8 +43,8 @@ action. Gold is Tailwind yellow up to 500 and one step deeper from 600
 pills carry navy text. The admin skin is `gold.css` (see the branding SQL).
 In-transit statuses are gold and Custom Hold is orange, so the two never look
 alike. Tracking codes start with the first two letters of the site name
-(`LO`). Live chat (Chatway) is off until this site has its own widget ID; see
-`resources/views/layouts/livechat.blade.php`.
+(`LO`). Live chat is Chatway, with the client's own widget ID (`vRfSxS07YqMV`) in
+`resources/views/layouts/livechat.blade.php`; public pages only.
 
 Photos: every photograph on the site is free Pexels stock with no brand
 painted on it; [IMAGE-SOURCES.md](IMAGE-SOURCES.md) lists each file and its

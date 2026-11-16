@@ -24,10 +24,10 @@
 
 {{-- Paste Your  Live chart code  From Down Here --}}
 
-{{-- Chatway live chat. Off until this site has its own widget: create one at
-     chatway.app, put its ID in the tag below and remove the comment markers
-     around it. Never reuse another site's ID; its conversations would land in
-     that site's inbox.
+{{-- Chatway live chat. This widget ID belongs to Logistics Experts Mail
+     (client-supplied, 2026-11-16). Never copy it to another site, and never
+     carry another site's ID over to this one: conversations land in whichever
+     client's inbox owns the ID.
 
      To change it: swap the ID in the tag below, redeploy this file and run
      `php artisan view:clear` on the server, or the compiled view keeps
@@ -42,7 +42,7 @@
      broken install. prod-api.chatway.app/api/widget/<id> 404s for every ID
      including known-live ones, so it is useless as a check too. Confirm the tag
      is in the served HTML, then look in a real browser. --}}
-{{-- <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=WIDGET-ID-HERE"></script> --}}
+<script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=vRfSxS07YqMV"></script>
 
 {{-- End livechat code  --}}
 
