@@ -72,12 +72,26 @@
         80%  { transform: translate(-.7px, -.7px) rotate(2deg); }
         100% { transform: translate(0, 0) rotate(0deg); }
     }
+    /* Route on the map: the leg already flown is solid; the leg still to fly
+       is dashed, and its dashes stream toward the destination so the line
+       itself reads as the plane's direction of travel. The path is drawn from
+       the plane's position to the destination, so a negative offset moves the
+       dashes forward along it. */
+    .route-ahead {
+        animation: route-march 1.1s linear infinite;
+    }
+    @keyframes route-march {
+        to { stroke-dashoffset: -24; }
+    }
     @media (prefers-reduced-motion: reduce) {
         .ship-plane-shake {
             animation: none;
         }
         .ship-map-plane {
             transition: none;
+        }
+        .route-ahead {
+            animation: none;
         }
     }
 </style>
@@ -175,10 +189,20 @@
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 mr-2 flex-shrink-0 mt-0.5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                                         <span class="font-medium text-gray-700">{{$courier->saddress}}</span>
                                     </div>
-                                    <!--<div class="flex items-center">-->
-                                    <!--    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 mr-2 flex-shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>-->
-                                    <!--    <span class="font-medium text-gray-700">{{$courier->sphone ?? 'N/A'}}</span>-->
-                                    <!--</div>-->
+                                    {{-- Sender phone and email, like the receiver card. Shown only when
+                                         set: shipments created before these fields were saved have none. --}}
+                                    @if (!empty($courier->sphone))
+                                    <div class="flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 mr-2 flex-shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                        <span class="font-medium text-gray-700">{{ $courier->sphone }}</span>
+                                    </div>
+                                    @endif
+                                    @if (!empty($courier->semail))
+                                    <div class="flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 mr-2 flex-shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"></path><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"></path></svg>
+                                        <span class="font-medium text-gray-700 break-all">{{ $courier->semail }}</span>
+                                    </div>
+                                    @endif
                                 </div>
                             </div>
 
@@ -820,7 +844,25 @@
                 }
 
                 if (points.length >= 2) {
-                    L.polyline(points, { color: '#F97316', weight: 5, opacity: 0.8 }).addTo(map);
+                    // Flown: origin to where the shipment is now (all of it once
+                    // delivered). Still to fly: from there to the destination. A
+                    // new booking has flown nothing yet, so the whole route is
+                    // still ahead of it.
+                    const [o, c, d] = coords;
+                    const here = shipmentStatus === 'Order Confirmed' ? (o || c) : (c || o);
+                    const flown = shipmentStatus === 'Delivered'
+                        ? [o, c, d].filter(Boolean)
+                        : (shipmentStatus === 'Order Confirmed' ? [] : [o, c].filter(Boolean));
+                    const ahead = shipmentStatus === 'Delivered' ? [] : [here, d].filter(Boolean);
+                    // SVG, not the map's canvas: the streaming dashes are a CSS
+                    // animation, which needs a real <path> to act on.
+                    const routeRenderer = L.svg({ padding: 0.5 });
+                    if (flown.length >= 2) {
+                        L.polyline(flown, { color: progressColor, weight: 5, opacity: 0.9, renderer: routeRenderer }).addTo(map);
+                    }
+                    if (ahead.length >= 2) {
+                        L.polyline(ahead, { color: progressColor, weight: 4, opacity: 0.85, dashArray: '10 14', lineCap: 'round', className: 'route-ahead', renderer: routeRenderer }).addTo(map);
+                    }
                     const bounds = L.latLngBounds(points);
                     map.fitBounds(bounds, { padding: [50, 50], animate: false, maxZoom: 10 });
                     if (distanceEl) distanceEl.textContent = "Route plotted";
@@ -829,18 +871,22 @@
                     if (distanceEl) distanceEl.textContent = "Partial route: some addresses not located";
                 }
 
-                // The plane, shown once the shipment has been picked up. It flies in
-                // from the origin to where the shipment is now (the destination once
-                // delivered), turns to face the destination and keeps jittering
-                // there. If the current stop could not be located it rests on the
-                // line between the two ends at the percentage the bar shows.
-                if (shipmentStatus && shipmentStatus !== 'Order Confirmed' && planeSvg) {
+                // The plane, at every status. A new booking (Order Confirmed) waits
+                // at the origin, nose toward the destination. Once picked up it
+                // flies in from the origin to where the shipment is now (the
+                // destination once delivered), turns to face the destination and
+                // keeps jittering there. If the current stop could not be located
+                // it rests on the line between the two ends at the percentage the
+                // bar shows.
+                if (shipmentStatus && planeSvg) {
                     const [origin, current, destination] = coords;
                     const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
                     const same = (a, b) => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
                     let rest;
                     if (shipmentStatus === 'Delivered') {
                         rest = destination || current || origin;
+                    } else if (shipmentStatus === 'Order Confirmed') {
+                        rest = origin || current;
                     } else if (current) {
                         rest = current;
                     } else if (origin && destination) {
@@ -868,7 +914,9 @@
                         iconAnchor: [18, 18]
                     });
                     const plane = L.marker(from, { icon: planeIcon, zIndexOffset: 1000, keyboard: false }).addTo(map);
-                    plane.bindTooltip(shipmentStatus === 'Delivered' ? 'Delivered' : 'In transit: ' + shipmentStatus, { direction: 'top', offset: [0, -14] });
+                    plane.bindTooltip(shipmentStatus === 'Delivered' ? 'Delivered'
+                        : (shipmentStatus === 'Order Confirmed' ? 'Booked, waiting for pickup' : 'In transit: ' + shipmentStatus),
+                        { direction: 'top', offset: [0, -14] });
                     const settle = () => {
                         plane.setLatLng(rest);
                         const el = plane.getElement() ? plane.getElement().querySelector('[data-ship-map-plane]') : null;
