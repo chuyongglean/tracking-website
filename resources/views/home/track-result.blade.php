@@ -142,7 +142,10 @@
                                 <div class="flex items-center px-4 py-2 bg-white/20 backdrop-filter backdrop-blur-sm rounded-lg mb-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                     <span class="text-white font-medium">Current Status:</span>
-                                    <div class="ml-2 px-2 py-0.5 rounded-full bg-{{ $courier->status === 'Delivered' ? 'green' : ($courier->status === 'Custom Hold' ? 'amber' : 'blue') }}-600 text-white text-sm font-medium">
+                                    {{-- In transit is the brand navy: a gold badge would vanish on this gold
+                                         header. Delivered green and customs orange match the step
+                                         tracker; the 700s keep white text above 5:1. --}}
+                                    <div class="ml-2 px-2 py-0.5 rounded-full {{ $courier->status === 'Delivered' ? 'bg-green-700' : ($courier->status === 'Custom Hold' ? 'bg-orange-700' : 'bg-primary-900') }} text-white text-sm font-medium">
                                         {{ $courier->status }}
                                     </div>
                                 </div>
@@ -631,7 +634,7 @@
                                 <div class="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
                                     <a href="{{ route('printnow', $courier->trackingnumber) }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-accent-600 hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-600 transition-all">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                                        Print Reciept
+                                        Print Receipt
                                     </a>
 
                                     @if($courier->status === 'Custom Hold' && ($courier->clearance_cost > 0 || $courier->cost > 0))
