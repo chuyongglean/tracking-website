@@ -44,15 +44,17 @@
                     </button>
 
                     <div x-show="services" x-cloak x-transition.opacity class="absolute left-0 top-full pt-3 w-60">
-                        {{-- Glass, same recipe as the nav capsule. Over the hero it
-                             is a light film; on inner pages it sits on white, where
-                             a light film would leave white text on white, so that
-                             mode tints dark and keeps the blur.
+                        {{-- Near-solid navy in every mode. A see-through film does not
+                             work here: the panel sits inside the nav capsule, whose own
+                             backdrop blur makes it the backdrop root, so this panel's
+                             blur cannot reach the hero headline behind it and the
+                             headline's white letters showed straight through the menu.
+                             95% navy holds the links readable over any photo or text.
                              overflow-hidden + pl-0: the hover fill runs flush to the
                              panel's left edge and is clipped to its corner radius,
                              which is what lets the fill be square on the left and
                              rounded only on the right. --}}
-                        <div class="overflow-hidden rounded-2xl backdrop-blur-[26px] ring-1 ring-inset shadow-2xl py-2 pr-2 pl-0 {{ $overlay ? 'bg-white/10 ring-white/20' : 'bg-primary-900/80 ring-white/15' }}">
+                        <div class="overflow-hidden rounded-2xl ring-1 ring-inset ring-white/15 shadow-2xl py-2 pr-2 pl-0 bg-primary-900/95">
                             @foreach ([
                                 ['Air freight', 'services#air'],
                                 ['Ocean freight', 'services#ocean'],
