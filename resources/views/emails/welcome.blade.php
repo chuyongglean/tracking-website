@@ -9,7 +9,7 @@ Here is how you can get the most out of our system. <br> <br>
 <br> <br>
 We look forward to seeing you gain your financial desires.
 <br> <br>
-Your experience is going to be nice and smooth. 🙂 <br>
+Your experience is going to be nice and smooth. <br>
 No frustrations, no trouble.
 <br> <br>
 

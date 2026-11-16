@@ -220,13 +220,13 @@ class ShipmentController extends Controller
         <p>We are pleased to inform you that a package has been received and is ready for delivery to you.</p>
 
         <div style='background-color: #fef9c3; padding: 15px; border-left: 4px solid #854d0e; margin: 20px 0; border-radius: 4px;'>
-            <h3 style='margin-top: 0; color: #854d0e;'>📦 Tracking Information</h3>
+            <h3 style='margin-top: 0; color: #854d0e;'>Tracking Information</h3>
             <p style='margin: 8px 0;'><strong>Tracking Number:</strong> {$shipment->trackingnumber}</p>
             <p style='margin: 8px 0;'><strong>Status:</strong> <span style='color: #854d0e; font-weight: bold;'>{$shipment->status}</span></p>
         </div>
 
         <div style='background-color: #f9f9f9; padding: 15px; border-radius: 4px; margin: 20px 0;'>
-            <h3 style='margin-top: 0; color: #333;'>📋 Shipment Details</h3>
+            <h3 style='margin-top: 0; color: #333;'>Shipment Details</h3>
             <table style='width: 100%; border-collapse: collapse;'>
                 <tr>
                     <td style='padding: 8px 0; border-bottom: 1px solid #ddd; font-weight: bold;'>Sender:</td>
@@ -259,7 +259,7 @@ class ShipmentController extends Controller
         <div style='text-align: center; margin: 20px 0;'>
             <a href='{$settings->site_address}'
                style='display: inline-block; padding: 12px 24px; background-color: #854d0e; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>
-                🔍 Track Your Package
+                Track Your Package
             </a>
         </div>
 
@@ -338,14 +338,14 @@ class ShipmentController extends Controller
         // Generate the email content
         $emailContent = "
         <div style='text-align: center; margin: 20px 0;'>
-            <div style='font-size: 64px; color: #15803d; margin-bottom: 20px;'>✅</div>
+            <div style='width: 72px; height: 72px; line-height: 72px; margin: 0 auto 20px; border-radius: 50%; background-color: #15803d; color: #ffffff; font-size: 40px; font-weight: bold;'>&#10003;</div>
             <h2 style='color: #15803d; margin: 0;'>Your Package Has Been Delivered!</h2>
         </div>
 
         <p>We're pleased to inform you that your package has been successfully delivered.</p>
 
         <div style='background-color: #dcfce7; padding: 15px; border-left: 4px solid #15803d; margin: 20px 0; border-radius: 4px;'>
-            <h3 style='margin-top: 0; color: #15803d;'>📦 Delivery Confirmation</h3>
+            <h3 style='margin-top: 0; color: #15803d;'>Delivery Confirmation</h3>
             <p style='margin: 8px 0;'><strong>Tracking Number:</strong> {$shipment->trackingnumber}</p>
             <p style='margin: 8px 0;'><strong>Delivery Date:</strong> " . date('F d, Y') . "</p>
             <p style='margin: 8px 0;'><strong>Recipient:</strong> {$shipment->name}</p>
@@ -353,7 +353,7 @@ class ShipmentController extends Controller
         </div>
 
         <div style='background-color: #fefce8; padding: 15px; border-radius: 4px; margin: 20px 0;'>
-            <h3 style='margin-top: 0; color: #333;'>📋 Package Summary</h3>
+            <h3 style='margin-top: 0; color: #333;'>Package Summary</h3>
             <p style='margin: 8px 0;'><strong>From:</strong> {$shipment->sname} ({$shipment->take_off_point})</p>
             <p style='margin: 8px 0;'><strong>Description:</strong> {$shipment->description}</p>
             <p style='margin: 8px 0;'><strong>Quantity:</strong> {$shipment->qty}</p>
@@ -389,7 +389,8 @@ class ShipmentController extends Controller
         // Email subject
         $subject = "Shipment Status Update - Tracking #" . $shipment->trackingnumber;
 
-        // Set status colors and icons.
+        // Status colours. No icons: emails cannot show SVG reliably, and the
+        // coloured pill and panel carry the state on their own.
         //
         // The in-transit states carry the brand accent (blue-700 on
         // blue-100, 5.5:1). Delivered is green-700 (4.6:1 on its tint) and
@@ -398,40 +399,39 @@ class ShipmentController extends Controller
         // and green about 80 degrees from it, so each state keeps its own
         // colour in an inbox.
         $statusInfo = [
-            'Order Confirmed' => ['color' => '#854d0e', 'icon' => '✅', 'bg' => '#fef9c3'],
-            'Picked by Courier' => ['color' => '#854d0e', 'icon' => '🚚', 'bg' => '#fef9c3'],
-            'On The Way' => ['color' => '#854d0e', 'icon' => '🚛', 'bg' => '#fef9c3'],
-            'Custom Hold' => ['color' => '#c2410c', 'icon' => '⏳', 'bg' => '#ffedd5'],
-            'Delivered' => ['color' => '#15803d', 'icon' => '📦', 'bg' => '#dcfce7']
+            'Order Confirmed' => ['color' => '#854d0e', 'bg' => '#fef9c3'],
+            'Picked by Courier' => ['color' => '#854d0e', 'bg' => '#fef9c3'],
+            'On The Way' => ['color' => '#854d0e', 'bg' => '#fef9c3'],
+            'Custom Hold' => ['color' => '#c2410c', 'bg' => '#ffedd5'],
+            'Delivered' => ['color' => '#15803d', 'bg' => '#dcfce7']
         ];
 
-        $statusConfig = $statusInfo[$status] ?? ['color' => '#854d0e', 'icon' => '📋', 'bg' => '#fef9c3'];
+        $statusConfig = $statusInfo[$status] ?? ['color' => '#854d0e', 'bg' => '#fef9c3'];
 
         // Generate the email content
         $emailContent = "
         <p>Your shipment status has been updated. Here are the latest details:</p>
 
         <div style='text-align: center; margin: 20px 0;'>
-            <div style='font-size: 48px; margin-bottom: 10px;'>{$statusConfig['icon']}</div>
             <span style='display: inline-block; padding: 8px 16px; background-color: {$statusConfig['color']}; color: white; border-radius: 20px; font-weight: bold; font-size: 16px;'>
                 {$status}
             </span>
         </div>
 
         <div style='background-color: {$statusConfig['bg']}; padding: 15px; border-left: 4px solid {$statusConfig['color']}; margin: 20px 0; border-radius: 4px;'>
-            <h3 style='margin-top: 0; color: {$statusConfig['color']};'>📦 Tracking Information</h3>
+            <h3 style='margin-top: 0; color: {$statusConfig['color']};'>Tracking Information</h3>
             <p style='margin: 8px 0;'><strong>Tracking Number:</strong> {$shipment->trackingnumber}</p>
             <p style='margin: 8px 0;'><strong>Current Status:</strong> {$status}</p>
             <p style='margin: 8px 0;'><strong>Last Updated:</strong> " . date('F d, Y \a\t g:i A') . "</p>
         </div>
 
         <div style='background-color: #fefce8; padding: 15px; border-radius: 4px; margin: 20px 0;'>
-            <h3 style='margin-top: 0; color: #333;'>💬 Update Details</h3>
+            <h3 style='margin-top: 0; color: #333;'>Update Details</h3>
             <p style='margin: 0; font-style: italic; color: #555;'>\"{$comment}\"</p>
         </div>
 
         <div style='background-color: #f9f9f9; padding: 15px; border-radius: 4px; margin: 20px 0;'>
-            <h3 style='margin-top: 0; color: #333;'>📋 Shipment Summary</h3>
+            <h3 style='margin-top: 0; color: #333;'>Shipment Summary</h3>
             <p style='margin: 8px 0;'><strong>From:</strong> {$shipment->sname} ({$shipment->take_off_point})</p>
             <p style='margin: 8px 0;'><strong>To:</strong> {$shipment->name} ({$shipment->final_destination})</p>
             <p style='margin: 8px 0;'><strong>Description:</strong> {$shipment->description}</p>
@@ -440,7 +440,7 @@ class ShipmentController extends Controller
         <div style='text-align: center; margin: 20px 0;'>
             <a href='{$settings->site_address}?trackingnumber={$shipment->trackingnumber}'
                style='display: inline-block; padding: 12px 24px; background-color: {$statusConfig['color']}; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>
-                🔍 Track Your Package
+                Track Your Package
             </a>
         </div>
 

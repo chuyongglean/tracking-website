@@ -968,10 +968,10 @@
         {{-- pb clears the fixed language switcher, which floats 26px off the
              bottom-left at 42px tall and otherwise sits on top of the "Terms of
              use" link, on every page. --}}
-        <footer class="bg-[#0c0b0d] text-gray-300 pt-20 pb-24 lg:pt-[115px]">
+        <footer class="bg-[#0c0b0d] text-gray-300 pt-12 pb-24 sm:pt-20 lg:pt-[115px]">
             <div class="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
 
-                <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+                <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-y-10 sm:grid-cols-4">
                     @foreach ([
                         'Company' => [
                             ['About us', '/about'],
@@ -979,10 +979,10 @@
                             ['FAQ', '/faq'],
                         ],
                         'Services' => [
-                            ['Air cargo', '/services'],
-                            ['Ocean cargo', '/services'],
-                            ['Road transport', '/services'],
-                            ['Rail transport', '/services'],
+                            ['Air cargo', '/services#air'],
+                            ['Ocean cargo', '/services#ocean'],
+                            ['Road transport', '/services#road'],
+                            ['Rail transport', '/services#rail'],
                         ],
                         'Shipping' => [
                             ['Track shipment', '/order'],
@@ -994,11 +994,11 @@
                         ],
                     ] as $group => $links)
                         <div>
-                            <h4 class="font-heading text-lg font-semibold text-white">{{ $group }}</h4>
-                            <ul class="mt-5 space-y-3">
+                            <h4 class="font-heading text-base sm:text-lg font-semibold text-white">{{ $group }}</h4>
+                            <ul class="mt-3 space-y-2 sm:mt-5 sm:space-y-3">
                                 @foreach ($links as [$label, $path])
                                     <li>
-                                        <a href="{{ url($path) }}" class="text-base text-gray-300 transition hover:text-accent-300">{{ $label }}</a>
+                                        <a href="{{ url($path) }}" class="text-[15px] sm:text-base text-gray-300 transition hover:text-accent-300">{{ $label }}</a>
                                     </li>
                                 @endforeach
                             </ul>
@@ -1006,20 +1006,32 @@
                     @endforeach
                 </div>
 
-                <div class="mt-16 flex flex-col gap-10 border-t border-white/10 pt-12 lg:mt-24 lg:flex-row lg:items-end lg:justify-between">
+                <div class="mt-10 flex flex-col gap-10 border-t border-white/10 pt-8 sm:mt-16 sm:pt-12 lg:mt-24 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        {{-- Light wordmark: this footer is navy, so the standard
-                             navy-on-white mark would vanish. An uploaded logo is
-                             used as it is, the same as the mobile menu does. --}}
-                        <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : $hp->logo('logo-light.svg') }}"
-                             alt="{{ $settings->site_name }}" class="h-14 w-auto" loading="lazy">
-                        <p class="mt-4 text-sm text-gray-400">
+                        <div class="flex items-center justify-between gap-4">
+                            {{-- Light wordmark: this footer is near-black, so the
+                                 standard navy-on-white mark would vanish. An
+                                 uploaded logo is used as it is. --}}
+                            <img src="{{ $settings->logo ? asset('storage/app/public/'.$settings->logo) : $hp->logo('logo-light.svg') }}"
+                                 alt="{{ $settings->site_name }}" class="h-11 sm:h-14 w-auto" loading="lazy">
+
+                            {{-- Phones: the Contact button sits beside the logo
+                                 instead of under its own heading. --}}
+                            <a href="{{ url('/contact') }}"
+                               class="group inline-flex shrink-0 items-stretch gap-1.5 h-[40px] text-sm font-bold text-primary-900 sm:hidden">
+                                <span class="flex items-center rounded-lg bg-accent-400 px-3.5 transition group-hover:bg-accent-300">Contact us</span>
+                                <span class="flex w-[40px] shrink-0 items-center justify-center rounded-lg bg-accent-400 transition group-hover:bg-accent-300">
+                                    <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                        </div>
+                        <p class="mt-3 text-xs sm:mt-4 sm:text-sm text-gray-400">
                             Copyright &copy; <span class="font-semibold text-gray-200">{{ $settings->site_name }}</span> {{ date('Y') }} | All rights reserved
                         </p>
                     </div>
 
-                    <div class="lg:text-right">
-                        <p class="font-heading text-2xl sm:text-3xl font-light tracking-[-0.03em] text-white">Ready to ship smarter?</p>
+                    <div class="hidden sm:block lg:text-right">
+                        <p class="font-heading text-3xl font-light tracking-[-0.03em] text-white">Ready to ship smarter?</p>
 
                         {{-- Same two-block button as the nav and CTA --}}
                         <a href="{{ url('/contact') }}"
@@ -1032,8 +1044,8 @@
                     </div>
                 </div>
 
-                <div class="mt-12 flex flex-col items-center gap-4 border-t border-white/10 py-7 text-sm text-gray-400 sm:flex-row sm:justify-between">
-                    <div class="flex items-center gap-6">
+                <div class="mt-8 flex flex-col items-center gap-3 border-t border-white/10 py-5 text-sm text-gray-400 sm:mt-12 sm:gap-4 sm:py-7 sm:flex-row sm:justify-between">
+                    <div class="hidden sm:flex items-center gap-6">
                         <a href="{{ url('/terms') }}" class="transition hover:text-accent-300">Terms of use</a>
                         <a href="{{ url('/privacy') }}" class="transition hover:text-accent-300">Privacy</a>
                     </div>
