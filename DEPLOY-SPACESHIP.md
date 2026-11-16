@@ -4,8 +4,29 @@ Guide for deploying this site to a Spaceship (spaceship.com) shared hosting
 plan. Spaceship's web hosting uses a cPanel-style panel with File Manager,
 MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 
-> **Not deployed yet.** The path below is the tested one from earlier
-> deploys of this template:
+> **Live since 2026-11-16** at <https://logisticsexpertsmail.com>, deployed
+> from commit `d1ff740` with the quick path below on the client's own
+> Spaceship account (addon docroot `~/logisticsexpertsmail.com`, PHP 8.2.35
+> web and CLI, database `<account>_lem`). DNS and SSL were in place before the
+> deploy. Admin login is `hi@logisticsexpertsmail.com`. Verified from outside
+> afterwards: nine public pages and the admin pages 200, unknown tracking
+> number shows the error, sensitive paths 403, `.env` 600, `APP_DEBUG=false`,
+> five security headers present, no sample tracking number anywhere.
+>
+> **Still to do:** `MAIL_PASSWORD` in the server `.env` is the placeholder, so
+> the contact and quote forms and shipment emails cannot send until the
+> Spacemail password for `hi@logisticsexpertsmail.com` is set there (then
+> `php artisan config:clear`).
+>
+> The deploy zip was built in Git Bash rather than with
+> `tools/build_deploy_package.ps1`, whose `Expand-Archive`/`Compress-Archive`
+> were unavailable in that session: `git archive HEAD | tar -x`, then
+> `composer install --no-dev --optimize-autoloader`, then `tests/` and
+> `tools/` removed and the tree zipped with Python's zipfile (forward-slash
+> entry names; Windows PowerShell 5.1's Compress-Archive writes backslashes,
+> which unzip on the server would turn into literal file names).
+>
+> The path, for a re-run:
 >
 > **Quick path, from the panel's Terminal or over SSH:** upload
 > `dist/logisticsexpertsmail-deploy.zip` and `tools/server_deploy.sh` to the
