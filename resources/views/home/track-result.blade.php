@@ -317,9 +317,27 @@
                             // the same colours the step tracker paints those states in
                             $progressColor = $courier->status === 'Delivered' ? '#22c55e'
                                 : ($courier->status === 'Custom Hold' ? '#f97316' : '#a16207');
+
+                            // The icon that rides the progress bar and the map matches how the
+                            // shipment travels: a plane for air, a container ship for sea, a
+                            // locomotive for rail and a lorry for road. Shipments saved before
+                            // freight types existed keep the plane. Every icon is drawn in a
+                            // 64x64 box facing east (right) and filled with currentColor.
+                            $ft = strtolower((string) $courier->freight_type);
+                            $vehicle = str_contains($ft, 'air') ? 'plane'
+                                : (str_contains($ft, 'sea') || str_contains($ft, 'ocean') ? 'ship'
+                                : (str_contains($ft, 'rail') ? 'train'
+                                : (str_contains($ft, 'road') || str_contains($ft, 'land') || str_contains($ft, 'truck') ? 'truck' : 'plane')));
+                            $vehicleSvg = [
+                                'plane' => '<path d="M62 32c0-3-4-5-8-5H40L22 6h-7l9 21H12L6 20H2l3 12-3 12h4l6-7h12l-9 21h7l18-21h14c4 0 8-2 8-5z"/>',
+                                'truck' => '<path d="M3 15h35v29H3z"/><path fill-rule="evenodd" d="M40 23h12.5L61 34v10H40V23zm4 4v8h12l-5.2-8H44z"/><circle cx="14" cy="47" r="6.5"/><circle cx="50" cy="47" r="6.5"/><circle cx="14" cy="47" r="2.6" fill="#fff"/><circle cx="50" cy="47" r="2.6" fill="#fff"/>',
+                                'ship'  => '<path d="M2 37h60l-9 15H11z"/><path d="M6 19h12v18H6z"/><path d="M9 11h5v8H9z"/><path d="M21 28h9v9h-9zm11 0h9v9h-9zm11 0h9v9h-9zM32 19h9v9h-9zm11 0h9v9h-9z"/>',
+                                'train' => '<path fill-rule="evenodd" d="M4 15h41c9.5 0 15 9 15 19v10H4V15zm6 6v8h8v-8h-8zm12 0v8h8v-8h-8zm12 0v8h8v-8h-8zm12 0v8h9c-1.2-4.4-4-8-9-8z"/><circle cx="14" cy="48" r="4.5"/><circle cx="28" cy="48" r="4.5"/><circle cx="48" cy="48" r="4.5"/><path d="M1 54h62v3H1z"/>',
+                            ][$vehicle];
+                            $vehicleLabel = ['plane' => 'Plane', 'truck' => 'Truck', 'ship' => 'Ship', 'train' => 'Train'][$vehicle];
                         @endphp
 
-                        <!-- Delivery progress: the plane rides out to the percentage reached and stops there -->
+                        <!-- Delivery progress: the vehicle (plane, truck, ship or train, by freight type) rides out to the percentage reached and stops there -->
                         <div class="mb-10" data-ship-progress data-percent="{{ $progressPercent }}">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="text-sm font-medium text-gray-700">Delivery progress</span>
@@ -329,7 +347,7 @@
                                 <div class="absolute inset-y-0 left-0 rounded-full" data-ship-progress-fill style="width: 0%; background-color: {{ $progressColor }};"></div>
                                 <span class="absolute top-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-gray-900/10" data-ship-progress-plane style="left: 0%; color: {{ $progressColor }};">
                                     <span class="ship-plane-shake">
-                                        <svg data-ship-plane-svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M62 32c0-3-4-5-8-5H40L22 6h-7l9 21H12L6 20H2l3 12-3 12h4l6-7h12l-9 21h7l18-21h14c4 0 8-2 8-5z"/></svg>
+                                        <svg data-ship-plane-svg data-vehicle="{{ $vehicle }}" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">{!! $vehicleSvg !!}</svg>
                                     </span>
                                 </span>
                             </div>
@@ -688,6 +706,13 @@
         const progressColor = @json($progressColor);
         const planeSvgEl = document.querySelector('[data-ship-plane-svg]');
         const planeSvg = planeSvgEl ? planeSvgEl.outerHTML : '';
+        // The plane is drawn from above, so it turns to its heading. The truck,
+        // ship and train are side views: turned they would end up on their
+        // backs, so they stay upright and face left when travelling west.
+        const vehicleKind = planeSvgEl ? (planeSvgEl.dataset.vehicle || 'plane') : 'plane';
+        const orient = (deg) => vehicleKind === 'plane'
+            ? `rotate(${deg}deg)`
+            : (Math.abs(deg) > 90 ? 'scaleX(-1)' : 'none');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -908,7 +933,7 @@
                     const startHeading = flightHeading === null ? finalHeading : flightHeading;
 
                     const planeIcon = L.divIcon({
-                        html: `<div class="ship-map-plane" data-ship-map-plane style="color: ${progressColor}; transform: rotate(${startHeading}deg);"><span class="ship-plane-shake">${planeSvg}</span></div>`,
+                        html: `<div class="ship-map-plane" data-ship-map-plane style="color: ${progressColor}; transform: ${orient(startHeading)};"><span class="ship-plane-shake">${planeSvg}</span></div>`,
                         className: 'ship-map-plane-icon',
                         iconSize: [36, 36],
                         iconAnchor: [18, 18]
@@ -920,7 +945,7 @@
                     const settle = () => {
                         plane.setLatLng(rest);
                         const el = plane.getElement() ? plane.getElement().querySelector('[data-ship-map-plane]') : null;
-                        if (el) el.style.transform = `rotate(${finalHeading}deg)`;
+                        if (el) el.style.transform = orient(finalHeading);
                     };
                     if (reduceMotion || same(from, rest)) {
                         settle();
