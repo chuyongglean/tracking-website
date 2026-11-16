@@ -32,7 +32,7 @@ CPUSER=$(whoami)
 DB_NAME="${CPUSER}_lem"
 DB_USER="${CPUSER}_lem"
 ZIP="$HOME/logisticsexpertsmail-deploy.zip"
-ADMIN_EMAIL="${ADMIN_EMAIL:-hello@$DOMAIN}"
+ADMIN_EMAIL="${ADMIN_EMAIL:-hi@$DOMAIN}"
 MIN_PHP=80100
 
 gen() { tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$1" || true; }

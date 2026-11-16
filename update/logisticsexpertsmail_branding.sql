@@ -18,7 +18,7 @@ UPDATE settings SET
   site_name     = 'Logistics Experts Mail',
   site_title    = 'Logistics Experts Mail - Global Shipping & Tracking',
   description   = 'Logistics Experts Mail - global logistics, freight and shipment tracking.',
-  contact_email = 'hello@logisticsexpertsmail.com',
+  contact_email = 'hi@logisticsexpertsmail.com',
   site_address  = 'https://logisticsexpertsmail.com',
   install_type  = 'Domain'
 WHERE id = 1;

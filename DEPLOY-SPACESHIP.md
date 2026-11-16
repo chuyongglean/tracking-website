@@ -14,7 +14,7 @@ MySQL Databases, phpMyAdmin and (on most plans) a Terminal.
 > password generated), writes `.env`, migrates, applies the branding, seeds
 > the sample FAQs and testimonials (not the sample shipment, so no demo
 > tracking number shows on the home page), creates the admin
-> `hello@logisticsexpertsmail.com`, then checks every page. It is the tested
+> `hi@logisticsexpertsmail.com`, then checks every page. It is the tested
 > form of the manual recipe below and is safe to re-run.
 >
 > **Check the database tag on every rebrand.** `DB_NAME` in the script is a
@@ -133,7 +133,7 @@ $row = DB::table('admins')->where('email',$email)->first();
 echo "verifies: ".(Hash::check($pass, $row->password) ? 'YES' : 'NO')."\n";
 PHP
 
-ADMIN_EMAIL='hello@logisticsexpertsmail.com' ADMIN_PASS='...' php .mkadmin.php
+ADMIN_EMAIL='hi@logisticsexpertsmail.com' ADMIN_PASS='...' php .mkadmin.php
 rm -f .mkadmin.php create_local_accounts.php
 ```
 
